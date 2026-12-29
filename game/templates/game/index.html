@@ -17,7 +17,7 @@
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/landing.css' %}?v=20261229_3">
+<link rel="stylesheet" href="{% static 'css/landing.css' %}?v=20261229_4">
 <link rel="stylesheet" href="{% static 'css/site_footer.css' %}?v=20261228_3">
 <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
 {% endblock %}
@@ -149,19 +149,30 @@
             </a>
           </div>
 
-          <!-- Classroom battle (featured inside hero right after learning buttons) -->
-          <button type="button" class="lc-mode-card is-classroom selected kp-cb-feature kp-hero-cb" data-mode="classroom_battle" data-game-cat="maths team" id="card_classroom_battle" aria-pressed="true">
+          <!-- Classroom battle (redesigned Motu vs Patlu battle banner) -->
+          <button type="button" class="lc-mode-card is-classroom selected kp-cb-feature kp-hero-cb kp-battle-banner" data-mode="classroom_battle" data-game-cat="maths team" id="card_classroom_battle" aria-pressed="true" aria-label="Play Classroom Battle: Blue Team Patlu vs Red Team Motu">
             <span class="lc-selected-badge" aria-hidden="true">Opening...</span>
-            <div class="lc-mode-icon red" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
-                <line x1="6" y1="6" x2="18" y2="18"/>
-                <line x1="18" y1="6" x2="6" y2="18"/>
-              </svg>
-            </div>
-            <div class="lc-mode-body">
-              <h3 class="lc-mode-title">Classroom battle</h3>
-              <p class="lc-mode-desc">Two teams, one smartboard, two keypads. Click to jump straight into a match!</p>
-            </div>
+            <span class="kp-bb-decor" aria-hidden="true"></span>
+            <span class="kp-bb-rope" aria-hidden="true"></span>
+
+            <span class="kp-bb-fighter is-patlu" aria-hidden="true">
+              <img src="{% static 'images/patlu_tug_facing.webp' %}?v=20261229_1" alt="" width="166" height="110" decoding="async">
+            </span>
+
+            <span class="kp-bb-center">
+              <span class="kp-bb-badges">
+                <span class="kp-bb-tag is-blue">BLUE</span>
+                <span class="kp-bb-vs">VS</span>
+                <span class="kp-bb-tag is-red">RED</span>
+              </span>
+              <span class="kp-bb-title">Classroom Battle</span>
+              <span class="kp-bb-sub">Two teams, one smartboard, solve &amp; pull the rope!</span>
+              <span class="kp-bb-play">▶ Play Battle!</span>
+            </span>
+
+            <span class="kp-bb-fighter is-motu" aria-hidden="true">
+              <img src="{% static 'images/motu_tug_facing.webp' %}?v=20261229_1" alt="" width="173" height="100" decoding="async">
+            </span>
           </button>
         </div>
 
