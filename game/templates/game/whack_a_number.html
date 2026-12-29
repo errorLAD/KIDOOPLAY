@@ -1,0 +1,1789 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Whack-a-Number – KiddoPlay | Spot It. Tap It. Smash Your High Score!</title>
+  <meta name="description" content="Spot the right number and tap fast in Whack-a-Number on KiddoPlay. Fun reflex maths game for kids aged 2–12 at KiddoPlay.in.">
+  <meta name="keywords" content="Whack-a-Number, maths reflex game, kids maths games, KiddoPlay, educational games, KiddoPlay.in">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://kiddoplay.in/games/whack-a-number/">
+  <meta property="og:site_name" content="KiddoPlay">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Whack-a-Number – KiddoPlay">
+  <meta property="og:description" content="Spot it, tap it, smash your high score on KiddoPlay.in.">
+  <meta property="og:url" content="https://kiddoplay.in/games/whack-a-number/">
+  <meta property="og:image" content="https://kiddoplay.in/static/images/kiddoplay-og.png">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32.png' %}?v=20261228_1">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}?v=20261228_1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #14213D;
+      --muted: #475569;
+      --surface: #FFFFFF;
+      --yellow: #FFC43D;
+      --yellow-dark: #D99B16;
+      --blue: #2563EB;
+      --blue-dark: #163E9E;
+      --green: #22C55E;
+      --green-dark: #15803D;
+      --meadow: #4ADE80;
+      --meadow-dark: #16A34A;
+      --orange: #F97316;
+      --orange-dark: #C2410C;
+      --pink: #EC4899;
+      --pink-dark: #BE185D;
+      --purple: #7C3AED;
+      --purple-dark: #5B21B6;
+      --red: #EF4444;
+      --red-dark: #B91C1C;
+      --dirt: #78350F;
+      --dirt-dark: #451A03;
+      --border: #CBE0F5;
+      --border-bot: #A9CAE9;
+      --radius-card: 26px;
+      --radius-btn: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 196, 61, 0.35), transparent 36%),
+        radial-gradient(circle at 86% 18%, rgba(236, 72, 153, 0.2), transparent 36%),
+        linear-gradient(180deg, #93D5FF 0%, #D9F2FF 55%, #67DA83 55%, #37C162 100%);
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .app {
+      max-width: 960px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 14px 16px 26px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      animation: fadeUp 0.22s ease;
+    }
+    .screen.active { display: flex; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Chunky Arcade Buttons ────────────────────────────────── */
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.08s ease, border-bottom-width 0.08s ease, background-color 0.14s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(3px); }
+
+    .btn-white {
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 0.92rem;
+      padding: 8px 13px;
+      border: 2px solid var(--navy);
+      border-bottom: 4px solid var(--navy);
+      border-radius: 13px;
+    }
+    .btn-white:hover { background: #F4F9FF; }
+    .btn-white:active { border-bottom-width: 2px; }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 1.28rem;
+      padding: 13px 26px;
+      border: 3px solid var(--navy);
+      border-bottom: 6px solid var(--navy);
+    }
+    .btn-yellow:hover { background: #FFD166; }
+    .btn-yellow:active { border-bottom-width: 3px; }
+
+    .btn-pink {
+      background: var(--pink);
+      color: #FFFFFF;
+      font-size: 1.02rem;
+      padding: 11px 16px;
+      border: 2.5px solid var(--navy);
+      border-bottom: 5px solid var(--pink-dark);
+    }
+    .btn-pink:active { border-bottom-width: 2px; }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 1.02rem;
+      padding: 11px 16px;
+      border: 2.5px solid var(--navy);
+      border-bottom: 5px solid var(--blue-dark);
+    }
+    .btn-blue:active { border-bottom-width: 2px; }
+
+    .btn-green {
+      background: var(--green-dark);
+      color: #FFFFFF;
+      font-size: 1.02rem;
+      padding: 11px 16px;
+      border: 2.5px solid var(--navy);
+      border-bottom: 5px solid #14532D;
+    }
+    .btn-green:active { border-bottom-width: 2px; }
+
+    /* ── Home Screen ──────────────────────────────────────────── */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .home-card {
+      background: var(--surface);
+      border: 3.5px solid var(--navy);
+      box-shadow: 0 9px 0 var(--navy), 0 20px 44px rgba(20, 33, 61, 0.16);
+      border-radius: 30px;
+      padding: 26px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 820px;
+      width: 100%;
+      margin: auto;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy { flex: 1 1 280px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FCE7F3;
+      color: #9D174D;
+      border: 2px solid #F472B6;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.8vw, 3.1rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .hero-title span { color: var(--orange); }
+
+    .tagline {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .hero-desc {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Animated Cartoon Mole Mascot */
+    .mascot-box {
+      width: 136px;
+      height: 112px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .mascot-mole {
+      width: 98px;
+      height: 98px;
+      animation: mascotPeek 2.8s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes mascotPeek {
+      0%, 100% { transform: translateY(10px) scaleY(0.95); }
+      45%, 70% { transform: translateY(-2px) scaleY(1); }
+    }
+
+    .challenge-bar {
+      display: none;
+      background: #EDE9FE;
+      border: 2px solid #A78BFA;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4C1D95;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .challenge-bar.visible { display: flex; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--navy);
+    }
+
+    .best-pill {
+      text-transform: none;
+      letter-spacing: 0;
+      background: #EFF6FF;
+      color: var(--blue-dark);
+      border: 1.5px solid #BFDBFE;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .mode-btn {
+      background: #F8FAFC;
+      border: 2.5px solid #CBD5E1;
+      border-bottom: 5px solid #94A3B8;
+      border-radius: 16px;
+      padding: 12px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--navy);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .mode-btn:hover { background: #F1F5F9; transform: translateY(-2px); }
+    .mode-btn.selected {
+      background: #FEF9C3;
+      border-color: var(--navy);
+      border-bottom-color: var(--navy);
+      box-shadow: 0 0 0 3px var(--yellow);
+    }
+
+    .mode-emoji { font-size: 1.5rem; }
+    .mode-name { font-size: 1rem; font-weight: 700; }
+    .mode-meta { font-size: 0.76rem; font-weight: 600; color: var(--muted); line-height: 1.2; }
+
+    .home-actions {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr;
+      gap: 9px;
+    }
+
+    /* ── Gameplay Screen ──────────────────────────────────────── */
+    .hud {
+      background: var(--surface);
+      border: 3px solid var(--navy);
+      border-bottom: 5px solid var(--navy);
+      border-radius: 20px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #F1F5F9;
+      border: 2px solid #CBD5E1;
+      border-radius: 11px;
+      padding: 4px 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .stat-pill.score { background: #FEF9C3; border-color: #EAB308; color: #713F12; }
+    .stat-pill.timer { background: #DBEAFE; border-color: #3B82F6; color: #1E3A8A; }
+    .stat-pill.timer.urgent { background: #FEE2E2; border-color: #EF4444; color: #991B1B; animation: pulseUrgent 0.55s infinite alternate; }
+    .stat-pill.level { background: #EDE9FE; border-color: #8B5CF6; color: #5B21B6; }
+    .stat-pill.combo { background: #FFEDD5; border-color: #F97316; color: #9A3412; }
+    .stat-pill.combo.frenzy {
+      background: linear-gradient(90deg, #EC4899, #F97316, #FFC43D);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      animation: pulseUrgent 0.45s infinite alternate;
+    }
+
+    @keyframes pulseUrgent {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
+
+    /* Big Target Number Banner */
+    .target-banner {
+      background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+      color: #FFFFFF;
+      border: 3.5px solid var(--navy);
+      box-shadow: 0 7px 0 var(--navy);
+      border-radius: 24px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: background 0.25s ease, transform 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .target-banner.is-golden {
+      background: linear-gradient(135deg, #F59E0B 0%, #FACC15 100%);
+      color: var(--navy);
+    }
+
+    .target-banner.is-frenzy {
+      background: linear-gradient(135deg, #EC4899 0%, #F97316 55%, #FFC43D 100%);
+      color: #FFFFFF;
+      animation: frenzyBanner 0.7s infinite alternate;
+    }
+
+    @keyframes frenzyBanner {
+      from { box-shadow: 0 7px 0 var(--navy), 0 0 18px rgba(236, 72, 153, 0.5); }
+      to { box-shadow: 0 7px 0 var(--navy), 0 0 32px rgba(255, 196, 61, 0.85); }
+    }
+
+    .target-label {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      opacity: 0.95;
+    }
+
+    .target-num {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 3px solid var(--navy);
+      box-shadow: 0 4px 0 var(--navy);
+      border-radius: 16px;
+      min-width: 82px;
+      padding: 4px 18px;
+      font-size: clamp(2.1rem, 4.8vw, 2.9rem);
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .target-tag {
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.24);
+      padding: 4px 11px;
+      border-radius: 999px;
+      display: none;
+    }
+    .target-banner.is-golden .target-tag,
+    .target-banner.is-frenzy .target-tag {
+      display: inline-block;
+    }
+
+    /* Meadow Board with Holes */
+    .board-card {
+      flex: 1;
+      background: linear-gradient(180deg, #4ADE80 0%, #22C55E 65%, #16A34A 100%);
+      border: 4px solid var(--navy);
+      box-shadow: 0 9px 0 var(--navy), inset 0 5px 0 rgba(255, 255, 255, 0.28);
+      border-radius: 28px;
+      padding: 20px 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+    }
+
+    .board-card.is-frenzy {
+      box-shadow: 0 9px 0 var(--navy), 0 0 0 5px #FFC43D, inset 0 0 40px rgba(255, 255, 255, 0.3);
+    }
+
+    .board-card.shake-wrong {
+      animation: boardShake 0.35s ease;
+    }
+    @keyframes boardShake {
+      0%, 100% { transform: translateX(0); }
+      25%, 75% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+    }
+
+    .holes-grid {
+      display: grid;
+      gap: 16px;
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .holes-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 460px; }
+    .holes-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 680px; }
+    .holes-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 820px; }
+
+    /* Single Hole Slot */
+    .hole-slot {
+      position: relative;
+      height: 142px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      outline: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 10px;
+    }
+
+    .hole-key-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(20, 33, 61, 0.45);
+      padding: 1px 6px;
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* Dirt Hole Pit */
+    .hole-pit {
+      position: absolute;
+      bottom: 8px;
+      width: 88%;
+      height: 46px;
+      background: radial-gradient(ellipse at center, #290F02 0%, #5C2808 72%, #78350F 100%);
+      border-radius: 50%;
+      border: 4px solid var(--navy);
+      box-shadow: inset 0 10px 14px rgba(0, 0, 0, 0.55);
+      z-index: 1;
+    }
+
+    /* Clip Window so creature smoothly pops UP from inside the hole! */
+    .hole-mask {
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      height: 118px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .creature {
+      width: 84%;
+      max-width: 116px;
+      height: 100px;
+      border-radius: 48% 48% 22% 22%;
+      background: var(--mole-color, #F97316);
+      border: 3.5px solid var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transform: translateY(112%);
+      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1);
+      position: relative;
+      box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    .hole-slot.is-up .creature {
+      transform: translateY(6px);
+    }
+
+    .hole-slot.is-hit .creature {
+      transform: translateY(108%) scale(0.8);
+      transition: transform 0.16s ease-in;
+    }
+
+    .hole-slot.is-golden .creature {
+      background: linear-gradient(180deg, #FEF08A, #FACC15, #F59E0B) !important;
+      box-shadow: 0 0 18px rgba(255, 224, 102, 0.9), inset 0 -10px 0 rgba(180, 83, 9, 0.2);
+    }
+
+    /* Cute ears & eyes on top of each number creature */
+    .creature::before,
+    .creature::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--navy);
+    }
+    .creature::before { left: 28%; }
+    .creature::after { right: 28%; }
+
+    .mole-number {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 2.5px solid var(--navy);
+      border-radius: 12px;
+      padding: 2px 10px;
+      min-width: 48px;
+      text-align: center;
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      margin-top: 14px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 3px 0 rgba(20, 33, 61, 0.2);
+    }
+
+    /* Front Grass Rim covering lower edge of pit */
+    .hole-rim {
+      position: absolute;
+      bottom: 4px;
+      width: 92%;
+      height: 18px;
+      background: #15803D;
+      border: 3px solid var(--navy);
+      border-radius: 0 0 50% 50%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Floating Hit/Miss Popup */
+    .hole-pop {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--navy);
+      color: #FFFFFF;
+      z-index: 10;
+      pointer-events: none;
+      animation: popUpText 0.65s ease forwards;
+      white-space: nowrap;
+    }
+    .hole-pop.ok { background: var(--green-dark); }
+    .hole-pop.gold { background: var(--yellow); color: var(--navy); }
+    .hole-pop.bad { background: var(--red); }
+
+    @keyframes popUpText {
+      0% { opacity: 0; transform: translateX(-50%) translateY(20px) scale(0.7); }
+      25% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.1); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-28px) scale(0.95); }
+    }
+
+    /* Burst Particles */
+    .burst-dot {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--navy);
+      z-index: 9;
+      pointer-events: none;
+      animation: burstFly 0.48s ease-out forwards;
+    }
+    @keyframes burstFly {
+      from { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.3); opacity: 0; }
+    }
+
+    /* 3-2-1 Countdown & Pause Overlays */
+    .overlay-msg {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 33, 61, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 20;
+      color: #FFFFFF;
+      text-align: center;
+    }
+    .overlay-msg.visible { display: flex; }
+
+    .countdown-num {
+      font-size: clamp(4.5rem, 14vw, 6.8rem);
+      font-weight: 700;
+      color: var(--yellow);
+      text-shadow: 0 6px 0 var(--navy);
+      animation: countPop 0.65s ease;
+    }
+    @keyframes countPop {
+      0% { transform: scale(1.6); opacity: 0.4; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ── Game Over Modal ──────────────────────────────────────── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 33, 61, 0.62);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+    .modal-backdrop.visible { display: flex; }
+
+    .over-card {
+      background: var(--surface);
+      border: 4px solid var(--navy);
+      box-shadow: 0 10px 0 var(--navy), 0 24px 60px rgba(20, 33, 61, 0.36);
+      border-radius: 30px;
+      padding: 24px 22px 20px;
+      max-width: 470px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      animation: countPop 0.25s ease;
+    }
+
+    .rank-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: var(--yellow);
+      border: 3.5px solid var(--navy);
+      box-shadow: 0 5px 0 var(--navy);
+      font-size: 2.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+    }
+
+    .over-title { font-size: 1.85rem; font-weight: 700; color: var(--navy); }
+    .over-sub { font-size: 0.96rem; font-weight: 600; color: var(--muted); }
+
+    .new-best-pill {
+      display: none;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      border-radius: 999px;
+      padding: 3px 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .new-best-pill.visible { display: inline-block; }
+
+    .over-stats {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .over-stat {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 9px 8px;
+    }
+    .over-stat-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .over-stat-val { font-size: 1.38rem; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+
+    .over-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .over-actions .span-2 { grid-column: span 2; }
+
+    .share-feedback {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      min-height: 16px;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      to { transform: translateY(108vh) rotate(760deg); opacity: 0.92; }
+    }
+
+    /* ── Responsive Phone Layout ──────────────────────────────── */
+    @media (max-width: 720px) {
+      .app { padding: 10px 10px 20px; }
+      .home-card { padding: 18px 15px 16px; gap: 13px; }
+      .mascot-box { display: none; }
+      .mode-grid { grid-template-columns: repeat(2, 1fr); }
+      .home-actions { grid-template-columns: 1fr; }
+      .holes-grid.cols-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .holes-grid { gap: 8px; }
+      .hole-slot { height: 112px; }
+      .hole-mask { height: 92px; }
+      .creature { height: 78px; }
+      .hole-key-badge { display: none; }
+      .target-banner { padding: 10px 12px; gap: 10px; flex-wrap: wrap; }
+      .stat-pill { font-size: 0.8rem; padding: 4px 8px; }
+      .btn-white { font-size: 0.8rem; padding: 6px 9px; }
+      .board-card { padding: 12px 10px 16px; }
+    }
+  </style>
+  <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
+  {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
+  {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
+  {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
+</head>
+<body>
+  <main class="app">
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- HOME SCREEN                                                 -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section class="screen active" id="homeScreen" aria-label="Whack-a-Number Home">
+      <div class="top-bar">
+        <a href="{% url 'game:index' %}" class="btn btn-white">🏠 Lobby</a>
+        <button type="button" class="btn btn-white" id="soundBtnHome">🔊 Sound on</button>
+      </div>
+
+      <div class="home-card">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="hero-badge">🔨 Fast-Reflex Arcade Game</div>
+            <h1 class="hero-title">Whack-a-<span>Number</span></h1>
+            <p class="tagline">Spot It. Tap It. Smash Your High Score!</p>
+            <p class="hero-desc">Tap the popping hole that matches the target number before it hides! Hit 5 in a row for <strong>NUMBER FRENZY</strong> and watch for rare <strong>Golden Numbers</strong>!</p>
+          </div>
+          <div class="mascot-box" aria-hidden="true">
+            <svg class="mascot-mole" viewBox="0 0 110 110" fill="none">
+              <ellipse cx="55" cy="96" rx="46" ry="12" fill="#451A03" stroke="#14213D" stroke-width="3.5"/>
+              <path d="M22 92C22 52 34 28 55 28C76 28 88 52 88 92H22Z" fill="#F97316" stroke="#14213D" stroke-width="3.5"/>
+              <circle cx="43" cy="48" r="5" fill="#14213D"/>
+              <circle cx="67" cy="48" r="5" fill="#14213D"/>
+              <circle cx="44.5" cy="46.5" r="1.8" fill="#FFFFFF"/>
+              <circle cx="68.5" cy="46.5" r="1.8" fill="#FFFFFF"/>
+              <ellipse cx="55" cy="57" rx="7" ry="4.5" fill="#FDA4AF" stroke="#14213D" stroke-width="2.5"/>
+              <rect x="33" y="65" width="44" height="24" rx="8" fill="#FFFFFF" stroke="#14213D" stroke-width="3"/>
+              <text x="55" y="83" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="18" font-weight="700" fill="#14213D">7</text>
+              <circle cx="55" cy="20" r="9" fill="#FFC43D" stroke="#14213D" stroke-width="3"/>
+              <path d="M55 14v12M49 20h12" stroke="#14213D" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="challenge-bar" id="challengeBar">
+          <span id="challengeBarText">🔗 Friend Challenge loaded! Same mode &amp; targets!</span>
+          <button type="button" class="btn btn-white" id="clearChallengeBtn" style="padding:4px 9px; font-size:0.78rem;">Clear</button>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <span>Choose Mode</span>
+            <span class="best-pill" id="homeBestPill">Best: 0 pts</span>
+          </div>
+          <div class="mode-grid" role="radiogroup" aria-label="Game mode">
+            <button type="button" class="mode-btn selected" data-mode="classic">
+              <span class="mode-emoji">🏆</span>
+              <span class="mode-name">Classic</span>
+              <span class="mode-meta">60s · 1–20 · 6 holes</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="speed">
+              <span class="mode-emoji">⚡</span>
+              <span class="mode-name">Speed</span>
+              <span class="mode-meta">30s · 1–50 · 9 holes</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="kids">
+              <span class="mode-emoji">🐣</span>
+              <span class="mode-name">Kids Mode</span>
+              <span class="mode-meta">60s · 1–10 · 4 holes</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="challenge">
+              <span class="mode-emoji">🔥</span>
+              <span class="mode-name">Challenge</span>
+              <span class="mode-meta">1–100 · 12 holes · 3❤️</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="home-actions">
+          <button type="button" class="btn btn-yellow" id="playNowBtn">▶ Play Now</button>
+          <button type="button" class="btn btn-pink" id="dailyBtn">📅 Daily</button>
+          <button type="button" class="btn btn-blue" id="randomBtn">🎲 Random</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- GAMEPLAY SCREEN                                             -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <section class="screen" id="gameScreen" aria-label="Whack-a-Number Gameplay">
+      <div class="hud">
+        <div class="hud-group">
+          <button type="button" class="btn btn-white" id="homeBtn">🏠</button>
+          <span class="stat-pill score" id="scorePill">⭐ 0</span>
+          <span class="stat-pill timer" id="timerPill">⏱️ 60s</span>
+          <span class="stat-pill level" id="levelPill">Lvl 1</span>
+          <span class="stat-pill" id="livesPill" style="display:none;">❤️❤️❤️</span>
+          <span class="stat-pill combo" id="comboPill">1×</span>
+        </div>
+
+        <div class="hud-group">
+          <button type="button" class="btn btn-white" id="pauseBtn">⏸ Pause</button>
+          <button type="button" class="btn btn-white" id="soundBtnGame" aria-label="Toggle sound">🔊</button>
+          <button type="button" class="btn btn-white" id="restartBtn">↻</button>
+        </div>
+      </div>
+
+      <div class="target-banner" id="targetBanner">
+        <span class="target-label">Whack</span>
+        <span class="target-num" id="targetNum">?</span>
+        <span class="target-tag" id="targetTag">GOLDEN ×3!</span>
+      </div>
+
+      <div class="board-card" id="boardCard">
+        <div class="holes-grid cols-3" id="holesGrid"></div>
+
+        <!-- 3-2-1 Countdown Overlay -->
+        <div class="overlay-msg" id="countdownOverlay">
+          <div style="font-size:1.25rem; font-weight:700;">Get Ready!</div>
+          <div class="countdown-num" id="countdownNum">3</div>
+        </div>
+
+        <!-- Pause Overlay -->
+        <div class="overlay-msg" id="pauseOverlay">
+          <div style="font-size:2.4rem; font-weight:700;">Paused</div>
+          <button type="button" class="btn btn-yellow" id="resumeBtn">▶ Resume</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═════════════════════════════════════════════════════════════ -->
+  <!-- GAME OVER MODAL                                               -->
+  <!-- ═════════════════════════════════════════════════════════════ -->
+  <div class="modal-backdrop" id="gameOverModal" role="dialog" aria-modal="true" aria-labelledby="overTitle">
+    <div class="over-card">
+      <div class="rank-badge" id="rankBadge">A</div>
+      <div class="over-title" id="overTitle">Time's Up!</div>
+      <div class="new-best-pill" id="newBestPill">🏆 New Personal Best!</div>
+      <div class="over-sub" id="overSub">Great reflexes!</div>
+
+      <div class="over-stats">
+        <div class="over-stat">
+          <div class="over-stat-label">Final Score</div>
+          <div class="over-stat-val" id="overScore">0</div>
+        </div>
+        <div class="over-stat">
+          <div class="over-stat-label">Best Score</div>
+          <div class="over-stat-val" id="overBest">0</div>
+        </div>
+        <div class="over-stat">
+          <div class="over-stat-label">Correct / Wrong</div>
+          <div class="over-stat-val" id="overHits">0 / 0</div>
+        </div>
+        <div class="over-stat">
+          <div class="over-stat-label">Longest Combo</div>
+          <div class="over-stat-val" id="overCombo">0</div>
+        </div>
+      </div>
+
+      <div class="over-actions">
+        <button type="button" class="btn btn-yellow span-2" id="playAgainBtn">↻ Play Again</button>
+        <button type="button" class="btn btn-pink" id="challengeBtn">🔗 Challenge Friend</button>
+        <button type="button" class="btn btn-green" id="shareImageBtn">🖼️ Save Score Card</button>
+        <button type="button" class="btn btn-blue span-2" id="shareWaBtn">💬 Share Score (WhatsApp)</button>
+        <button type="button" class="btn btn-white span-2" id="overHomeBtn">🏠 Home</button>
+      </div>
+      <div class="share-feedback" id="shareFeedback" role="status"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_BEST_KEY = 'whack_a_number_best_v1';
+      const STORAGE_BOARD_KEY = 'whack_a_number_leaderboard_v1';
+      const STORAGE_SOUND_KEY = 'whack_a_number_sound_v1';
+
+      const MOLE_COLORS = ['#F97316', '#3B82F6', '#EC4899', '#A855F7', '#14B8A6', '#EF4444'];
+      const HOLE_KEYS = ['1','2','3','4','5','6','7','8','9','0','-','='];
+
+      const MODES = {
+        classic:   { label: 'Classic',    duration: 60, maxNum: 20,  holes: 6,  cols: 3, lives: null, penalty: 5, baseStay: 2000 },
+        speed:     { label: 'Speed',      duration: 30, maxNum: 50,  holes: 9,  cols: 3, lives: null, penalty: 5, baseStay: 1650 },
+        kids:      { label: 'Kids Mode',  duration: 60, maxNum: 10,  holes: 4,  cols: 2, lives: null, penalty: 0, baseStay: 2600 },
+        challenge: { label: 'Challenge',  duration: 60, maxNum: 100, holes: 12, cols: 4, lives: 3,    penalty: 5, baseStay: 1850 },
+      };
+
+      // DOM refs
+      const homeScreen = document.getElementById('homeScreen');
+      const gameScreen = document.getElementById('gameScreen');
+      const gameOverModal = document.getElementById('gameOverModal');
+
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      const homeBestPill = document.getElementById('homeBestPill');
+      const challengeBar = document.getElementById('challengeBar');
+      const challengeBarText = document.getElementById('challengeBarText');
+      const clearChallengeBtn = document.getElementById('clearChallengeBtn');
+
+      const playNowBtn = document.getElementById('playNowBtn');
+      const dailyBtn = document.getElementById('dailyBtn');
+      const randomBtn = document.getElementById('randomBtn');
+      const homeBtn = document.getElementById('homeBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const resumeBtn = document.getElementById('resumeBtn');
+      const restartBtn = document.getElementById('restartBtn');
+      const soundBtnHome = document.getElementById('soundBtnHome');
+      const soundBtnGame = document.getElementById('soundBtnGame');
+
+      const scorePill = document.getElementById('scorePill');
+      const timerPill = document.getElementById('timerPill');
+      const levelPill = document.getElementById('levelPill');
+      const livesPill = document.getElementById('livesPill');
+      const comboPill = document.getElementById('comboPill');
+      const targetBanner = document.getElementById('targetBanner');
+      const targetNumEl = document.getElementById('targetNum');
+      const targetTagEl = document.getElementById('targetTag');
+      const boardCard = document.getElementById('boardCard');
+      const holesGrid = document.getElementById('holesGrid');
+      const countdownOverlay = document.getElementById('countdownOverlay');
+      const countdownNum = document.getElementById('countdownNum');
+      const pauseOverlay = document.getElementById('pauseOverlay');
+
+      const rankBadge = document.getElementById('rankBadge');
+      const overTitle = document.getElementById('overTitle');
+      const newBestPill = document.getElementById('newBestPill');
+      const overSub = document.getElementById('overSub');
+      const overScore = document.getElementById('overScore');
+      const overBest = document.getElementById('overBest');
+      const overHits = document.getElementById('overHits');
+      const overCombo = document.getElementById('overCombo');
+      const playAgainBtn = document.getElementById('playAgainBtn');
+      const challengeBtn = document.getElementById('challengeBtn');
+      const shareImageBtn = document.getElementById('shareImageBtn');
+      const shareWaBtn = document.getElementById('shareWaBtn');
+      const overHomeBtn = document.getElementById('overHomeBtn');
+      const shareFeedback = document.getElementById('shareFeedback');
+
+      // State
+      let selectedMode = 'classic';
+      let isDaily = false;
+      let activeSeed = null;
+      let rng = Math.random;
+
+      let phase = 'home'; // 'home' | 'countdown' | 'playing' | 'paused' | 'over'
+      let score = 0;
+      let timeLeft = 60;
+      let level = 1;
+      let lives = null;
+      let correctHits = 0;
+      let wrongHits = 0;
+      let combo = 0;
+      let maxCombo = 0;
+      let isFrenzy = false;
+
+      let currentTarget = 1;
+      let isGoldenWave = false;
+      let waveId = 0;
+      let waveResolved = false;
+      let holeStates = []; // { slotEl, numEl, creatureEl, value, hit, waveId }
+
+      let gameTimerHandle = null;
+      let waveTimeoutHandle = null;
+      let countdownHandle = null;
+      let lastResult = null;
+
+      // Storage helpers
+      function loadBest() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_BEST_KEY) || '{}') || {}; }
+        catch (e) { return {}; }
+      }
+      function saveBest(map) {
+        try { localStorage.setItem(STORAGE_BEST_KEY, JSON.stringify(map)); }
+        catch (e) {}
+      }
+      function saveLeaderboard(entry) {
+        try {
+          const list = JSON.parse(localStorage.getItem(STORAGE_BOARD_KEY) || '[]');
+          list.push(entry);
+          list.sort((a, b) => b.score - a.score);
+          localStorage.setItem(STORAGE_BOARD_KEY, JSON.stringify(list.slice(0, 50)));
+        } catch (e) {}
+      }
+
+      // Sound effects
+      let soundEnabled = true;
+      try {
+        const s = localStorage.getItem(STORAGE_SOUND_KEY);
+        if (s !== null) soundEnabled = s === 'true';
+      } catch (e) {}
+
+      function syncSoundUI() {
+        soundBtnHome.textContent = soundEnabled ? '🔊 Sound on' : '🔇 Sound off';
+        soundBtnGame.textContent = soundEnabled ? '🔊' : '🔇';
+      }
+      function toggleSound() {
+        soundEnabled = !soundEnabled;
+        try { localStorage.setItem(STORAGE_SOUND_KEY, String(soundEnabled)); } catch (e) {}
+        syncSoundUI();
+        if (soundEnabled) playPopSound(false);
+      }
+
+      let audioCtx = null;
+      function playTone(freq, dur, type = 'sine', delay = 0, peak = 0.08) {
+        if (!soundEnabled) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime + delay;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(peak, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + dur);
+        } catch (e) {}
+      }
+
+      function playPopSound(isGold) {
+        if (isGold) {
+          [587, 784, 988, 1175].forEach((f, i) => playTone(f, 0.14, 'triangle', i * 0.045, 0.1));
+        } else {
+          const boost = Math.min(combo, 8) * 35;
+          playTone(460 + boost, 0.08, 'sine', 0, 0.1);
+          playTone(690 + boost, 0.1, 'triangle', 0.03, 0.09);
+        }
+      }
+      function playBonkWrong() {
+        playTone(170, 0.18, 'sawtooth', 0, 0.09);
+        playTone(120, 0.22, 'sawtooth', 0.08, 0.08);
+      }
+      function playBeep(final) {
+        playTone(final ? 880 : 520, final ? 0.24 : 0.12, 'triangle', 0, 0.1);
+      }
+      function playWinSound() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, i === 3 ? 0.45 : 0.16, 'triangle', i * 0.09, 0.12));
+      }
+
+      // Seeded PRNG
+      function hashString(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+      function makeRng(seedStr) {
+        let a = seedStr ? hashString(String(seedStr)) : (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function randInt(min, max) {
+        return Math.floor(rng() * (max - min + 1)) + min;
+      }
+      function getTodayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function getMultiplier() {
+        if (combo >= 10) return 5;
+        if (combo >= 5) return 3;
+        if (combo >= 3) return 2;
+        return 1;
+      }
+
+      function getStayDurationMs() {
+        const cfg = MODES[selectedMode];
+        const byLevel = [cfg.baseStay, Math.max(1200, cfg.baseStay - 300), Math.max(1050, cfg.baseStay - 600), Math.max(900, cfg.baseStay - 900), 900];
+        let stay = byLevel[Math.min(level - 1, byLevel.length - 1)];
+        if (isFrenzy) stay = Math.max(820, Math.round(stay * 0.85));
+        return stay;
+      }
+
+      function clearAllTimers() {
+        if (gameTimerHandle) { clearInterval(gameTimerHandle); gameTimerHandle = null; }
+        if (waveTimeoutHandle) { clearTimeout(waveTimeoutHandle); waveTimeoutHandle = null; }
+        if (countdownHandle) { clearInterval(countdownHandle); countdownHandle = null; }
+      }
+
+      function updateHomeBest() {
+        const best = loadBest()[selectedMode];
+        if (best) {
+          homeBestPill.textContent = `Best: ${best.score} pts · 🔥 ${best.combo}`;
+        } else {
+          homeBestPill.textContent = `Best (${MODES[selectedMode].label}): 0 pts`;
+        }
+      }
+
+      function showScreen(name) {
+        homeScreen.classList.toggle('active', name === 'home');
+        gameScreen.classList.toggle('active', name === 'game');
+        gameOverModal.classList.remove('visible');
+      }
+
+      function buildHolesBoard() {
+        const cfg = MODES[selectedMode];
+        holesGrid.className = `holes-grid cols-${cfg.cols}`;
+        holesGrid.innerHTML = '';
+        holeStates = [];
+
+        for (let i = 0; i < cfg.holes; i++) {
+          const slot = document.createElement('button');
+          slot.type = 'button';
+          slot.className = 'hole-slot';
+          slot.dataset.holeIndex = String(i);
+          slot.setAttribute('aria-label', `Hole ${i + 1}`);
+          slot.style.setProperty('--mole-color', MOLE_COLORS[i % MOLE_COLORS.length]);
+
+          const mask = document.createElement('div');
+          mask.className = 'hole-mask';
+          const creature = document.createElement('div');
+          creature.className = 'creature';
+          const numEl = document.createElement('span');
+          numEl.className = 'mole-number';
+          numEl.textContent = '';
+          creature.appendChild(numEl);
+          mask.appendChild(creature);
+
+          const pit = document.createElement('div');
+          pit.className = 'hole-pit';
+          const rim = document.createElement('div');
+          rim.className = 'hole-rim';
+
+          const keyBadge = document.createElement('span');
+          keyBadge.className = 'hole-key-badge';
+          keyBadge.textContent = HOLE_KEYS[i] || '';
+
+          slot.append(mask, pit, rim, keyBadge);
+          slot.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            whackHole(i);
+          });
+          holesGrid.appendChild(slot);
+
+          holeStates.push({ slotEl: slot, numEl, creatureEl: creature, value: null, active: false, hit: false, waveId: 0 });
+        }
+      }
+
+      function updateHud() {
+        scorePill.textContent = `⭐ ${score}`;
+        timerPill.textContent = `⏱️ ${Math.max(0, timeLeft)}s`;
+        timerPill.classList.toggle('urgent', timeLeft <= 7 && phase === 'playing');
+        levelPill.textContent = `Lvl ${level}`;
+
+        if (lives !== null) {
+          livesPill.style.display = 'inline-flex';
+          livesPill.textContent = lives > 0 ? '❤️'.repeat(lives) : '💔';
+        } else {
+          livesPill.style.display = 'none';
+        }
+
+        const mult = getMultiplier();
+        comboPill.className = 'stat-pill combo' + (isFrenzy ? ' frenzy' : '');
+        comboPill.textContent = isFrenzy ? `🔥 FRENZY ${mult}×` : (combo >= 2 ? `🔥 ${combo} · ${mult}×` : `${mult}×`);
+
+        boardCard.classList.toggle('is-frenzy', isFrenzy);
+        targetBanner.classList.toggle('is-frenzy', isFrenzy && !isGoldenWave);
+        targetBanner.classList.toggle('is-golden', isGoldenWave);
+        targetTagEl.textContent = isGoldenWave ? 'GOLDEN ×3!' : (isFrenzy ? 'FRENZY MODE!' : '');
+      }
+
+      function showHolePopup(slotEl, text, cls) {
+        const pop = document.createElement('span');
+        pop.className = `hole-pop ${cls}`;
+        pop.textContent = text;
+        slotEl.appendChild(pop);
+        setTimeout(() => pop.remove(), 660);
+      }
+
+      function spawnBurst(slotEl, color) {
+        for (let i = 0; i < 8; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'burst-dot';
+          const angle = (i / 8) * Math.PI * 2;
+          const dist = 36 + Math.random() * 24;
+          dot.style.left = '50%';
+          dot.style.top = '45%';
+          dot.style.background = color;
+          dot.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          dot.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+          slotEl.appendChild(dot);
+          setTimeout(() => dot.remove(), 500);
+        }
+      }
+
+      function hideAllHoles() {
+        holeStates.forEach((h) => {
+          h.active = false;
+          h.value = null;
+          h.slotEl.classList.remove('is-up', 'is-hit', 'is-golden');
+        });
+      }
+
+      function spawnNextWave() {
+        if (phase !== 'playing') return;
+        if (waveTimeoutHandle) clearTimeout(waveTimeoutHandle);
+
+        const cfg = MODES[selectedMode];
+        waveId += 1;
+        waveResolved = false;
+        const myWave = waveId;
+
+        hideAllHoles();
+
+        // Pick target number & occasional golden target (12% chance)
+        currentTarget = randInt(1, cfg.maxNum);
+        isGoldenWave = rng() < 0.12;
+        targetNumEl.textContent = String(currentTarget);
+        updateHud();
+
+        // Pick how many holes pop up (all 4 in Kids, up to 4-6 in bigger grids so kids can scan fast)
+        const activeCount = Math.min(cfg.holes, Math.max(3, Math.min(cfg.holes, Math.floor(cfg.holes * 0.72) + (level >= 3 ? 1 : 0))));
+        const indices = Array.from({ length: cfg.holes }, (_, i) => i);
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        const chosen = indices.slice(0, activeCount);
+        const targetHoleIdx = chosen[Math.floor(rng() * chosen.length)];
+
+        // Populate distinct numbers guaranteeing the target appears exactly once
+        const usedNums = new Set([currentTarget]);
+        chosen.forEach((holeIdx) => {
+          const h = holeStates[holeIdx];
+          let val;
+          if (holeIdx === targetHoleIdx) {
+            val = currentTarget;
+            if (isGoldenWave) h.slotEl.classList.add('is-golden');
+          } else {
+            do {
+              val = randInt(1, cfg.maxNum);
+            } while (usedNums.has(val) && usedNums.size < cfg.maxNum);
+            usedNums.add(val);
+          }
+          h.value = val;
+          h.active = true;
+          h.hit = false;
+          h.waveId = myWave;
+          h.numEl.textContent = String(val);
+          h.slotEl.setAttribute('aria-label', `Hole ${holeIdx + 1}: ${val}`);
+          h.slotEl.classList.add('is-up');
+        });
+
+        const stayMs = getStayDurationMs();
+        waveTimeoutHandle = setTimeout(() => {
+          if (phase !== 'playing' || myWave !== waveId || waveResolved) return;
+          // Missed target: no points, reset combo
+          combo = 0;
+          isFrenzy = false;
+          updateHud();
+          hideAllHoles();
+          waveTimeoutHandle = setTimeout(spawnNextWave, 280);
+        }, stayMs);
+      }
+
+      function whackHole(holeIdx) {
+        if (phase !== 'playing') return;
+        const h = holeStates[holeIdx];
+        if (!h || !h.active || h.hit || h.waveId !== waveId || waveResolved) return;
+
+        const cfg = MODES[selectedMode];
+        h.hit = true;
+        h.slotEl.classList.add('is-hit');
+
+        if (h.value === currentTarget) {
+          waveResolved = true;
+          if (waveTimeoutHandle) clearTimeout(waveTimeoutHandle);
+
+          correctHits += 1;
+          combo += 1;
+          if (combo > maxCombo) maxCombo = combo;
+          if (combo >= 5) isFrenzy = true;
+
+          const mult = getMultiplier();
+          const base = isGoldenWave ? 30 : 10;
+          const gained = base * mult;
+          score += gained;
+          level = Math.min(8, Math.floor(correctHits / 4) + 1);
+
+          playPopSound(isGoldenWave);
+          spawnBurst(h.slotEl, isGoldenWave ? '#FFC43D' : '#FFFFFF');
+          showHolePopup(h.slotEl, isGoldenWave ? `+${gained} GOLD!` : `+${gained}`, isGoldenWave ? 'gold' : 'ok');
+          updateHud();
+
+          setTimeout(() => {
+            if (phase === 'playing') spawnNextWave();
+          }, 260);
+        } else {
+          wrongHits += 1;
+          combo = 0;
+          isFrenzy = false;
+          playBonkWrong();
+
+          if (cfg.penalty > 0) {
+            score = Math.max(0, score - cfg.penalty);
+            showHolePopup(h.slotEl, `-${cfg.penalty}`, 'bad');
+          } else {
+            showHolePopup(h.slotEl, 'Try again!', 'bad');
+          }
+
+          boardCard.classList.remove('shake-wrong');
+          void boardCard.offsetWidth;
+          boardCard.classList.add('shake-wrong');
+
+          if (lives !== null) {
+            lives -= 1;
+            updateHud();
+            if (lives <= 0) {
+              endGame('Out of Lives!');
+              return;
+            }
+          } else {
+            updateHud();
+          }
+        }
+      }
+
+      function startGameTimer() {
+        if (gameTimerHandle) clearInterval(gameTimerHandle);
+        gameTimerHandle = setInterval(() => {
+          if (phase !== 'playing') return;
+          timeLeft -= 1;
+          updateHud();
+          if (timeLeft <= 0) {
+            endGame("Time's Up!");
+          }
+        }, 1000);
+      }
+
+      function beginCountdownThenPlay() {
+        phase = 'countdown';
+        let count = 3;
+        countdownNum.textContent = String(count);
+        countdownOverlay.classList.add('visible');
+        pauseOverlay.classList.remove('visible');
+        playBeep(false);
+
+        countdownHandle = setInterval(() => {
+          count -= 1;
+          if (count > 0) {
+            countdownNum.textContent = String(count);
+            countdownNum.style.animation = 'none';
+            void countdownNum.offsetWidth;
+            countdownNum.style.animation = '';
+            playBeep(false);
+          } else {
+            clearInterval(countdownHandle);
+            countdownHandle = null;
+            countdownOverlay.classList.remove('visible');
+            playBeep(true);
+            phase = 'playing';
+            startGameTimer();
+            spawnNextWave();
+          }
+        }, 720);
+      }
+
+      function startGame(dailyMode = false, seedOverride = null) {
+        clearAllTimers();
+        isDaily = dailyMode;
+        const cfg = MODES[selectedMode];
+
+        if (dailyMode) {
+          activeSeed = `wan-daily-${getTodayKey()}-${selectedMode}`;
+        } else if (seedOverride) {
+          activeSeed = seedOverride;
+        } else {
+          activeSeed = `wan-${Date.now()}-${Math.random()}`;
+        }
+        rng = makeRng(activeSeed);
+
+        score = 0;
+        timeLeft = cfg.duration;
+        level = 1;
+        lives = cfg.lives;
+        correctHits = 0;
+        wrongHits = 0;
+        combo = 0;
+        maxCombo = 0;
+        isFrenzy = false;
+        isGoldenWave = false;
+        waveId = 0;
+        targetNumEl.textContent = '?';
+        pauseBtn.textContent = '⏸ Pause';
+
+        buildHolesBoard();
+        updateHud();
+        showScreen('game');
+        beginCountdownThenPlay();
+      }
+
+      function togglePause() {
+        if (phase === 'playing') {
+          phase = 'paused';
+          if (waveTimeoutHandle) clearTimeout(waveTimeoutHandle);
+          pauseOverlay.classList.add('visible');
+          pauseBtn.textContent = '▶ Resume';
+        } else if (phase === 'paused') {
+          phase = 'playing';
+          pauseOverlay.classList.remove('visible');
+          pauseBtn.textContent = '⏸ Pause';
+          spawnNextWave();
+        }
+      }
+
+      function getRating(sc) {
+        if (sc >= 400) return { grade: 'S', msg: 'Arcade Superstar! Unbelievable reflexes! 🌟' };
+        if (sc >= 220) return { grade: 'A', msg: 'Awesome smashing! Lightning-fast eyes! ⚡' };
+        if (sc >= 100) return { grade: 'B', msg: 'Great job! Keep that combo rolling! 🔥' };
+        return { grade: 'C', msg: 'Fun warm-up! Try again to smash your record! 😄' };
+      }
+
+      function spawnConfetti() {
+        const colors = ['#FFC43D', '#2563EB', '#EC4899', '#22C55E', '#F97316', '#7C3AED'];
+        for (let i = 0; i < 64; i++) {
+          const p = document.createElement('span');
+          p.className = 'confetti-piece';
+          p.style.left = `${Math.random() * 100}vw`;
+          p.style.background = colors[i % colors.length];
+          p.style.animationDuration = `${1.8 + Math.random() * 1.4}s`;
+          p.style.animationDelay = `${Math.random() * 0.4}s`;
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 3600);
+        }
+      }
+
+      function endGame(titleText) {
+        phase = 'over';
+        clearAllTimers();
+        hideAllHoles();
+
+        const bestMap = loadBest();
+        const prev = bestMap[selectedMode] || { score: 0, combo: 0 };
+        const isNewBest = score > prev.score;
+        if (isNewBest) {
+          bestMap[selectedMode] = { score, combo: Math.max(maxCombo, prev.combo) };
+          saveBest(bestMap);
+        }
+        const bestScore = bestMap[selectedMode] ? bestMap[selectedMode].score : score;
+
+        saveLeaderboard({
+          mode: selectedMode,
+          score,
+          correctHits,
+          wrongHits,
+          maxCombo,
+          isDaily,
+          date: new Date().toISOString(),
+        });
+
+        lastResult = {
+          mode: selectedMode,
+          modeLabel: MODES[selectedMode].label,
+          score,
+          best: bestScore,
+          correctHits,
+          wrongHits,
+          maxCombo,
+          seed: activeSeed,
+        };
+
+        const rating = getRating(score);
+        rankBadge.textContent = rating.grade;
+        overTitle.textContent = isNewBest && score > 0 ? 'New High Score!' : titleText;
+        newBestPill.classList.toggle('visible', isNewBest && score > 0);
+        overSub.textContent = rating.msg;
+        overScore.textContent = String(score);
+        overBest.textContent = String(bestScore);
+        overHits.textContent = `${correctHits} / ${wrongHits}`;
+        overCombo.textContent = `${maxCombo}×`;
+        shareFeedback.textContent = '';
+
+        updateHomeBest();
+        gameOverModal.classList.add('visible');
+
+        if (isNewBest && score > 0) {
+          playWinSound();
+          spawnConfetti();
+        }
+      }
+
+      function buildChallengeUrl() {
+        const url = new URL(window.location.href.split('?')[0]);
+        url.searchParams.set('mode', lastResult ? lastResult.mode : selectedMode);
+        url.searchParams.set('seed', lastResult ? lastResult.seed : activeSeed || `wan-${Date.now()}`);
+        return url.toString();
+      }
+
+      function downloadScoreCardImage() {
+        if (!lastResult) return;
+        const c = document.createElement('canvas');
+        c.width = 640;
+        c.height = 360;
+        const ctx = c.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, 640, 360);
+        grad.addColorStop(0, '#2563EB');
+        grad.addColorStop(1, '#7C3AED');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 640, 360);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.roundRect(28, 28, 584, 304, 28);
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = '#14213D';
+        ctx.stroke();
+
+        ctx.fillStyle = '#2563EB';
+        ctx.font = '700 20px Fredoka, sans-serif';
+        ctx.fillText('KiddoPlay – Play. Learn. Grow.', 320, 66);
+
+        ctx.fillStyle = '#14213D';
+        ctx.font = '700 36px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('WHACK-A-NUMBER', 320, 108);
+
+        ctx.fillStyle = '#F97316';
+        ctx.font = '700 66px Fredoka, sans-serif';
+        ctx.fillText(`${lastResult.score} PTS`, 320, 184);
+
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 22px Fredoka, sans-serif';
+        ctx.fillText(`${lastResult.modeLabel}  •  Hits: ${lastResult.correctHits}  •  Max Combo: ${lastResult.maxCombo}`, 320, 232);
+
+        ctx.fillStyle = '#16A34A';
+        ctx.font = '700 19px Fredoka, sans-serif';
+        ctx.fillText('Spot It. Tap It. Smash Your High Score!', 320, 272);
+
+        ctx.fillStyle = '#0F1C38';
+        ctx.font = '700 18px Fredoka, sans-serif';
+        ctx.fillText('Play free at KiddoPlay.in', 320, 308);
+
+        const a = document.createElement('a');
+        a.download = `kiddoplay-whack-a-number-${lastResult.score}.png`;
+        a.href = c.toDataURL('image/png');
+        a.click();
+        shareFeedback.textContent = '🖼️ Score card PNG saved!';
+      }
+
+      async function copyText(text, msg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          shareFeedback.textContent = msg;
+        } catch (e) {
+          shareFeedback.textContent = msg;
+          window.prompt('Copy this:', text);
+        }
+      }
+
+      function syncModeUI() {
+        modeBtns.forEach((b) => b.classList.toggle('selected', b.dataset.mode === selectedMode));
+        updateHomeBest();
+      }
+
+      // Event Listeners
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedMode = btn.dataset.mode;
+          syncModeUI();
+        });
+      });
+
+      playNowBtn.addEventListener('click', () => startGame(false, activeSeed));
+      dailyBtn.addEventListener('click', () => startGame(true));
+      randomBtn.addEventListener('click', () => {
+        const keys = Object.keys(MODES);
+        selectedMode = keys[Math.floor(Math.random() * keys.length)];
+        syncModeUI();
+        startGame(false, null);
+      });
+
+      clearChallengeBtn.addEventListener('click', () => {
+        activeSeed = null;
+        challengeBar.classList.remove('visible');
+        window.history.replaceState({}, '', window.location.pathname);
+      });
+
+      homeBtn.addEventListener('click', () => {
+        clearAllTimers();
+        phase = 'home';
+        showScreen('home');
+        updateHomeBest();
+      });
+
+      overHomeBtn.addEventListener('click', () => {
+        clearAllTimers();
+        phase = 'home';
+        showScreen('home');
+        updateHomeBest();
+      });
+
+      pauseBtn.addEventListener('click', togglePause);
+      resumeBtn.addEventListener('click', togglePause);
+      restartBtn.addEventListener('click', () => startGame(isDaily, isDaily ? activeSeed : null));
+      playAgainBtn.addEventListener('click', () => startGame(isDaily, null));
+
+      soundBtnHome.addEventListener('click', toggleSound);
+      soundBtnGame.addEventListener('click', toggleSound);
+
+      challengeBtn.addEventListener('click', () => {
+        const invite = `🔨 KiddoPlay Whack-a-Number Challenge!\nCan you smash my high score? Play at KiddoPlay.in:\n${buildChallengeUrl()}`;
+        copyText(invite, '🔗 KiddoPlay challenge link copied!');
+      });
+
+      shareImageBtn.addEventListener('click', downloadScoreCardImage);
+
+      shareWaBtn.addEventListener('click', () => {
+        if (!lastResult) return;
+        const url = buildChallengeUrl();
+        const msg =
+          `🔨 Whack-a-Number on KiddoPlay (${lastResult.modeLabel})\n` +
+          `⭐ Score: ${lastResult.score} pts | 🔥 Best Combo: ${lastResult.maxCombo}\n` +
+          `✅ Hits: ${lastResult.correctHits} | ❌ Wrong: ${lastResult.wrongHits}\n` +
+          `Can you smash my high score? Play on KiddoPlay.in: ${url}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        copyText(msg, '💬 WhatsApp share ready & copied!');
+      });
+
+      // Keyboard controls: 1-9, 0, -, = map to holes 1..12; P pauses
+      window.addEventListener('keydown', (e) => {
+        if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key.toLowerCase() === 'p' && (phase === 'playing' || phase === 'paused')) {
+          e.preventDefault();
+          togglePause();
+          return;
+        }
+        if (phase === 'playing') {
+          const idx = HOLE_KEYS.indexOf(e.key);
+          if (idx !== -1 && idx < holeStates.length) {
+            e.preventDefault();
+            whackHole(idx);
+          }
+        }
+      });
+
+      // Check URL params for Friend Challenge
+      const params = new URLSearchParams(window.location.search);
+      const pMode = params.get('mode');
+      const pSeed = params.get('seed');
+      if (pSeed) {
+        if (pMode && MODES[pMode]) selectedMode = pMode;
+        activeSeed = pSeed;
+        challengeBarText.textContent = `🔗 Friend Challenge: ${MODES[selectedMode].label}! Same targets!`;
+        challengeBar.classList.add('visible');
+      }
+
+      syncSoundUI();
+      syncModeUI();
+    })();
+  </script>
+{% include "game/partials/game_seo_section.html" %}
+</body>
+</html>

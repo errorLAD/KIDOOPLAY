@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Page Not Found – KiddoPlay | Play. Learn. Grow.</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/kiddoplay-favicon.svg' %}">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: "Fredoka", "Segoe UI", system-ui, sans-serif;
+      background: linear-gradient(155deg, #b6e4fe 0%, #fffdf5 55%, #fce7f3 100%);
+      color: #0f1c38;
+      text-align: center;
+    }
+    .kp-err-card {
+      max-width: 520px;
+      width: 100%;
+      background: #ffffff;
+      border: 4px solid #0f1c38;
+      border-radius: 28px;
+      box-shadow: 0 8px 0 #0f1c38;
+      padding: 36px 26px;
+    }
+    .kp-err-emoji { font-size: 4rem; line-height: 1.1; }
+    .kp-err-code { font-size: 1rem; font-weight: 900; color: #b81d62; letter-spacing: 1px; margin: 8px 0 4px; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 900; }
+    p { margin: 0 0 22px; font-size: 1.05rem; color: #334155; line-height: 1.5; }
+    .kp-err-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: 14px;
+      border: 3px solid #0f1c38;
+      box-shadow: 0 4px 0 #0f1c38;
+      font-weight: 800;
+      text-decoration: none;
+      color: #0f1c38;
+      background: #fbc42f;
+    }
+    a.alt { background: #e0f2fe; }
+  </style>
+</head>
+<body>
+  <main class="kp-err-card">
+    <div class="kp-err-emoji" aria-hidden="true">🧭</div>
+    <div class="kp-err-code">ERROR 404</div>
+    <h1>Oops! This page wandered off!</h1>
+    <p>We couldn’t find the page you were looking for on KiddoPlay.in. Let’s get you back to playing and learning!</p>
+    <div class="kp-err-btns">
+      <a href="/">🏠 Go Home</a>
+      <a href="/educational-games/" class="alt">🎮 Browse All Games</a>
+      <a href="/math-tables/" class="alt">🧮 Math Tables</a>
+    </div>
+  </main>
+</body>
+</html>

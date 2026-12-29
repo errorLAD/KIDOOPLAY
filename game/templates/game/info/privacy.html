@@ -1,0 +1,113 @@
+<div class="kp-review-banner" role="note" aria-label="Owner review notice">
+  <strong>Owner Review Required Before Publication:</strong>
+  This Privacy Policy reflects the actual KiddoPlay.in source code reviewed on December 28, 2026.
+  Before public launch, the website owner must review and verify it against their live hosting setup
+  (HTTPS, server logs, backups, database retention, CDN/proxy) and applicable children’s privacy laws,
+  including India’s Digital Personal Data Protection Act, 2023 (DPDP Act), parental consent obligations,
+  and official grievance/privacy contact details.
+</div>
+
+<section class="kp-section">
+  <h2>Our Privacy-First Approach</h2>
+  <p>
+    <strong>KiddoPlay</strong> (<a href="https://kiddoplay.in">https://kiddoplay.in</a>) is built
+    for children aged <strong>2–12 years</strong>, parents, and teachers. We deliberately minimize
+    data collection: there are <strong>no child accounts</strong>, <strong>no email sign-ups</strong>,
+    <strong>no public chat rooms</strong>, <strong>no behavioural advertising</strong>, and
+    <strong>no analytics SDKs</strong> inside the application.
+  </p>
+</section>
+
+<section class="kp-section">
+  <h2>1. Information Collected (and Not Collected)</h2>
+  <h3>Information we do NOT ask children to provide</h3>
+  <ul>
+    <li>No account creation, login, username/password, email address, phone number, home address, or payment information is required to play games.</li>
+    <li>No camera, microphone, GPS location, or contacts permissions are requested by KiddoPlay games.</li>
+    <li>No open chat, comments, user profiles, or public social feeds exist on the platform.</li>
+  </ul>
+
+  <h3>Information processed for optional classroom multiplayer rooms</h3>
+  <p>
+    When a teacher creates a live classroom room (using the Teacher Panel or quick-launch match
+    cards) or a student joins using a room code at <code>/join/</code>, the application stores the
+    following in the site’s database (currently SQLite in the source configuration):
+  </p>
+  <ul>
+    <li><strong>GameRoom records:</strong> room code, match name, mode, topic, difficulty, team names (e.g., “Blue Titans” / “Red Dragons”), scores, rope position, timer state, and generated questions.</li>
+    <li><strong>Player records (when joining via <code>/join/</code>):</strong> the display name/nickname entered by the player, chosen team (Blue/Red), temporary WebSocket channel ID, correct/wrong answer counts, and cumulative response time.</li>
+    <li><strong>MatchAnalytics records (when a live match finishes):</strong> room code, match name, topic, difficulty, team names, final scores, aggregate correct/wrong counts, winner, duration, and timestamp.</li>
+  </ul>
+  <p>
+    <strong>Recommendation for parents and teachers:</strong> Please use friendly team names,
+    initials, or nicknames rather than a child’s full legal name or any personal details.
+  </p>
+</section>
+
+<section class="kp-section">
+  <h2>2. How Information Is Used</h2>
+  <ul>
+    <li>To run real-time multiplayer classroom matches and display live scores/results on smartboards and joined devices.</li>
+    <li>To show match summaries inside the Teacher Panel (<code>/teacher/</code>).</li>
+    <li>To remember game progress, stickers, badges, high scores, and sound settings locally inside your browser so learners do not lose their progress on their own device.</li>
+    <li>We do <strong>not</strong> sell personal data, show targeted ads, or build behavioural profiles of children.</li>
+  </ul>
+</section>
+
+<section class="kp-section">
+  <h2>3. Browser Storage &amp; Cookies</h2>
+  <p>
+    KiddoPlay uses <strong>essential Django middleware</strong> (sessions and CSRF protection for
+    applicable requests) and browser <strong><code>localStorage</code></strong> to save sound
+    preferences, stars, stickers, badges, artwork saved in Coloring Studio, and solo game high
+    scores directly on your device. That <code>localStorage</code> data is never uploaded to
+    KiddoPlay servers. For a full list of exact keys and how to clear them, please read our
+    <a href="{% url 'game:cookies' %}">Cookie Policy</a>.
+  </p>
+</section>
+
+<section class="kp-section">
+  <h2>4. Children’s Privacy &amp; Parental Rights</h2>
+  <p>
+    Because KiddoPlay is intended for children aged <strong>2–12 years</strong>, we design core
+    activities to work without collecting personal information:
+  </p>
+  <ul>
+    <li><strong>Parent-gated controls:</strong> Inside Little Learners (2–5), Junior Learners (6–9), and Smart Learners (9–12), sound, hint, and progress-reset settings sit behind a grown-up check (a simple multiplication question).</li>
+    <li><strong>No external links inside age hubs:</strong> The three age-group learning hubs and GK Team Battle load only local scripts, styles, and audio clips, keeping young children inside the learning experience.</li>
+    <li><strong>Parental rights (DPDP Act, 2023 &amp; applicable laws):</strong> Parents and legal guardians may clear local browser progress at any time directly on their device. Once verified contact details are published by the website owner, parents/guardians should also be able to request review or deletion of any player nickname or classroom room record stored in the server database, and withdraw any consent where applicable.</li>
+  </ul>
+</section>
+
+<section class="kp-section">
+  <h2>5. Third-Party Services &amp; External Links</h2>
+  <p>Based on inspection of the actual KiddoPlay application:</p>
+  <ul>
+    <li><strong>Google Fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>):</strong> Loaded on the main site layout (homepage, info pages, Teacher Panel, Join page) and standalone arcade games to display the <em>Fredoka</em> and <em>Outfit</em> fonts. When loaded, your browser connects to Google’s servers, which may receive standard technical request metadata (such as IP address and browser user-agent). <em>Note:</em> Little Learners, Junior Learners, Smart Learners, and GK Team Battle do <strong>not</strong> load Google Fonts or any other third-party URLs.</li>
+    <li><strong>Optional WhatsApp Share Buttons:</strong> Result screens in <em>Memory Match</em>, <em>Higher or Lower</em>, <em>Whack-a-Number</em>, and <em>Word Scramble</em> include an optional share button that opens <code>https://wa.me/</code> with pre-filled score text. Nothing is sent to WhatsApp unless a user or grown-up actively clicks that button.</li>
+    <li><strong>No Advertising or Analytics Trackers:</strong> The codebase currently contains no Google Analytics, Google AdSense, Meta Pixel, or other third-party advertising/tracking scripts.</li>
+  </ul>
+</section>
+
+<section class="kp-section">
+  <h2>6. Data Retention, Security &amp; Deletion</h2>
+  <ul>
+    <li><strong>Local browser data:</strong> Remains on your device until you use the Reset buttons inside the learning hubs or clear your browser’s site data/storage.</li>
+    <li><strong>Classroom database records:</strong> In the current application code, <code>GameRoom</code>, <code>Player</code>, and <code>MatchAnalytics</code> records remain in the database until manually removed by the site administrator. There is currently no automated scheduled deletion job in the codebase.</li>
+    <li><strong>Security note (no over-claims):</strong> Minimizing personal data reduces privacy risk. However, the site owner should ensure production deployment runs over HTTPS with hardened server settings (such as disabling debug mode, rotating secret keys, restricting allowed hosts, and protecting database/admin access) before opening the platform to the public.</li>
+  </ul>
+</section>
+
+<section class="kp-section">
+  <h2>7. Privacy-Related Contact Information</h2>
+  <p>
+    Official privacy/grievance officer email and postal contact details have not yet been published
+    in this application repository. Before public launch, the website owner must add a verified
+    privacy contact address on this page and on the <a href="{% url 'game:contact' %}">Contact Us</a>
+    page.
+  </p>
+  <p>
+    Any future updates to this Privacy Policy will be published on this page with an updated
+    “Last updated” date.
+  </p>
+</section>

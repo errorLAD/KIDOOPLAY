@@ -1,0 +1,241 @@
+<section class="kp-section">
+  <div class="kp-faq-toolbar">
+    <p class="kp-faq-intro">
+      Tap any question below to expand the answer. Everything here reflects the actual features on
+      <strong>KiddoPlay.in</strong>.
+    </p>
+    <div class="kp-faq-controls">
+      <button type="button" id="faqExpandAll" class="kp-mini-btn">Expand all</button>
+      <button type="button" id="faqCollapseAll" class="kp-mini-btn">Collapse all</button>
+    </div>
+  </div>
+
+  <div class="kp-faq-list">
+    <div class="kp-faq-item is-open">
+      <h2 class="kp-faq-q-wrap">
+        <button type="button" class="kp-faq-trigger" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">
+          <span>What is KiddoPlay?</span>
+          <span class="kp-faq-icon" aria-hidden="true">+</span>
+        </button>
+      </h2>
+      <div id="faq-a1" class="kp-faq-panel" role="region" aria-labelledby="faq-q1">
+        <p>
+          <strong>KiddoPlay</strong> (<a href="https://kiddoplay.in">KiddoPlay.in</a>) is an
+          interactive educational gaming platform for children aged <strong>2–12 years</strong>,
+          parents, and teachers. It includes three dedicated age-group learning hubs (Little
+          Learners, Junior Learners, and Smart Learners), standalone games such as Memory Match,
+          Spelling Race, Coloring Studio, Pizza Fractions, Number Catcher, Coin Collector, Word
+          Scramble, Higher or Lower, and Whack-a-Number, plus live two-team classroom games like
+          Classroom Battle and GK Team Battle.
+        </p>
+      </div>
+    </div>
+
+    <div class="kp-faq-item">
+      <h2 class="kp-faq-q-wrap">
+        <button type="button" class="kp-faq-trigger" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+          <span>Is KiddoPlay free?</span>
+          <span class="kp-faq-icon" aria-hidden="true">+</span>
+        </button>
+      </h2>
+      <div id="faq-a2" class="kp-faq-panel" role="region" aria-labelledby="faq-q2" hidden>
+        <p>
+          Yes. All games and learning hubs currently on KiddoPlay.in are free to play directly in
+          your browser with no subscriptions, no paywalls, and no in-game purchases. There are also
+          no advertisements or ad trackers in the application.
+        </p>
+      </div>
+    </div>
+
+    <div class="kp-faq-item">
+      <h2 class="kp-faq-q-wrap">
+        <button type="button" class="kp-faq-trigger" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+          <span>Which age groups can play?</span>
+          <span class="kp-faq-icon" aria-hidden="true">+</span>
+        </button>
+      </h2>
+      <div id="faq-a3" class="kp-faq-panel" role="region" aria-labelledby="faq-q3" hidden>
+        <p>KiddoPlay is organized for children aged <strong>2–12 years</strong> across three hubs:</p>
+        <ul>
+          <li><strong><a href="{% url 'game:little_learners' %}">Little Learners (Ages 2–5)</a>:</strong> ABCs, numbers, phonics, animals, shapes, colours, and gentle toddler mini-games with voice clips.</li>
+          <li><strong><a href="{% url 'game:junior_learners' %}">Junior Learners (Ages 6–9)</a>:</strong> 10 games and 6 categories across Maths, English, Science, GK, Logic, and Computer basics.</li>
+          <li><strong><a href="{% url 'game:smart_learners' %}">Smart Learners (Ages 9–12)</a>:</strong> 12 challenges including algebra, fractions, Sudoku Junior, Code Breaker, algorithms, Science Lab Quiz, and Geography Explorer.</li>
+        </ul>
+        <p>Multi-age games like GK Team Battle and Practice &amp; Learn Arena also let you pick the level that fits your learner best.</p>
+      </div>
+    </div>
+
+    <div class="kp-faq-item">
+      <h2 class="kp-faq-q-wrap">
+        <button type="button" class="kp-faq-trigger" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+          <span>Do children need an account?</span>
+          <span class="kp-faq-icon" aria-hidden="true">+</span>
+        </button>
+      </h2>
+      <div id="faq-a4" class="kp-faq-panel" role="region" aria-labelledby="faq-q4" hidden>
+        <p>
+          <strong>No.</strong> Children never need to sign up, log in, or enter an email address,
+          phone number, or password to play any game. Only the optional multiplayer classroom join
+          screen (<code>/join/</code>) asks for a short display name/nickname so teammates can see
+          who joined — we recommend using friendly nicknames or initials only.
+        </p>
+      </div>
+    </div>
+
+    <div class="kp-faq-item">
+      <h2 class="kp-faq-q-wrap">
+        <button type="button" class="kp-faq-trigger" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+          <span>Can I play on mobile?</span>
+          <span class="kp-faq-icon" aria-hidden="true">+</span>
+        </button>
+      </h2>
+      <div id="faq-a5" class="kp-faq-panel" role="region" aria-labelledby="faq-q5" hidden>
+        <p>
+          Yes. KiddoPlay is built with responsive web layouts and touch-friendly buttons, so games
+          work on smartphones, tablets, laptops, desktops, and classroom smartboards without
+          downloading an app. A PWA manifest (<code>/manifest.webmanifest</code>) is also included
+          so compatible browsers can add KiddoPlay to a home screen if desired. (Note: dual-team
+          smartboard battles are easiest to enjoy on a wider tablet, laptop, or classroom screen.)
+        </p>
+      </div>
+    </div>
+
+    <div class="kp-faq-item">
+      <h2 class="kp-faq-q-wrap">
+        <button type="button" class="kp-faq-trigger" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+          <span>Can teachers use KiddoPlay in classrooms?</span>
+          <span class="kp-faq-icon" aria-hidden="true">+</span>
+        </button>
+      </h2>
+      <div id="faq-a6" class="kp-faq-panel" role="region" aria-labelledby="faq-q6" hidden>
+        <p>
+          Absolutely! The <a href="{% url 'game:teacher' %}">Teacher Panel</a> lets educators
+          create custom tug-of-war maths matches (Classroom Battle, Team Relay, Team vs Computer,
+          or Individual Challenge), pick from 10 maths topics and 5 difficulty levels, and share a
+          6-character room code for student devices at <code>/join/</code>. Teachers also love
+          <strong>Spelling Race</strong>, <strong>GK Team Battle</strong>, and the untimed
+          <strong>Practice &amp; Learn Arena</strong>. Visit our
+          <a href="{% url 'game:parents' %}">Parents &amp; Teachers</a> page for more classroom ideas.
+        </p>
+      </div>
+    </div>
+
+    <div class="kp-faq-item">
+      <h2 class="kp-faq-q-wrap">
+        <button type="button" class="kp-faq-trigger" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">
+          <span>How can I report a problem?</span>
+          <span class="kp-faq-icon" aria-hidden="true">+</span>
+        </button>
+      </h2>
+      <div id="faq-a7" class="kp-faq-panel" role="region" aria-labelledby="faq-q7" hidden>
+        <p>
+          Please visit our <a href="{% url 'game:contact' %}">Contact Us</a> page for current
+          status and reporting guidance. Official support email details have not been published on
+          the site yet — once added by the site owner, please include the game name, page URL,
+          device/browser type, and a short description of the issue (without sharing any child’s
+          personal information).
+        </p>
+      </div>
+    </div>
+
+    <div class="kp-faq-item">
+      <h2 class="kp-faq-q-wrap">
+        <button type="button" class="kp-faq-trigger" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">
+          <span>Where is game progress saved?</span>
+          <span class="kp-faq-icon" aria-hidden="true">+</span>
+        </button>
+      </h2>
+      <div id="faq-a8" class="kp-faq-panel" role="region" aria-labelledby="faq-q8" hidden>
+        <p>
+          Stickers, stars, badges, high scores, Coloring Studio drawings, and sound settings are
+          stored locally inside your browser’s <code>localStorage</code> on your own device.
+          Because it stays local, clearing browser data or switching devices will reset progress.
+          See our <a href="{% url 'game:cookies' %}">Cookie Policy</a> for the full list of storage
+          keys.
+        </p>
+      </div>
+    </div>
+
+    <div class="kp-faq-item">
+      <h2 class="kp-faq-q-wrap">
+        <button type="button" class="kp-faq-trigger" aria-expanded="false" aria-controls="faq-a9" id="faq-q9">
+          <span>Are there ads or public chat rooms on KiddoPlay?</span>
+          <span class="kp-faq-icon" aria-hidden="true">+</span>
+        </button>
+      </h2>
+      <div id="faq-a9" class="kp-faq-panel" role="region" aria-labelledby="faq-q9" hidden>
+        <p>
+          No. KiddoPlay currently has zero display ads, zero ad-tracking scripts, and no public
+          chat, forums, or messaging features. Read more on our
+          <a href="{% url 'game:child_safety' %}">Child Safety</a> and
+          <a href="{% url 'game:privacy' %}">Privacy Policy</a> pages.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is KiddoPlay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "KiddoPlay (KiddoPlay.in) is an interactive educational gaming platform for children aged 2–12 years, parents, and teachers, with age-group learning hubs, standalone educational games, and two-team classroom battles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is KiddoPlay free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All games and learning hubs on KiddoPlay.in are free to play directly in your browser with no subscriptions, no in-game purchases, and no advertisements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which age groups can play?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "KiddoPlay serves children aged 2–12 across Little Learners (2–5), Junior Learners (6–9), and Smart Learners (9–12), plus multi-age games."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do children need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Children do not need to create an account or submit email addresses or phone numbers to play."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. KiddoPlay uses responsive layouts and touch-friendly controls that work on phones, tablets, laptops, desktops, and classroom smartboards."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can teachers use KiddoPlay in classrooms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Teachers can use the Teacher Panel to launch custom tug-of-war maths matches, share 6-character room codes, or play Spelling Race, GK Team Battle, and Practice & Learn Arena."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I report a problem?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Visit the Contact Us page on KiddoPlay.in for current reporting guidance and note the game name, page URL, and device/browser without sharing child personal data."
+      }
+    }
+  ]
+}
+</script>

@@ -1,0 +1,163 @@
+<div class="kp-review-banner" role="note" aria-label="Owner review notice">
+  <strong>Owner Review Required Before Publication:</strong>
+  This Cookie Policy documents the exact cookies, <code>localStorage</code> keys, and third-party
+  requests found in the current KiddoPlay.in codebase. Before public launch, the website owner
+  should review it against their production hosting, CDN/analytics setup (if any is ever added),
+  and applicable Indian data protection and children’s privacy requirements.
+</div>
+
+<section class="kp-section">
+  <h2>What Are Cookies &amp; Browser Storage?</h2>
+  <p>
+    <strong>Cookies</strong> are small text files stored by your browser when a website responds to
+    a request. <strong>Browser storage</strong> (such as <code>localStorage</code>) lets a website
+    remember preferences and game progress directly on your device without sending that data back
+    with every page load.
+  </p>
+  <p>
+    KiddoPlay (<a href="https://kiddoplay.in">KiddoPlay.in</a>) uses <strong>no advertising
+    cookies</strong>, <strong>no analytics cookies</strong>, and <strong>no cross-site tracking
+    cookies</strong>.
+  </p>
+</section>
+
+<section class="kp-section">
+  <h2>1. Essential Cookies (Django Middleware)</h2>
+  <p>
+    The KiddoPlay backend runs on Django with <code>SessionMiddleware</code> and
+    <code>CsrfViewMiddleware</code> enabled. These features may set strictly necessary technical
+    cookies only when needed for core site operation and security:
+  </p>
+  <div class="kp-table-wrap">
+    <table class="kp-table">
+      <thead>
+        <tr>
+          <th scope="col">Cookie Name</th>
+          <th scope="col">Type</th>
+          <th scope="col">Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>csrftoken</code></td>
+          <td>Essential / Security</td>
+          <td>Helps protect applicable form submissions (such as Django admin forms) against cross-site request forgery.</td>
+        </tr>
+        <tr>
+          <td><code>sessionid</code></td>
+          <td>Essential / Session</td>
+          <td>Used only if a session is created (for example, when an administrator logs into the backend Django admin). Regular players do not log in.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="kp-section">
+  <h2>2. Local Browser Storage (<code>localStorage</code>)</h2>
+  <p>
+    Most preferences and game progress on KiddoPlay are stored locally inside your browser’s
+    <code>localStorage</code>. This information stays on your device and is <strong>not</strong>
+    used for tracking or advertising. Below is the complete inventory verified in the codebase:
+  </p>
+  <div class="kp-table-wrap">
+    <table class="kp-table">
+      <thead>
+        <tr>
+          <th scope="col">Key Name(s)</th>
+          <th scope="col">Area / Game</th>
+          <th scope="col">What It Remembers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>mathtug_sound_enabled</code></td>
+          <td>Global Sound Engine &amp; Victory Punch</td>
+          <td>Whether sound effects are toggled on or off.</td>
+        </tr>
+        <tr>
+          <td><code>little_learners_stickers_v1</code><br><code>little_learners_settings_v1</code></td>
+          <td>Little Learners (Ages 2–5)</td>
+          <td>Sticker rewards plus voice, SFX, and speaking-speed settings.</td>
+        </tr>
+        <tr>
+          <td><code>junior_learners_progress_v1</code><br><code>junior_learners_settings_v1</code></td>
+          <td>Junior Learners (Ages 6–9)</td>
+          <td>Completed activities, stars, badges, SFX, and hint preferences.</td>
+        </tr>
+        <tr>
+          <td><code>smart_learners_progress_v1</code><br><code>smart_learners_settings_v1</code></td>
+          <td>Smart Learners (Ages 9–12)</td>
+          <td>Scores, XP, badges, SFX, and adaptive difficulty preference.</td>
+        </tr>
+        <tr>
+          <td><code>memory_match_v1_records</code><br><code>memory_match_sound_enabled</code></td>
+          <td>Memory Match</td>
+          <td>Best moves/times and sound preference.</td>
+        </tr>
+        <tr>
+          <td><code>higher_or_lower_best_v1</code><br><code>higher_or_lower_leaderboard_v1</code><br><code>higher_or_lower_sound_v1</code></td>
+          <td>Higher or Lower</td>
+          <td>Best streak/score, local top scores, and sound preference.</td>
+        </tr>
+        <tr>
+          <td><code>whack_a_number_best_v1</code><br><code>whack_a_number_leaderboard_v1</code><br><code>whack_a_number_sound_v1</code></td>
+          <td>Whack-a-Number</td>
+          <td>Best scores, local top scores, and sound preference.</td>
+        </tr>
+        <tr>
+          <td><code>word_scramble_best_v1</code><br><code>word_scramble_daily_v1</code><br><code>word_scramble_leaderboard_v1</code><br><code>word_scramble_sound_v1</code></td>
+          <td>Word Scramble</td>
+          <td>Best scores, daily word streak/date, local top scores, and sound preference.</td>
+        </tr>
+        <tr>
+          <td><code>coin_collector_save_v1</code><br><code>pizza_fractions_save_v1</code><br><code>number_catcher_save_v1</code></td>
+          <td>Coin Collector, Pizza Fractions &amp; Number Catcher</td>
+          <td>Saved coins, unlocked items, levels, and high scores on your device.</td>
+        </tr>
+        <tr>
+          <td><code>cs_gallery</code></td>
+          <td>Magic Coloring Studio</td>
+          <td>Artwork snapshots saved locally in the studio gallery.</td>
+        </tr>
+        <tr>
+          <td><code>kiddoplay_table_world_v1</code><br><code>kiddoplay_tw_muted_v1</code><br><code>kiddoplay_tw_reduced_motion_v1</code></td>
+          <td>Table World (Ages 5–12)</td>
+          <td>Learning Passport stamps, stars, per-fact practice counts, sound mute preference, and reduced-motion preference.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="kp-section">
+  <h2>3. Third-Party Technologies</h2>
+  <ul>
+    <li><strong>Google Fonts (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>):</strong> Used on the homepage, informational pages, Teacher Panel, Join page, and standalone arcade games to load the <em>Fredoka</em> and <em>Outfit</em> typefaces. The three age-group hubs (Little, Junior, and Smart Learners) and GK Team Battle do <strong>not</strong> load Google Fonts or any other third-party URLs.</li>
+    <li><strong>Optional WhatsApp Share Links:</strong> Select solo games provide an optional button that opens <code>https://wa.me/</code> in a new tab only when clicked by the user.</li>
+    <li><strong>No Ad Networks or Analytics Tools:</strong> KiddoPlay does not currently embed Google Analytics, AdSense, Facebook/Meta Pixel, or third-party cookie-based trackers.</li>
+  </ul>
+</section>
+
+<section class="kp-section">
+  <h2>4. Managing or Clearing Cookies &amp; Storage</h2>
+  <p>You stay in control of data saved on your device:</p>
+  <ul>
+    <li><strong>In-Hub Reset Buttons:</strong> Open the grown-up gated Parent Settings menu inside Little Learners, Junior Learners, or Smart Learners to reset local stickers or progress for that hub.</li>
+    <li><strong>Browser Settings:</strong> Use your browser’s privacy/site-data settings (Chrome, Safari, Firefox, Edge, etc.) to view or clear cookies and <code>localStorage</code> for <code>kiddoplay.in</code> at any time.</li>
+  </ul>
+  <p>
+    Clearing browser storage will reset local high scores, unlocked stickers/badges, and saved
+    Coloring Studio drawings — it does not break any games.
+  </p>
+</section>
+
+<section class="kp-section">
+  <h2>5. Updates to This Policy</h2>
+  <p>
+    If KiddoPlay adds new features or third-party services in the future (for example, analytics,
+    hosting tools, or a consent banner), this Cookie Policy will be updated accordingly before
+    those technologies are enabled. See also our <a href="{% url 'game:privacy' %}">Privacy Policy</a>
+    and <a href="{% url 'game:child_safety' %}">Child Safety</a> pages.
+  </p>
+</section>

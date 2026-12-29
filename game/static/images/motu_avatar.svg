@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <radialGradient id="motuSkin" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fed7aa"/>
+      <stop offset="100%" stop-color="#fba863"/>
+    </radialGradient>
+    <linearGradient id="motuRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="motuVest" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Red Kurta Body -->
+  <path d="M 12 98 C 12 70 30 68 50 68 C 70 68 88 70 88 98 Z" fill="url(#motuRed)"/>
+
+  <!-- Dark Blue Vest / Waistcoat -->
+  <path d="M 16 98 C 16 74 32 72 38 72 L 40 98 Z" fill="url(#motuVest)"/>
+  <path d="M 84 98 C 84 74 68 72 62 72 L 60 98 Z" fill="url(#motuVest)"/>
+
+  <!-- Chubby Neck / Double Chin -->
+  <ellipse cx="50" cy="65" rx="18" ry="10" fill="#fba863"/>
+
+  <!-- Motu Hair (bald top with side hair and tuft) -->
+  <path d="M 22 45 C 16 48 16 62 26 62 C 22 55 24 48 28 46 Z" fill="#1e293b"/>
+  <path d="M 78 45 C 84 48 84 62 74 62 C 78 55 76 48 72 46 Z" fill="#1e293b"/>
+  <!-- Top hair strand / tuft -->
+  <path d="M 47 16 Q 50 8 53 16" stroke="#1e293b" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- Motu Round Chubby Head -->
+  <ellipse cx="50" cy="42" rx="26" ry="24" fill="url(#motuSkin)"/>
+
+  <!-- Ears -->
+  <ellipse cx="23" cy="44" rx="4.5" ry="7" fill="url(#motuSkin)"/>
+  <ellipse cx="77" cy="44" rx="4.5" ry="7" fill="url(#motuSkin)"/>
+
+  <!-- Eyebrows -->
+  <path d="M 33 29 Q 40 25 47 29" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  <path d="M 53 29 Q 60 25 67 29" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+
+  <!-- Big Cartoon Eyes -->
+  <ellipse cx="40" cy="36" rx="4.5" ry="5.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <ellipse cx="60" cy="36" rx="4.5" ry="5.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <circle cx="41" cy="36" r="3" fill="#1e293b"/>
+  <circle cx="61" cy="36" r="3" fill="#1e293b"/>
+  <circle cx="42" cy="35" r="1.2" fill="#ffffff"/>
+  <circle cx="62" cy="35" r="1.2" fill="#ffffff"/>
+
+  <!-- Round Nose -->
+  <ellipse cx="50" cy="42" rx="5.5" ry="4" fill="#fba863" stroke="#ea580c" stroke-width="1.5"/>
+
+  <!-- Iconic Motu Big Black Moustache (curling up at ends) -->
+  <path d="M 50 46 C 42 42 30 45 27 50 C 30 52 42 50 50 49 C 58 50 70 52 73 50 C 70 45 58 42 50 46 Z" fill="#1e293b"/>
+  <!-- Moustache Curl Tips -->
+  <path d="M 27 50 Q 25 46 27 43" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M 73 50 Q 75 46 73 43" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Cheerful Open Mouth under Moustache -->
+  <path d="M 44 52 Q 50 60 56 52 Z" fill="#b91c1c" stroke="#1e293b" stroke-width="1.5"/>
+  <path d="M 46 56 Q 50 53 54 56" fill="#f43f5e"/>
+
+  <!-- Rosy Cheeks -->
+  <circle cx="31" cy="45" r="4.5" fill="#f43f5e" fill-opacity="0.35"/>
+  <circle cx="69" cy="45" r="4.5" fill="#f43f5e" fill-opacity="0.35"/>
+</svg>

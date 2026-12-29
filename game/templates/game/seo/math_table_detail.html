@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ table.seo_title }}{% endblock %}
+{% block meta_description %}{{ table.meta_description }}{% endblock %}
+{% block meta_keywords %}table of {{ table.num }}, {{ table.num }} times table, multiplication table of {{ table.num }}, maths table {{ table.num }}, learn table of {{ table.num }}, KiddoPlay{% endblock %}
+{% block canonical_url %}{{ table.canonical_url }}{% endblock %}
+{% block og_title %}{{ table.seo_title }}{% endblock %}
+{% block og_description %}{{ table.meta_description }}{% endblock %}
+{% block og_url %}{{ table.canonical_url }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/landing.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/site_footer.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/info_pages.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/seo_pages.css' %}?v=20261228_1">
+<link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
+{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+<script type="application/ld+json">{{ learning_ld|safe }}</script>
+<script type="application/ld+json">{{ faq_ld|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<div class="lc-page kp-info-page">
+  <header class="lc-header" id="top">
+    <a href="{% url 'game:index' %}" class="lc-brand" aria-label="KiddoPlay – Home">
+      <img src="{% static 'images/kiddoplay-logo.svg' %}?v=20261228_1" alt="KiddoPlay" class="lc-logo-img" width="210" height="48">
+    </a>
+    <button type="button" class="kp-nav-toggle" data-kp-nav-toggle aria-expanded="false" aria-controls="kpTblNav" aria-label="Toggle navigation menu">
+      <span class="kp-hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="lc-nav" id="kpTblNav" aria-label="Primary navigation">
+      <a href="{% url 'game:index' %}" class="lc-nav-link">Home</a>
+      <a href="{% url 'game:math_tables_hub' %}" class="lc-nav-link">All Tables</a>
+      <a href="{% url 'game:table_world' %}?table={{ table.num }}" class="lc-nav-link">Table World</a>
+      <a href="{% url 'game:cat_math' %}" class="lc-nav-link">Maths Games</a>
+      <a href="{% url 'game:parents' %}" class="lc-nav-link">Parents &amp; Teachers</a>
+    </nav>
+  </header>
+
+  <section class="kp-info-hero">
+    <div class="kp-hero-content">
+      <span class="kp-hero-eyebrow">{{ table.emoji }} {{ table.world }} &bull; Interactive Chart</span>
+      <h1 class="kp-info-hero-title">{{ table.h1 }}</h1>
+      <p class="kp-info-hero-sub">Learn the {{ table.num }} times table with visual skip-counting, audio pronunciation, quick tricks, and interactive practice.</p>
+      <div class="kp-seo-hero-ctas">
+        <a href="{% url 'game:table_world' %}?table={{ table.num }}&amp;mode=learn" class="kp-info-btn">🎮 Play in Table World</a>
+        <a href="{% url 'game:table_world' %}?table={{ table.num }}&amp;mode=sing" class="kp-info-btn secondary">🎵 Sing Table of {{ table.num }}</a>
+      </div>
+    </div>
+    <div class="lc-grass-curve" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <rect x="0" y="0" width="1440" height="44" fill="#b6e4fe"/>
+        <path d="M0 10 Q 720 34 1440 10 L 1440 44 L 0 44 Z" fill="#fffdf5"/>
+        <path d="M0 0 Q 720 34 1440 0 L 1440 16 Q 720 50 0 16 Z" fill="#70dc67"/>
+      </svg>
+    </div>
+  </section>
+
+  <main class="kp-info-main kp-seo-main">
+    <nav class="kp-breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'game:index' %}">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="{% url 'game:math_tables_hub' %}">Math Tables</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Table of {{ table.num }}</span>
+    </nav>
+
+    <div class="kp-tbl-layout">
+      <!-- Complete Traditional Chart (Printable!) -->
+      <section class="kp-info-card kp-printable-chart" id="kpPrintableChart" aria-labelledby="chart-heading">
+        <div class="kp-tbl-head">
+          <h2 id="chart-heading">{{ table.emoji }} Table of {{ table.num }} Chart (1 to 10)</h2>
+          <div class="kp-tbl-btns">
+            <button type="button" class="kp-mini-btn" id="kpSpeakAllBtn">🔊 Read Aloud</button>
+            <button type="button" class="kp-mini-btn" id="kpPrintChartBtn">🖨️ Print</button>
+          </div>
+        </div>
+
+        <table class="kp-mult-table">
+          <thead>
+            <tr>
+              <th scope="col">Equation</th>
+              <th scope="col">Answer</th>
+              <th scope="col">Hindi Chant</th>
+              <th scope="col" class="kp-no-print">Listen</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in table.rows_10 %}
+            <tr>
+              <td><strong>{{ table.num }} × {{ r.m }}</strong></td>
+              <td><span class="kp-mult-ans">{{ r.ans }}</span></td>
+              <td class="kp-mult-hi">{{ r.hi }}</td>
+              <td class="kp-no-print">
+                <button type="button" class="kp-speak-row-btn" data-say="{{ table.num }} times {{ r.m }} equals {{ r.ans }}" aria-label="Read {{ table.num }} times {{ r.m }} equals {{ r.ans }}">🔊</button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <details class="kp-mt-sm">
+          <summary class="kp-details-sum">Show Extended Table ({{ table.num }} × 11 to × 20)</summary>
+          <div class="kp-ext-grid">
+            {% for r in table.rows_20 %}
+            <div class="kp-ext-pill">{{ table.num }} × {{ r.m }} = <strong>{{ r.ans }}</strong></div>
+            {% endfor %}
+          </div>
+        </details>
+      </section>
+
+      <!-- Tips, Real-Life Example & Mini Quiz -->
+      <div class="kp-tbl-side">
+        <section class="kp-info-card">
+          <h2>💡 Easy Trick to Remember</h2>
+          <p>{{ table.tip }}</p>
+          <h3>Real-Life Example</h3>
+          <p>{{ table.real_life }}</p>
+          <h3>Skip-Counting Sequence</h3>
+          <p class="kp-seq-box">{{ table.sequence }}</p>
+        </section>
+
+        <section class="kp-info-card" id="kpMiniQuizCard">
+          <h2>⚡ Quick Practice Quiz</h2>
+          <p id="kpQuizQuestion" class="kp-quiz-q">{{ table.num }} × 1 = ?</p>
+          <div id="kpQuizChoices" class="kp-quiz-choices"></div>
+          <p id="kpQuizFeedback" class="kp-quiz-fb" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Prev / Next Navigation -->
+    <nav class="kp-prev-next" aria-label="Previous and next tables">
+      {% if table.prev_num %}
+      <a href="{% url 'game:math_table_detail' table.prev_num %}" class="kp-info-btn secondary">← Table of {{ table.prev_num }}</a>
+      {% else %}
+      <span></span>
+      {% endif %}
+      <a href="{% url 'game:math_tables_hub' %}" class="kp-info-btn secondary">All Tables (1–20)</a>
+      {% if table.next_num %}
+      <a href="{% url 'game:math_table_detail' table.next_num %}" class="kp-info-btn">Table of {{ table.next_num }} →</a>
+      {% else %}
+      <span></span>
+      {% endif %}
+    </nav>
+
+    <!-- FAQs + Quick Jump Strip -->
+    <section class="kp-info-card kp-mt">
+      <h2>Frequently Asked Questions — Table of {{ table.num }}</h2>
+      {% for q, a in table.faqs %}
+      <div class="kp-seo-faq-item">
+        <h3>{{ q }}</h3>
+        <p>{{ a }}</p>
+      </div>
+      {% endfor %}
+
+      <h2>Jump to Any Multiplication Table</h2>
+      <div class="kp-num-strip">
+        {% for n in all_nums %}
+        <a href="{% url 'game:math_table_detail' n %}" class="kp-num-pill{% if n == table.num %} is-active{% endif %}">{{ n }}</a>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  {% include "game/partials/site_footer.html" %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/responsive_nav.js' %}?v=20261228_1" defer></script>
+<script>
+(function () {
+  const N = {{ table.num }};
+  const say = (text) => {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-IN';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  };
+
+  document.querySelectorAll('.kp-speak-row-btn').forEach((b) => {
+    b.addEventListener('click', () => say(b.dataset.say));
+  });
+
+  const speakAllBtn = document.getElementById('kpSpeakAllBtn');
+  if (speakAllBtn) {
+    speakAllBtn.addEventListener('click', () => {
+      const text = Array.from({ length: 10 }, (_, i) => `${N} times ${i + 1} equals ${N * (i + 1)}`).join('. ');
+      say(text);
+    });
+  }
+
+  const printBtn = document.getElementById('kpPrintChartBtn');
+  if (printBtn) printBtn.addEventListener('click', () => window.print());
+
+  // Lightweight interactive practice quiz
+  let curM = 1;
+  const qEl = document.getElementById('kpQuizQuestion');
+  const cEl = document.getElementById('kpQuizChoices');
+  const fbEl = document.getElementById('kpQuizFeedback');
+
+  function loadQ() {
+    curM = Math.floor(Math.random() * 10) + 1;
+    const ans = N * curM;
+    const opts = new Set([ans]);
+    while (opts.size < 4) {
+      const delta = (Math.floor(Math.random() * 5) + 1) * (Math.random() > 0.5 ? N : 1) * (Math.random() > 0.5 ? 1 : -1);
+      const cand = ans + delta;
+      if (cand > 0) opts.add(cand);
+    }
+    const list = Array.from(opts).sort(() => Math.random() - 0.5);
+    qEl.textContent = `${N} × ${curM} = ?`;
+    cEl.innerHTML = list.map((v) => `<button type="button" class="kp-quiz-btn" data-val="${v}">${v}</button>`).join('');
+    cEl.querySelectorAll('.kp-quiz-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const picked = Number(btn.dataset.val);
+        if (picked === ans) {
+          btn.classList.add('is-ok');
+          fbEl.textContent = `Great job! ${N} × ${curM} = ${ans}!`;
+          setTimeout(() => { fbEl.textContent = ''; loadQ(); }, 900);
+        } else {
+          btn.classList.add('is-no');
+          fbEl.textContent = `Try again! Remember: add ${N} each step.`;
+        }
+      });
+    });
+  }
+  loadQ();
+})();
+</script>
+{% endblock %}

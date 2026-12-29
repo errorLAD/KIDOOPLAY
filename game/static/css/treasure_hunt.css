@@ -1,0 +1,1025 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Treasure Hunt – Maths Edition  |  CSS
+   A premium pirate adventure math game for kids
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── CSS Custom Properties ────────────────────────────────────────── */
+:root {
+  --th-ocean: #0c4a6e;
+  --th-ocean-light: #0ea5e9;
+  --th-sand: #fbbf24;
+  --th-sand-light: #fef3c7;
+  --th-wood: #92400e;
+  --th-wood-light: #d97706;
+  --th-gold: #f59e0b;
+  --th-green: #16a34a;
+  --th-red: #dc2626;
+  --th-red-bg: #fef2f2;
+  --th-blue: #2563eb;
+  --th-blue-bg: #eff6ff;
+  --th-purple: #7c3aed;
+  --th-dark: #1e293b;
+  --th-darker: #0f172a;
+  --th-card: rgba(255, 255, 255, 0.95);
+  --th-radius: 16px;
+  --th-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+/* ── Global Treasure Hunt Container ───────────────────────────────── */
+.th-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 30%, #0c4a6e 60%, #1e3a5f 100%);
+  font-family: 'Fredoka', 'Outfit', sans-serif;
+  color: #1e293b;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Ocean waves at bottom */
+.th-page::after {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80'%3E%3Cpath fill='%23065985' d='M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z'/%3E%3C/svg%3E");
+  background-size: cover;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* ── Top Navigation Bar ───────────────────────────────────────────── */
+.th-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(251, 191, 36, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.th-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.th-nav-brand .pirate-icon {
+  font-size: 1.8rem;
+}
+
+.th-nav-brand h1 {
+  font-size: 1.2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.th-nav-brand p {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  margin: 0;
+  font-weight: 600;
+}
+
+.th-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.th-nav-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.th-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.th-nav-btn.active {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: #fbbf24;
+  color: #fbbf24;
+}
+
+.th-nav-select {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(251, 191, 36, 0.4);
+  background: rgba(15, 23, 42, 0.8);
+  color: #fbbf24;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ── Mode Selection Screen ────────────────────────────────────────── */
+.th-mode-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 60px);
+  padding: 20px;
+  text-align: center;
+}
+
+.th-mode-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #fbbf24;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  margin-bottom: 8px;
+}
+
+.th-mode-subtitle {
+  font-size: 1.1rem;
+  color: #e2e8f0;
+  margin-bottom: 40px;
+  font-weight: 600;
+}
+
+.th-mode-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 700px;
+  width: 100%;
+}
+
+.th-mode-card {
+  background: var(--th-card);
+  border-radius: 20px;
+  padding: 32px 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 3px solid transparent;
+  box-shadow: var(--th-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.th-mode-card:hover {
+  transform: translateY(-6px);
+  border-color: #fbbf24;
+  box-shadow: 0 12px 40px rgba(251, 191, 36, 0.3);
+}
+
+.th-mode-card .mode-emoji {
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+}
+
+.th-mode-card h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.th-mode-card p {
+  font-size: 0.9rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* ── Main Game Layout ─────────────────────────────────────────────── */
+.th-game-container {
+  display: none;
+  padding: 12px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.th-game-container.active {
+  display: block;
+}
+
+/* ── Treasure Map ─────────────────────────────────────────────────── */
+.th-map {
+  background: var(--th-card);
+  border-radius: var(--th-radius);
+  padding: 20px;
+  box-shadow: var(--th-shadow);
+  border: 3px solid #d97706;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.th-map-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #92400e;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.th-map-title span {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.th-islands-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 12px 8px;
+  overflow-x: auto;
+}
+
+.th-island-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  min-width: 90px;
+  position: relative;
+}
+
+.th-island-node:hover:not(.locked) {
+  transform: translateY(-4px);
+}
+
+.th-island-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  border: 3px solid #cbd5e1;
+  background: #f1f5f9;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.th-island-node.active .th-island-circle {
+  border-color: #f59e0b;
+  background: #fef3c7;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+  animation: pulse-glow 2s infinite;
+}
+
+.th-island-node.completed .th-island-circle {
+  border-color: #16a34a;
+  background: #dcfce7;
+}
+
+.th-island-node.completed .th-island-circle::after {
+  content: '⭐';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 1.2rem;
+}
+
+.th-island-node.locked .th-island-circle {
+  filter: grayscale(80%);
+  opacity: 0.5;
+}
+
+.th-island-node.locked {
+  cursor: not-allowed;
+}
+
+.th-island-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  margin-top: 6px;
+  text-align: center;
+  max-width: 80px;
+}
+
+.th-island-progress {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.th-island-connector {
+  width: 40px;
+  height: 4px;
+  background: #cbd5e1;
+  border-radius: 2px;
+  margin: 0 4px;
+  margin-bottom: 24px;
+}
+
+.th-island-connector.active {
+  background: linear-gradient(90deg, #16a34a, #f59e0b);
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(245, 158, 11, 0.6); }
+}
+
+/* ── Stats Bar ────────────────────────────────────────────────────── */
+.th-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--th-card);
+  border-radius: 14px;
+  box-shadow: var(--th-shadow);
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.th-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.th-stat-icon {
+  font-size: 1.2rem;
+}
+
+.th-stat-value {
+  color: #1e293b;
+  font-weight: 800;
+}
+
+.th-stat-label {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ── Question Card ────────────────────────────────────────────────── */
+.th-question-area {
+  background: var(--th-card);
+  border-radius: var(--th-radius);
+  padding: 24px;
+  box-shadow: var(--th-shadow);
+  border: 3px solid #0ea5e9;
+  text-align: center;
+  margin-bottom: 16px;
+  position: relative;
+  min-height: 200px;
+  display: none;
+}
+
+.th-question-area.active {
+  display: block;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.th-q-island-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fef3c7;
+  border: 2px solid #f59e0b;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 12px;
+}
+
+.th-q-counter {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.th-q-prompt {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #1e293b;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.th-q-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.th-q-timer-bar {
+  width: 200px;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.th-q-timer-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #16a34a, #84cc16);
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+.th-q-timer-fill.warning {
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+}
+
+.th-q-timer-text {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #475569;
+  min-width: 40px;
+}
+
+/* Answer Input */
+.th-answer-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.th-answer-input {
+  width: 180px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 3px solid #cbd5e1;
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-align: center;
+  font-family: 'Fredoka', sans-serif;
+  color: #1e293b;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.th-answer-input:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+}
+
+/* Number Pad */
+.th-numpad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.th-numpad-btn {
+  padding: 10px 0;
+  border-radius: 10px;
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-family: 'Fredoka', sans-serif;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.th-numpad-btn:hover {
+  background: #e2e8f0;
+  transform: scale(1.05);
+}
+
+.th-numpad-btn:active,
+.th-numpad-btn.key-pressed {
+  transform: scale(0.92);
+  background: #cbd5e1;
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.4);
+}
+
+.th-numpad-btn.submit {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: white;
+  border-color: #15803d;
+  grid-column: span 2;
+}
+
+.th-numpad-btn.submit:hover {
+  background: linear-gradient(135deg, #15803d, #166534);
+}
+
+.th-numpad-btn.clear {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+.th-numpad-btn.hint-btn {
+  background: #fffbeb;
+  color: #d97706;
+  border-color: #fde68a;
+  font-size: 0.9rem;
+}
+
+/* Hint Display */
+.th-hint-box {
+  display: none;
+  background: #fffbeb;
+  border: 2px solid #fde68a;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #92400e;
+  margin-top: 8px;
+}
+
+.th-hint-box.visible {
+  display: block;
+  animation: slideUp 0.3s ease;
+}
+
+/* Feedback Overlay */
+.th-feedback {
+  display: none !important;
+  position: absolute;
+  inset: 0;
+  border-radius: var(--th-radius);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.th-feedback.correct {
+  display: flex !important;
+  pointer-events: auto;
+  background: rgba(22, 163, 74, 0.95);
+  animation: feedbackPop 0.5s ease;
+}
+
+.th-feedback.wrong {
+  display: flex !important;
+  pointer-events: auto;
+  background: rgba(220, 38, 38, 0.92);
+  animation: feedbackPop 0.5s ease;
+}
+
+.th-feedback-emoji {
+  font-size: 3.5rem;
+  margin-bottom: 8px;
+}
+
+.th-feedback-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: white;
+}
+
+.th-feedback-sub {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 4px;
+}
+
+@keyframes feedbackPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ── Team Race Layout ─────────────────────────────────────────────── */
+.th-team-race {
+  display: none;
+}
+
+.th-team-race.active {
+  display: block;
+}
+
+.th-race-tracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.th-team-panel {
+  background: var(--th-card);
+  border-radius: var(--th-radius);
+  padding: 16px;
+  box-shadow: var(--th-shadow);
+  border: 3px solid transparent;
+  position: relative;
+}
+
+.th-team-panel.red {
+  border-color: #fca5a5;
+  background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+}
+
+.th-team-panel.blue {
+  border-color: #93c5fd;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+}
+
+.th-team-panel.active-turn {
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.5), var(--th-shadow);
+}
+
+.th-team-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.th-team-name {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.th-team-name.red { color: #dc2626; }
+.th-team-name.blue { color: #2563eb; }
+
+.th-team-score {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.th-team-turn-badge {
+  display: none;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: white;
+  background: #f59e0b;
+  animation: pulse-glow 1.5s infinite;
+}
+
+.th-team-panel.active-turn .th-team-turn-badge {
+  display: inline-block;
+}
+
+/* Ship Track */
+.th-ship-track {
+  background: linear-gradient(90deg, #e0f2fe, #bae6fd);
+  border-radius: 12px;
+  height: 52px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 12px;
+  border: 2px solid #7dd3fc;
+}
+
+.th-ship-track.red {
+  background: linear-gradient(90deg, #fee2e2, #fecaca);
+  border-color: #fca5a5;
+}
+
+.th-ship {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  transition: left 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  left: 2%;
+  z-index: 2;
+}
+
+.th-ship-track .finish-flag {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  z-index: 1;
+}
+
+.th-ship-track .track-markers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 10%;
+}
+
+.th-ship-track .track-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Team Question */
+.th-team-question {
+  text-align: center;
+}
+
+.th-team-q-prompt {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.th-team-input {
+  width: 140px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2.5px solid #cbd5e1;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-align: center;
+  font-family: 'Fredoka', sans-serif;
+  outline: none;
+  margin-bottom: 8px;
+}
+
+.th-team-input:focus {
+  border-color: #0ea5e9;
+}
+
+.th-team-numpad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.th-team-numpad .th-numpad-btn {
+  padding: 8px 0;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+/* ── Victory Screen ───────────────────────────────────────────────── */
+.th-victory-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.92);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.th-victory-overlay.active {
+  display: flex;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.th-victory-chest {
+  font-size: 6rem;
+  animation: bounce 1s infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.th-victory-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #fbbf24;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  margin-bottom: 8px;
+}
+
+.th-victory-sub {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 24px;
+}
+
+.th-victory-stats {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.th-victory-stat {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 16px 24px;
+  border: 2px solid rgba(251, 191, 36, 0.3);
+}
+
+.th-victory-stat .emoji {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.th-victory-stat .value {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #fbbf24;
+}
+
+.th-victory-stat .label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.th-victory-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.th-btn {
+  padding: 12px 28px;
+  border-radius: 14px;
+  border: none;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.th-btn:hover {
+  transform: translateY(-2px);
+}
+
+.th-btn-gold {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+}
+
+.th-btn-green {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: white;
+  box-shadow: 0 4px 15px rgba(22, 163, 74, 0.4);
+}
+
+.th-btn-outline {
+  background: transparent;
+  color: #e2e8f0;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ── Coin Splash Animation ────────────────────────────────────────── */
+.coin-splash {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  font-size: 1.5rem;
+  animation: coinFly 1s ease-out forwards;
+}
+
+@keyframes coinFly {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-80px) scale(0.5); }
+}
+
+/* ── Floating Coins Background ────────────────────────────────────── */
+.th-floating-coin {
+  position: fixed;
+  font-size: 1.5rem;
+  pointer-events: none;
+  z-index: 0;
+  animation: float 6s ease-in-out infinite;
+  opacity: 0.3;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(180deg); }
+}
+
+/* ── Responsive ───────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .th-mode-title { font-size: 1.8rem; }
+  .th-mode-cards { grid-template-columns: 1fr; gap: 16px; }
+  .th-race-tracks { grid-template-columns: 1fr; }
+  .th-q-prompt { font-size: 1.5rem; }
+  .th-nav-controls { gap: 4px; }
+  .th-nav-btn { padding: 5px 8px; font-size: 0.72rem; }
+  .th-stats { gap: 10px; }
+  .th-stat { font-size: 0.8rem; }
+  .th-islands-track { gap: 0; }
+  .th-island-circle { width: 50px; height: 50px; font-size: 1.4rem; }
+  .th-island-connector { width: 24px; }
+  .th-victory-title { font-size: 2rem; }
+  .th-victory-stats { flex-direction: column; gap: 10px; }
+}
+
+@media (max-width: 480px) {
+  .th-nav { padding: 6px 10px; }
+  .th-nav-brand h1 { font-size: 0.95rem; }
+  .th-mode-title { font-size: 1.5rem; }
+  .th-q-prompt { font-size: 1.2rem; }
+  .th-numpad { grid-template-columns: repeat(4, 1fr); }
+  .th-team-numpad { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ── Island Start Prompt ──────────────────────────────────────────── */
+.th-island-start {
+  display: none;
+  text-align: center;
+  background: var(--th-card);
+  border-radius: var(--th-radius);
+  padding: 32px;
+  box-shadow: var(--th-shadow);
+  border: 3px solid #f59e0b;
+  margin-bottom: 16px;
+}
+
+.th-island-start.active {
+  display: block;
+  animation: slideUp 0.4s ease;
+}
+
+.th-island-start .island-big-emoji {
+  font-size: 4rem;
+  margin-bottom: 12px;
+}
+
+.th-island-start h2 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #92400e;
+  margin-bottom: 8px;
+}
+
+.th-island-start p {
+  font-size: 1rem;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+/* ── Waiting Message for Team Mode ────────────────────────────────── */
+.th-waiting-msg {
+  padding: 16px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.th-waiting-msg.active-waiting {
+  color: #f59e0b;
+  animation: pulse-glow 2s infinite;
+}

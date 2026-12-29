@@ -1,0 +1,252 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Smart Learners (Ages 9–12) – KiddoPlay | Think Bigger. Solve Smarter.</title>
+  <meta name="description" content="Challenge your mind with algebra, Sudoku, coding, binary lab, science, geography, and brain games for kids aged 9–12 on KiddoPlay (KiddoPlay.in).">
+  <meta name="keywords" content="Smart Learners, brain games ages 9-12, coding games, maths puzzles, KiddoPlay, educational games, KiddoPlay.in">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://kiddoplay.in/smart-learners/">
+  <meta property="og:site_name" content="KiddoPlay">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Smart Learners (Ages 9–12) – KiddoPlay">
+  <meta property="og:description" content="Problem-solving, algebra, coding, science, and brain games for kids aged 9–12 on KiddoPlay.in.">
+  <meta property="og:url" content="https://kiddoplay.in/smart-learners/">
+  <meta property="og:image" content="https://kiddoplay.in/static/images/kiddoplay-og.png">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32.png' %}?v=20261228_1">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}?v=20261228_1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="{% static 'css/smart_learners.css' %}?v=20261227_1">
+  {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
+  {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
+  {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
+</head>
+<body>
+  <canvas id="slConfetti" class="sl-confetti" aria-hidden="true"></canvas>
+
+  <div class="sl-app">
+    <!-- Top Header -->
+    <header class="sl-topbar">
+      <div class="sl-topbar-left">
+        <button type="button" id="slBackBtn" class="sl-top-btn sl-btn-back" hidden aria-label="Back to Smart Learners Hub">
+          <span aria-hidden="true">←</span><span class="sl-lbl">Back</span>
+        </button>
+        <a href="{% url 'game:index' %}" id="slHomeLink" class="sl-top-btn sl-btn-home" aria-label="Back to KiddoPlay Home">
+          <img src="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1" alt="" width="20" height="20" style="display:block;border-radius:5px;">
+          <span class="sl-lbl">KiddoPlay</span>
+        </a>
+        <button type="button" id="slBrandBtn" class="sl-brand" aria-label="Smart Learners Hub">
+          <span class="sl-brand-ico" aria-hidden="true">🧠</span>
+          <span class="sl-brand-text">Smart Learners</span>
+          <span class="sl-brand-age">9–12</span>
+        </button>
+      </div>
+
+      <div class="sl-topbar-right">
+        <div class="sl-chip sl-chip-lvl" title="Current Level">
+          <span aria-hidden="true">⚡</span>
+          <span id="slLevelChip">Lv 1</span>
+        </div>
+        <div class="sl-chip sl-chip-star" title="Total Stars">
+          <span aria-hidden="true">⭐</span>
+          <span id="slTotalStars">0</span>
+        </div>
+        <button type="button" id="slBadgesBtn" class="sl-chip sl-chip-badge" title="View Achievements" aria-label="View achievements">
+          <span aria-hidden="true">🏆</span>
+          <span id="slBadgeCount">0/10</span>
+        </button>
+        <button type="button" id="slSoundBtn" class="sl-top-btn sl-btn-sound" aria-label="Toggle sound effects" aria-pressed="true">
+          <span id="slSoundIco" aria-hidden="true">🔊</span>
+        </button>
+        <button type="button" id="slParentsBtn" class="sl-parents-btn" aria-label="Parent settings">
+          <span aria-hidden="true">🔒</span><span class="sl-lbl">Parents</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ══════════════ HUB SCREEN ══════════════ -->
+    <main id="slScreenHub" class="sl-screen active">
+      <section class="sl-hero">
+        <div class="sl-hero-copy">
+          <span class="sl-hero-pill">Ages 9–12 • Stage <span id="slStageNum">1</span></span>
+          <h1 class="sl-hero-title">Think Bigger. Solve Smarter. Learn More.</h1>
+          <p class="sl-hero-sub">Challenge your mind across maths, science, geography, logic, vocabulary, and coding.</p>
+          <div class="sl-diff-bar" role="radiogroup" aria-label="Difficulty level">
+            <button type="button" class="sl-diff-btn" data-diff="beginner" role="radio" aria-checked="false">Beginner <span>9–10</span></button>
+            <button type="button" class="sl-diff-btn active" data-diff="intermediate" role="radio" aria-checked="true">Intermediate <span>10–11</span></button>
+            <button type="button" class="sl-diff-btn" data-diff="advanced" role="radio" aria-checked="false">Advanced <span>11–12</span></button>
+          </div>
+        </div>
+
+        <div class="sl-dash-card">
+          <div class="sl-dash-top">
+            <span class="sl-dash-title">XP &amp; Stage Progress</span>
+            <strong id="slXpText">0 XP</strong>
+          </div>
+          <div class="sl-progress-track">
+            <div id="slProgressFill" class="sl-progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="sl-dash-stats">
+            <div><strong id="slPlayedStat">0</strong><span>Played</span></div>
+            <div><strong id="slBestStreakStat">0</strong><span>Best Streak</span></div>
+            <div><strong id="slStagesStat">1/4</strong><span>Stages</span></div>
+          </div>
+          <button type="button" id="slDailyBtn" class="sl-daily-btn">
+            <span aria-hidden="true">📅</span>
+            <span id="slDailyLabel">Play Daily Challenge</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 12 Playable Games -->
+      <section class="sl-section" aria-labelledby="slGamesHeading">
+        <div class="sl-section-head">
+          <h2 id="slGamesHeading" class="sl-section-title">12 Interactive Games</h2>
+          <span class="sl-section-meta">Adaptive difficulty &amp; personal bests</span>
+        </div>
+        <div id="slGamesGrid" class="sl-games-grid"></div>
+      </section>
+
+      <!-- 6 Learning Categories -->
+      <section class="sl-section" aria-labelledby="slCatsHeading">
+        <div class="sl-section-head">
+          <h2 id="slCatsHeading" class="sl-section-title">6 Learning Categories</h2>
+          <span class="sl-section-meta">Explore concepts, labs &amp; quizzes</span>
+        </div>
+        <div id="slCatsGrid" class="sl-cats-grid"></div>
+      </section>
+    </main>
+
+    <!-- ══════════════ CATEGORY VIEW ══════════════ -->
+    <section id="slScreenCat" class="sl-screen" aria-live="polite">
+      <div class="sl-stage-head">
+        <div class="sl-stage-title-wrap">
+          <span id="slCatIcon" class="sl-stage-icon" aria-hidden="true"></span>
+          <div>
+            <h2 id="slCatTitle" class="sl-stage-title"></h2>
+            <p id="slCatSub" class="sl-stage-sub"></p>
+          </div>
+        </div>
+        <div class="sl-mini-diff" id="slCatDiffBar"></div>
+      </div>
+      <div id="slCatTabs" class="sl-tabs-row"></div>
+      <div id="slCatBody" class="sl-panel"></div>
+    </section>
+
+    <!-- ══════════════ GAME ARENA VIEW ══════════════ -->
+    <section id="slScreenGame" class="sl-screen" aria-live="polite">
+      <div class="sl-stage-head">
+        <div class="sl-stage-title-wrap">
+          <span id="slGameIcon" class="sl-stage-icon" aria-hidden="true"></span>
+          <div>
+            <h2 id="slGameTitle" class="sl-stage-title"></h2>
+            <p id="slGameSub" class="sl-stage-sub"></p>
+          </div>
+        </div>
+        <div class="sl-stage-actions">
+          <div class="sl-hud-pill">Score: <strong id="slGameScore">0</strong></div>
+          <div class="sl-hud-pill sl-hud-best">Best: <strong id="slGameBest">0</strong></div>
+          <div class="sl-hud-pill sl-hud-streak">🔥 <strong id="slGameStreak">0</strong></div>
+          <button type="button" id="slGameRestartBtn" class="sl-pill-btn sl-pill-teal">↻ Restart</button>
+        </div>
+      </div>
+      <div class="sl-progress-track">
+        <div id="slGameProgressFill" class="sl-progress-fill" style="width: 0%"></div>
+      </div>
+      <div id="slGameBody" class="sl-panel sl-game-panel"></div>
+    </section>
+
+    <footer style="text-align:center;padding:16px 12px 8px;font-size:0.84rem;font-weight:600;color:#334155;">
+      <strong>KiddoPlay – Play. Learn. Grow.</strong> &bull; © {% now "Y" %} KiddoPlay.in. All rights reserved.
+    </footer>
+  </div>
+
+  <div id="slToast" class="sl-toast" role="status" aria-live="assertive" hidden></div>
+
+  <!-- Results Modal -->
+  <div id="slResultModal" class="sl-modal-overlay" hidden>
+    <div class="sl-modal-card sl-center" role="dialog" aria-modal="true" aria-labelledby="slResultTitle">
+      <div id="slResultEmoji" class="sl-res-emoji" aria-hidden="true">🏆</div>
+      <h2 id="slResultTitle" class="sl-res-title">Challenge Complete!</h2>
+      <p id="slResultMsg" class="sl-res-msg"></p>
+      <div id="slResultStars" class="sl-res-stars">⭐⭐⭐</div>
+      <div class="sl-res-stats">
+        <div><strong id="slResScore">0</strong><span>Score</span></div>
+        <div><strong id="slResBest">0</strong><span>Best</span></div>
+        <div><strong id="slResXp">+0</strong><span>XP</span></div>
+      </div>
+      <div id="slNewBadgeBox" class="sl-new-badge" hidden></div>
+      <div class="sl-modal-btns">
+        <button type="button" id="slPlayAgainBtn" class="sl-btn sl-btn-teal">Play Again</button>
+        <button type="button" id="slResultHubBtn" class="sl-btn sl-btn-indigo">Back to Hub</button>
+      </div>
+      <p style="margin-top:12px;font-size:0.82rem;font-weight:700;color:#475569;">KiddoPlay – Play. Learn. Grow. &bull; KiddoPlay.in</p>
+    </div>
+  </div>
+
+  <!-- Badges Modal -->
+  <div id="slBadgesModal" class="sl-modal-overlay" hidden>
+    <div class="sl-modal-card sl-wide" role="dialog" aria-modal="true" aria-labelledby="slBadgesTitle">
+      <button type="button" id="slBadgesCloseBtn" class="sl-modal-close" aria-label="Close">✕</button>
+      <h2 id="slBadgesTitle" class="sl-modal-title">Achievements &amp; Badges</h2>
+      <div id="slBadgesGrid" class="sl-badges-grid"></div>
+    </div>
+  </div>
+
+  <!-- Parent Gate Modal -->
+  <div id="slGateModal" class="sl-modal-overlay" hidden>
+    <div class="sl-modal-card" role="dialog" aria-modal="true" aria-labelledby="slGateTitle">
+      <button type="button" id="slGateCloseBtn" class="sl-modal-close" aria-label="Close">✕</button>
+      <h2 id="slGateTitle" class="sl-modal-title">For Grown-Ups</h2>
+      <p class="sl-modal-sub">Solve this quick sum to open parent controls:</p>
+      <div id="slGateQuestion" class="sl-gate-q">7 × 8 = ?</div>
+      <div id="slGateOptions" class="sl-gate-opts"></div>
+      <div id="slGateMsg" class="sl-gate-msg" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- Parent Settings Modal -->
+  <div id="slParentModal" class="sl-modal-overlay" hidden>
+    <div class="sl-modal-card" role="dialog" aria-modal="true" aria-labelledby="slParentTitle">
+      <button type="button" id="slParentCloseBtn" class="sl-modal-close" aria-label="Close">✕</button>
+      <h2 id="slParentTitle" class="sl-modal-title">Parent Settings</h2>
+      <div class="sl-setting-row">
+        <div>
+          <strong>Sound Effects</strong>
+          <p class="sl-setting-desc">Play feedback chimes and victory cues.</p>
+        </div>
+        <button type="button" id="slOptSfx" class="sl-toggle-btn" aria-pressed="true">On</button>
+      </div>
+      <div class="sl-setting-row">
+        <div>
+          <strong>Adaptive Difficulty</strong>
+          <p class="sl-setting-desc">Gently bumps complexity up/down based on streaks.</p>
+        </div>
+        <button type="button" id="slOptAdaptive" class="sl-toggle-btn" aria-pressed="true">On</button>
+      </div>
+      <div class="sl-safety-box">
+        <strong>Child Safety &amp; Privacy</strong>
+        <ul>
+          <li>No public chat or messaging features.</li>
+          <li>No external links inside gameplay.</li>
+          <li>No personal information is collected.</li>
+          <li>No ads or behavioural tracking; progress stays on this device.</li>
+        </ul>
+      </div>
+      <div class="sl-parent-footer">
+        <button type="button" id="slResetBtn" class="sl-reset-btn">Reset Progress</button>
+        <button type="button" id="slParentDoneBtn" class="sl-btn sl-btn-indigo">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local scripts only (zero external requests) -->
+  <script src="{% static 'js/smart_learners_audio.js' %}?v=20261227_1"></script>
+  <script src="{% static 'js/smart_learners_data.js' %}?v=20261227_1"></script>
+  <script src="{% static 'js/smart_learners.js' %}?v=20261227_1"></script>
+{% include "game/partials/game_seo_section.html" %}
+</body>
+</html>

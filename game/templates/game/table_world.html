@@ -1,0 +1,457 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Table World – Interactive Multiplication Tables for Kids | KiddoPlay</title>
+  <meta name="description" content="Don't Just Memorize. Play, Sing and Remember! Explore 20 magical multiplication table worlds with animated tables, English & Hindi sing-along beats, Table Staircase, Magical Train, Memory Magic, Build Your Table, Boss Challenge, and Learning Passport.">
+  <meta name="keywords" content="Table World, multiplication tables for kids, maths tables 1 to 20, sing along tables, Hindi pahada, KiddoPlay, learning games ages 5-12">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="canonical" href="https://kiddoplay.in/table-world/">
+
+  <meta property="og:site_name" content="KiddoPlay">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Table World – Play, Sing &amp; Remember Maths Tables | KiddoPlay">
+  <meta property="og:description" content="20 colourful multiplication table worlds for kids aged 5–12 with voice, rhythm, games, and a Learning Passport.">
+  <meta property="og:url" content="https://kiddoplay.in/table-world/">
+  <meta property="og:image" content="https://kiddoplay.in/static/images/kiddoplay-og.png">
+
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32.png' %}?v=20261228_1">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}?v=20261228_1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="{% static 'css/table_world.css' %}?v=20261228_1">
+  {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
+  {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
+  {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
+</head>
+<body class="tw-body">
+  <div class="tw-app" id="twApp">
+    <!-- Top Bar -->
+    <header class="tw-header">
+      <div class="tw-header-left">
+        <a href="{% url 'game:index' %}" class="tw-pill-btn tw-btn-white" aria-label="Back to KiddoPlay Home">
+          <span aria-hidden="true">🏠</span> Home
+        </a>
+        <a href="{% url 'game:index' %}" class="tw-brand-mini" aria-label="KiddoPlay">
+          <img src="{% static 'images/kiddoplay-logo.svg' %}?v=20261228_1" alt="KiddoPlay" class="tw-logo-img" width="142" height="32">
+        </a>
+      </div>
+
+      <div class="tw-header-right">
+        <div class="tw-star-pill" aria-label="Total stars earned">
+          <span aria-hidden="true">⭐</span> <strong id="twTotalStars">0</strong>
+        </div>
+        <button type="button" id="twPassportTopBtn" class="tw-pill-btn tw-btn-gold">
+          <span aria-hidden="true">📘</span> Passport
+        </button>
+        <button type="button" id="twMotionBtn" class="tw-pill-btn tw-btn-white" aria-pressed="false" title="Toggle reduced motion">
+          <span aria-hidden="true">✨</span> <span id="twMotionLabel">Motion</span>
+        </button>
+        <button type="button" id="twMuteBtn" class="tw-pill-btn tw-btn-white" aria-pressed="false" title="Toggle sound and voice">
+          <span id="twMuteIcon" aria-hidden="true">🔊</span> <span id="twMuteLabel">Sound</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Banner / World Selector Hero -->
+    <section id="twHero" class="tw-hero" aria-label="Table World Header">
+      <div class="tw-hero-text">
+        <span class="tw-age-badge">Ages 5–12 &bull; Tables 1 to 20</span>
+        <h1 class="tw-title">Table World</h1>
+        <p class="tw-tagline">Don’t Just Memorize. Play, Sing and Remember!</p>
+      </div>
+      <div class="tw-hero-actions">
+        <button type="button" class="tw-cta-btn is-learn" data-quick-mode="learn">
+          <span aria-hidden="true">📖</span> Learn Tables
+        </button>
+        <button type="button" class="tw-cta-btn is-sing" data-quick-mode="sing">
+          <span aria-hidden="true">🎵</span> Sing Along
+        </button>
+        <button type="button" class="tw-cta-btn is-practice" data-quick-mode="practice">
+          <span aria-hidden="true">🎮</span> Play &amp; Practice
+        </button>
+      </div>
+    </section>
+
+    <!-- ══════════════ VIEW: 20 MAGICAL WORLDS MAP ══════════════ -->
+    <main id="twViewWorlds" class="tw-screen is-active" aria-labelledby="twWorldsHeading">
+      <div class="tw-section-bar">
+        <div>
+          <h2 id="twWorldsHeading" class="tw-section-title">Choose Your Magical Table World</h2>
+          <p class="tw-section-sub">20 colourful worlds — tap any table from 1 to 20 to begin your adventure!</p>
+        </div>
+        <div class="tw-filter-pills" role="group" aria-label="Filter tables">
+          <button type="button" class="tw-filter-btn is-active" data-filter="all">All (1–20)</button>
+          <button type="button" class="tw-filter-btn" data-filter="starter">Starter (1–5)</button>
+          <button type="button" class="tw-filter-btn" data-filter="explorer">Explorer (6–12)</button>
+          <button type="button" class="tw-filter-btn" data-filter="champ">Champion (13–20)</button>
+        </div>
+      </div>
+
+      <div id="twWorldsGrid" class="tw-worlds-grid"></div>
+    </main>
+
+    <!-- ══════════════ VIEW: ACTIVE TABLE WORLD ══════════════ -->
+    <section id="twViewStage" class="tw-screen" aria-live="polite">
+      <!-- Active World Header Card -->
+      <div id="twWorldBanner" class="tw-world-banner">
+        <button type="button" id="twBackToWorldsBtn" class="tw-pill-btn tw-btn-white">
+          <span aria-hidden="true">←</span> All Worlds
+        </button>
+
+        <div class="tw-world-identity">
+          <div id="twWorldEmoji" class="tw-world-emblem" aria-hidden="true">🦕</div>
+          <div>
+            <div class="tw-world-kicker">Table of <span id="twWorldNum">3</span> &bull; <span id="twWorldStatusLabel">Ready to Explore</span></div>
+            <h2 id="twWorldName" class="tw-world-name">Dinosaur Jungle</h2>
+            <p id="twWorldDesc" class="tw-world-desc">Stomp by threes through dino land!</p>
+          </div>
+        </div>
+
+        <div class="tw-world-switcher">
+          <button type="button" id="twPrevWorldBtn" class="tw-icon-btn" aria-label="Previous table world">◀</button>
+          <span id="twWorldStars" class="tw-world-star-badge" aria-label="World stars">☆☆☆</span>
+          <button type="button" id="twNextWorldBtn" class="tw-icon-btn" aria-label="Next table world">▶</button>
+        </div>
+      </div>
+
+      <!-- Talking Learning Buddy Bar -->
+      <div class="tw-buddy-bar" id="twBuddyBar">
+        <button type="button" id="twBuddyAvatarBtn" class="tw-buddy-avatar" aria-label="Tap your Learning Buddy for a tip">
+          <span id="twBuddyEmoji" aria-hidden="true">🦕</span>
+        </button>
+        <div class="tw-buddy-speech">
+          <div class="tw-buddy-name"><strong id="twBuddyName">Rexy the Dino</strong> <span class="tw-buddy-chip">Learning Buddy</span></div>
+          <p id="twBuddyMsg" class="tw-buddy-msg">Welcome! Tap any equation to see it come alive!</p>
+        </div>
+        <div class="tw-buddy-actions">
+          <button type="button" id="twBuddyTipBtn" class="tw-pill-btn tw-btn-soft">
+            <span aria-hidden="true">💡</span> Tip
+          </button>
+          <button type="button" id="twLangToggleBtn" class="tw-pill-btn tw-btn-soft" aria-label="Switch voice language between English and Hindi">
+            <span aria-hidden="true">🗣️</span> <span id="twLangLabel">EN</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Mode Tabs -->
+      <nav class="tw-mode-tabs" aria-label="Learning modes">
+        <button type="button" class="tw-tab-btn is-active" data-tab="learn">
+          <span aria-hidden="true">📖</span> Learn Tables
+        </button>
+        <button type="button" class="tw-tab-btn" data-tab="sing">
+          <span aria-hidden="true">🎵</span> Sing Along
+        </button>
+        <button type="button" class="tw-tab-btn" data-tab="practice">
+          <span aria-hidden="true">🎮</span> Play &amp; Practice
+        </button>
+      </nav>
+
+      <!-- Sub-panel: LEARN TABLES (Animated Traditional Table + Staircase) -->
+      <div id="twPanelLearn" class="tw-tab-panel is-active">
+        <div class="tw-sub-tabs" role="tablist" aria-label="Learn activities">
+          <button type="button" class="tw-sub-btn is-active" data-learn-sub="table" role="tab" aria-selected="true">
+            📋 Animated Table
+          </button>
+          <button type="button" class="tw-sub-btn" data-learn-sub="staircase" role="tab" aria-selected="false">
+            🪜 Table Staircase
+          </button>
+        </div>
+
+        <!-- Animated Traditional Table -->
+        <div id="twLearnTableWrap" class="tw-sub-panel is-active">
+          <div class="tw-learn-grid">
+            <div class="tw-card tw-table-card">
+              <div class="tw-card-head">
+                <h3 id="twTableTitle" class="tw-card-title">Table of 3</h3>
+                <button type="button" id="twAutoPlayTableBtn" class="tw-pill-btn tw-btn-gold">
+                  <span aria-hidden="true">▶️</span> Read All
+                </button>
+              </div>
+              <p class="tw-helper-text">Tap any row to hear it aloud and watch the animated groups!</p>
+              <div id="twTraditionalList" class="tw-eq-list"></div>
+            </div>
+
+            <div class="tw-card tw-visual-card">
+              <div class="tw-card-head">
+                <h3 class="tw-card-title">Watch It Come Alive!</h3>
+                <span id="twVisualEqBadge" class="tw-eq-pill">3 × 1 = 3</span>
+              </div>
+              <div id="twVisualStage" class="tw-visual-stage" aria-live="polite"></div>
+              <p id="twVisualCaption" class="tw-visual-caption">Tap any equation on the left to count the groups!</p>
+              <div class="tw-tip-box">
+                <strong>Pattern Secret:</strong> <span id="twPatternTip"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table Staircase -->
+        <div id="twLearnStairWrap" class="tw-sub-panel">
+          <div class="tw-card">
+            <div class="tw-card-head">
+              <div>
+                <h3 class="tw-card-title">Table Staircase — Jump by <span id="twStairStepNum">3</span>!</h3>
+                <p id="twStairPatternText" class="tw-helper-text">3 → 6 → 9 → 12 → 15 → 18 → 21 → 24 → 27 → 30</p>
+              </div>
+              <div class="tw-btn-row">
+                <button type="button" id="twStairClimbBtn" class="tw-pill-btn tw-btn-green">⬆️ Next Step</button>
+                <button type="button" id="twStairAutoBtn" class="tw-pill-btn tw-btn-gold">▶️ Auto Climb</button>
+                <button type="button" id="twStairResetBtn" class="tw-pill-btn tw-btn-white">↺ Reset</button>
+              </div>
+            </div>
+            <div id="twStairPatternChips" class="tw-pattern-strip"></div>
+            <div id="twStaircaseStage" class="tw-staircase-stage"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-panel: SING ALONG TABLES -->
+      <div id="twPanelSing" class="tw-tab-panel">
+        <div class="tw-card tw-sing-card">
+          <div class="tw-sing-controls">
+            <div class="tw-control-group">
+              <span class="tw-ctrl-label">Voice</span>
+              <div class="tw-seg">
+                <button type="button" class="tw-seg-btn is-active" data-sing-lang="en">English</button>
+                <button type="button" class="tw-seg-btn" data-sing-lang="hi">हिन्दी (Hindi)</button>
+              </div>
+            </div>
+            <div class="tw-control-group">
+              <span class="tw-ctrl-label">Speed</span>
+              <div class="tw-seg">
+                <button type="button" class="tw-seg-btn" data-sing-speed="slow">Slow</button>
+                <button type="button" class="tw-seg-btn is-active" data-sing-speed="normal">Normal</button>
+              </div>
+            </div>
+            <div class="tw-control-group">
+              <span class="tw-ctrl-label">Rhythm Beat</span>
+              <div class="tw-seg">
+                <button type="button" class="tw-seg-btn is-active" data-sing-beat="sunny">☀️ Sunny</button>
+                <button type="button" class="tw-seg-btn" data-sing-beat="jungle">🥁 Jungle</button>
+                <button type="button" class="tw-seg-btn" data-sing-beat="train">🚂 Train</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tw-sing-transport">
+            <button type="button" id="twSingPlayBtn" class="tw-cta-btn is-sing">
+              <span id="twSingPlayIcon" aria-hidden="true">▶️</span> <span id="twSingPlayLabel">Play Sing Along</span>
+            </button>
+            <button type="button" id="twSingPauseBtn" class="tw-pill-btn tw-btn-white" disabled>⏸ Pause</button>
+            <button type="button" id="twSingStopBtn" class="tw-pill-btn tw-btn-white">⏹ Stop</button>
+            <button type="button" id="twSingRepeatBtn" class="tw-pill-btn tw-btn-soft" aria-pressed="false">🔁 Repeat: Off</button>
+          </div>
+
+          <p id="twHindiVoiceNote" class="tw-voice-note" hidden>
+            Tip: Your device may not have a built-in Hindi voice installed — equations will still highlight in sync with the rhythm beat and Hindi rhyme text!
+          </p>
+
+          <div class="tw-beat-visualizer" id="twBeatViz" aria-hidden="true">
+            <span class="tw-beat-dot">1</span>
+            <span class="tw-beat-dot">2</span>
+            <span class="tw-beat-dot">3</span>
+            <span class="tw-beat-dot">4</span>
+            <span class="tw-beat-caption">Clap &amp; sing along!</span>
+          </div>
+
+          <div id="twSingList" class="tw-sing-list"></div>
+        </div>
+      </div>
+
+      <!-- Sub-panel: PLAY & PRACTICE (4 Interactive Activities) -->
+      <div id="twPanelPractice" class="tw-tab-panel">
+        <div class="tw-activity-cards">
+          <button type="button" class="tw-act-card is-active" data-prac-sub="train">
+            <span class="tw-act-icon" aria-hidden="true">🚂</span>
+            <strong>Magical Table Train</strong>
+            <small>Fill missing carriages</small>
+          </button>
+          <button type="button" class="tw-act-card" data-prac-sub="memory">
+            <span class="tw-act-icon" aria-hidden="true">🧠</span>
+            <strong>Memory Magic</strong>
+            <small>5 smart hiding stages</small>
+          </button>
+          <button type="button" class="tw-act-card" data-prac-sub="build">
+            <span class="tw-act-icon" aria-hidden="true">🧩</span>
+            <strong>Build Your Table</strong>
+            <small>Drag/tap → Poster!</small>
+          </button>
+          <button type="button" class="tw-act-card" data-prac-sub="boss">
+            <span class="tw-act-icon" aria-hidden="true">🎁</span>
+            <strong>Boss Challenge</strong>
+            <small>Unlock Treasure Chest</small>
+          </button>
+        </div>
+
+        <!-- 1. Magical Table Train -->
+        <div id="twPracTrainWrap" class="tw-prac-panel is-active">
+          <div class="tw-card">
+            <div class="tw-card-head">
+              <div>
+                <h3 class="tw-card-title">Magical Table Train</h3>
+                <p class="tw-helper-text">Pick the right answer to hook up the missing carriage and chug forward!</p>
+              </div>
+              <button type="button" id="twTrainResetBtn" class="tw-pill-btn tw-btn-white">🔄 New Ride</button>
+            </div>
+            <div class="tw-train-track-wrap">
+              <div id="twTrainTrack" class="tw-train-track"></div>
+              <div class="tw-rails" aria-hidden="true"></div>
+            </div>
+            <div id="twTrainPrompt" class="tw-train-prompt"></div>
+          </div>
+        </div>
+
+        <!-- 2. Memory Magic (5 Stages + Adaptive Repetition) -->
+        <div id="twPracMemoryWrap" class="tw-prac-panel">
+          <div class="tw-card">
+            <div class="tw-card-head">
+              <div>
+                <h3 class="tw-card-title">Memory Magic — 5 Smart Stages</h3>
+                <p class="tw-helper-text">Answers gently hide step by step. Tricky facts come back for extra friendly practice!</p>
+              </div>
+              <button type="button" id="twMemRestartBtn" class="tw-pill-btn tw-btn-white">🔄 Restart Stage</button>
+            </div>
+
+            <div class="tw-stage-bar" role="group" aria-label="Memory Magic stages">
+              <button type="button" class="tw-stage-btn is-active" data-mem-stage="1">1: All Shown</button>
+              <button type="button" class="tw-stage-btn" data-mem-stage="2">2: Hide 3</button>
+              <button type="button" class="tw-stage-btn" data-mem-stage="3">3: Hide 5</button>
+              <button type="button" class="tw-stage-btn" data-mem-stage="4">4: Hide All</button>
+              <button type="button" class="tw-stage-btn" data-mem-stage="5">5: Random Quiz</button>
+            </div>
+
+            <div id="twMemoryBody" class="tw-memory-body"></div>
+          </div>
+        </div>
+
+        <!-- 3. Build Your Table -> Achievement Poster -->
+        <div id="twPracBuildWrap" class="tw-prac-panel">
+          <div class="tw-card">
+            <div class="tw-card-head">
+              <div>
+                <h3 class="tw-card-title">Build Your Table</h3>
+                <p class="tw-helper-text">Drag or tap a number tile into the matching empty box to earn a colourful Achievement Poster!</p>
+              </div>
+              <button type="button" id="twBuildResetBtn" class="tw-pill-btn tw-btn-white">🔄 Shuffle Tiles</button>
+            </div>
+
+            <div id="twBuildArea">
+              <div id="twBuildSlots" class="tw-build-slots"></div>
+              <div class="tw-tray-wrap">
+                <span class="tw-tray-label">Number Tiles (tap a tile, then tap a box — or drag it!):</span>
+                <div id="twBuildTray" class="tw-build-tray"></div>
+              </div>
+            </div>
+
+            <div id="twPosterWrap" class="tw-poster-wrap" hidden>
+              <div id="twPosterCard" class="tw-poster-card">
+                <div class="tw-poster-stars" aria-hidden="true">⭐ 🌟 ⭐</div>
+                <div id="twPosterEmoji" class="tw-poster-emoji" aria-hidden="true">🏆</div>
+                <div class="tw-poster-kicker">KiddoPlay Table World Achievement Poster</div>
+                <h3 id="twPosterTitle" class="tw-poster-title">I Built the Table of 3!</h3>
+                <p id="twPosterWorld" class="tw-poster-world">Dinosaur Jungle Champion</p>
+                <div id="twPosterGrid" class="tw-poster-grid"></div>
+                <p id="twPosterDate" class="tw-poster-date"></p>
+              </div>
+              <div class="tw-btn-row tw-center">
+                <button type="button" id="twPrintPosterBtn" class="tw-pill-btn tw-btn-gold">🖨️ Print / Save Poster</button>
+                <button type="button" id="twRebuildBtn" class="tw-pill-btn tw-btn-white">🔄 Play Again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Table Boss Challenge (Friendly Treasure Chest Unlock) -->
+        <div id="twPracBossWrap" class="tw-prac-panel">
+          <div class="tw-card tw-boss-card">
+            <div class="tw-card-head">
+              <div>
+                <h3 class="tw-card-title">Table Boss Challenge — Treasure Chest!</h3>
+                <p class="tw-helper-text">Answer 10 friendly questions with no timer and no punishment to charge your energy meter and unlock the chest!</p>
+              </div>
+              <button type="button" id="twBossRestartBtn" class="tw-pill-btn tw-btn-white">🔄 Start Fresh</button>
+            </div>
+
+            <div class="tw-boss-meter-row">
+              <div id="twBossHero" class="tw-boss-hero" aria-hidden="true">🦕</div>
+              <div class="tw-energy-wrap">
+                <div class="tw-energy-label">
+                  <span>Treasure Energy</span>
+                  <strong id="twBossEnergyText">0 / 10</strong>
+                </div>
+                <div class="tw-energy-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="twBossProgressBar">
+                  <div id="twBossEnergyFill" class="tw-energy-fill" style="width: 0%"></div>
+                </div>
+              </div>
+              <div id="twBossChest" class="tw-boss-chest" aria-label="Treasure chest">🎁</div>
+            </div>
+
+            <div id="twBossBody" class="tw-boss-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ VIEW: LEARNING PASSPORT ══════════════ -->
+    <section id="twViewPassport" class="tw-screen" aria-labelledby="twPassportHeading">
+      <div class="tw-passport-head">
+        <button type="button" id="twPassportBackBtn" class="tw-pill-btn tw-btn-white">
+          <span aria-hidden="true">←</span> Back to Worlds
+        </button>
+        <h2 id="twPassportHeading" class="tw-section-title">My Table World Passport</h2>
+        <button type="button" id="twResetProgressBtn" class="tw-pill-btn tw-btn-soft">↺ Reset Progress</button>
+      </div>
+
+      <div class="tw-passport-stats">
+        <div class="tw-stat-card is-gold">
+          <span class="tw-stat-icon" aria-hidden="true">⭐</span>
+          <strong id="twPassStars">0</strong>
+          <span>Stars Earned</span>
+        </div>
+        <div class="tw-stat-card is-green">
+          <span class="tw-stat-icon" aria-hidden="true">🏅</span>
+          <strong id="twPassDone">0 / 20</strong>
+          <span>Completed</span>
+        </div>
+        <div class="tw-stat-card is-blue">
+          <span class="tw-stat-icon" aria-hidden="true">📖</span>
+          <strong id="twPassLearning">0</strong>
+          <span>In Progress</span>
+        </div>
+        <div class="tw-stat-card is-pink">
+          <span class="tw-stat-icon" aria-hidden="true">🎯</span>
+          <strong id="twPassAccuracy">—</strong>
+          <span>Accuracy</span>
+        </div>
+      </div>
+
+      <div class="tw-card tw-weak-card">
+        <h3 class="tw-card-title">Questions That Need Extra Practice</h3>
+        <div id="twWeakList" class="tw-weak-list"></div>
+      </div>
+
+      <div class="tw-card">
+        <h3 class="tw-card-title">All 20 Table Stamps</h3>
+        <p class="tw-helper-text">Tap any stamp to jump straight into that world! Saved locally on your device — no account needed.</p>
+        <div id="twPassportGrid" class="tw-passport-grid"></div>
+      </div>
+    </section>
+
+    <footer class="tw-footer">
+      <strong>KiddoPlay – Play. Learn. Grow.</strong> &bull; Table World &bull; © {% now "Y" %} KiddoPlay.in. All rights reserved.
+    </footer>
+  </div>
+
+  <!-- Feedback Toast -->
+  <div id="twToast" class="tw-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Local scripts only (zero paid APIs, zero external requests) -->
+  <script src="{% static 'js/table_world_data.js' %}?v=20261228_1"></script>
+  <script src="{% static 'js/table_world_audio.js' %}?v=20261228_1"></script>
+  <script src="{% static 'js/table_world.js' %}?v=20261228_1"></script>
+{% include "game/partials/game_seo_section.html" %}
+</body>
+</html>

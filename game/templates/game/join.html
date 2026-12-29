@@ -1,0 +1,264 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Join a Match – KiddoPlay | Play. Learn. Grow.{% endblock %}
+{% block meta_description %}Enter your room code to join a live KiddoPlay classroom educational game on your phone or tablet.{% endblock %}
+{% block meta_keywords %}KiddoPlay join game, room code, classroom quiz, kids maths games, KiddoPlay.in{% endblock %}
+{% block og_title %}Join a Match – KiddoPlay{% endblock %}
+{% block og_description %}Enter your room code to join a live KiddoPlay classroom match at KiddoPlay.in.{% endblock %}
+
+{% block content %}
+<div class="page-container" style="max-width: 500px; padding-top: 10px;">
+  <div style="text-align: center; margin-bottom: 14px;">
+    <a href="{% url 'game:index' %}" aria-label="KiddoPlay Home" style="display:inline-flex;align-items:center;">
+      <img src="{% static 'images/kiddoplay-logo-light.svg' %}?v=20261228_1" alt="KiddoPlay" height="40" style="display:block;height:40px;width:auto;">
+    </a>
+  </div>
+  <!-- Join Form (Step 1) -->
+  <div id="joinStep1" class="join-container" {% if initial_room_code %}style="display: block;"{% endif %}>
+    <div style="font-size: 3rem; margin-bottom: 8px;">🪢</div>
+    <h1 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 6px;">Join KiddoPlay Match</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px;">Enter your student name and team to start playing on KiddoPlay.in!</p>
+
+    <div class="form-group">
+      <label class="form-label">Game Room Code</label>
+      <input type="text" id="joinRoomInput" class="form-input" placeholder="e.g. KP8420" value="{{ initial_room_code }}" maxlength="8" style="text-transform: uppercase; font-size: 1.3rem; font-weight: 800; text-align: center; letter-spacing: 2px; color: #facc15;">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Your Name</label>
+      <input type="text" id="playerNameInput" class="form-input" placeholder="e.g. Alex M." maxlength="25" style="font-size: 1.15rem; font-weight: 700; text-align: center;">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Choose Your Team</label>
+      <div class="team-picker-grid">
+        <button type="button" onclick="pickTeam('blue')" id="btnPickBlue" class="team-choice-btn blue selected">
+          <span style="font-size: 1.8rem;">🛡️</span>
+          <span>Blue Team</span>
+        </button>
+        <button type="button" onclick="pickTeam('red')" id="btnPickRed" class="team-choice-btn red">
+          <span style="font-size: 1.8rem;">🔥</span>
+          <span>Red Team</span>
+        </button>
+      </div>
+    </div>
+
+    <button onclick="connectToRoom()" class="btn-primary" style="width: 100%; margin-top: 10px; padding: 14px 0; font-size: 1.2rem;">
+      Enter Match Arena 🚀
+    </button>
+  </div>
+
+  <!-- Player Controller View (Step 2 - Live Answering) -->
+  <div id="joinStep2" style="display: none; animation: fadeIn 0.3s ease;">
+    <!-- Mobile Team Header -->
+    <div id="playerTeamHeader" style="border-radius: 18px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(0,0,0,0.4);">
+      <div>
+        <div style="font-size: 0.8rem; text-transform: uppercase; font-weight: 800; color: rgba(255,255,255,0.8);" id="playerDisplayTeamName">BLUE TITANS</div>
+        <div style="font-size: 1.25rem; font-weight: 900;" id="playerDisplayName">Student</div>
+      </div>
+      <div style="text-align: right;">
+        <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: rgba(255,255,255,0.8);">Team Score</div>
+        <div style="font-size: 1.6rem; font-weight: 900;" id="playerTeamScore">0</div>
+      </div>
+    </div>
+
+    <!-- Mini Tug Progress Meter -->
+    <div style="background: rgba(15,23,42,0.8); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;">
+      <div style="display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); margin-bottom: 6px;">
+        <span style="color: #60a5fa;">⬅ Blue Win</span>
+        <span>Rope Tension</span>
+        <span style="color: #f87171;">Red Win ➡</span>
+      </div>
+      <div style="height: 10px; background: rgba(255,255,255,0.1); border-radius: 999px; position: relative; overflow: hidden;">
+        <div id="miniRopeNeedle" style="position: absolute; top: 0; bottom: 0; width: 20px; background: #facc15; border-radius: 999px; left: calc(50% - 10px); transition: left 0.3s ease;"></div>
+      </div>
+    </div>
+
+    <!-- Question Box -->
+    <div class="question-container" id="playerQuestionBox" style="margin-bottom: 12px; padding: 18px;">
+      <div class="question-label" id="playerTurnNotice">Math Question</div>
+      <div class="question-text" id="playerQuestionText" style="font-size: 2.4rem;">
+        Loading problem...
+      </div>
+    </div>
+
+    <!-- Answer Input Display -->
+    <div class="answer-box" id="playerAnswerBox" style="margin-bottom: 12px; min-height: 54px;">
+      <span class="answer-placeholder">Tap numbers below...</span>
+    </div>
+
+    <!-- Mobile Touch Keypad -->
+    <div class="keypad-grid" style="gap: 10px;">
+      <button class="key-btn" onclick="pressKey('1')">1</button>
+      <button class="key-btn" onclick="pressKey('2')">2</button>
+      <button class="key-btn" onclick="pressKey('3')">3</button>
+
+      <button class="key-btn" onclick="pressKey('4')">4</button>
+      <button class="key-btn" onclick="pressKey('5')">5</button>
+      <button class="key-btn" onclick="pressKey('6')">6</button>
+
+      <button class="key-btn" onclick="pressKey('7')">7</button>
+      <button class="key-btn" onclick="pressKey('8')">8</button>
+      <button class="key-btn" onclick="pressKey('9')">9</button>
+
+      <button class="key-btn action-del" onclick="pressKey('del')">⌫</button>
+      <button class="key-btn" onclick="pressKey('0')">0</button>
+      <button class="key-btn action-enter" onclick="submitPlayerAnswer()">PULL ⭐</button>
+    </div>
+    <p style="text-align:center;color:var(--text-muted);font-size:0.82rem;margin-top:16px;">KiddoPlay – Play. Learn. Grow. • © {% now "Y" %} KiddoPlay.in</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  let chosenTeam = 'blue';
+  let playerInput = '';
+  let socket = null;
+  let roomCode = '';
+  let playerName = '';
+  let currentQuestion = {};
+
+  function pickTeam(team) {
+    chosenTeam = team;
+    document.getElementById('btnPickBlue').classList.toggle('selected', team === 'blue');
+    document.getElementById('btnPickRed').classList.toggle('selected', team === 'red');
+  }
+
+  function connectToRoom() {
+    roomCode = document.getElementById('joinRoomInput').value.trim().toUpperCase();
+    playerName = document.getElementById('playerNameInput').value.trim() || 'Student';
+
+    if (!roomCode) {
+      alert("Please enter a room code.");
+      return;
+    }
+
+    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+    const wsUrl = `${protocol}//${window.location.host}/ws/game/${roomCode}/`;
+
+    socket = new WebSocket(wsUrl);
+
+    socket.onopen = () => {
+      // Register with room
+      socket.send(JSON.stringify({
+        action: "join_team",
+        player_name: playerName,
+        team: chosenTeam
+      }));
+
+      // Switch views
+      document.getElementById('joinStep1').style.display = 'none';
+      document.getElementById('joinStep2').style.display = 'block';
+
+      // Style header
+      const header = document.getElementById('playerTeamHeader');
+      if (chosenTeam === 'blue') {
+        header.style.background = 'linear-gradient(135deg, #1d4ed8, #3b82f6)';
+        document.getElementById('playerDisplayTeamName').textContent = 'BLUE TEAM';
+      } else {
+        header.style.background = 'linear-gradient(135deg, #b91c1c, #ef4444)';
+        document.getElementById('playerDisplayTeamName').textContent = 'RED TEAM';
+      }
+      document.getElementById('playerDisplayName').textContent = playerName;
+    };
+
+    socket.onmessage = (e) => {
+      const data = JSON.parse(e.data);
+      handleSocketUpdate(data);
+    };
+
+    socket.onerror = (err) => {
+      console.warn("Socket error:", err);
+    };
+
+    socket.onclose = () => {
+      console.log("Disconnected from game server.");
+    };
+  }
+
+  function handleSocketUpdate(data) {
+    if (data.type === "room_state") {
+      const r = data.data;
+      updateState(r);
+    } else if (data.type === "answer_result") {
+      const res = data.result;
+      updateTension(res.rope_position);
+      if (res.team === chosenTeam) {
+        const score = chosenTeam === 'blue' ? res.blue_score : res.red_score;
+        document.getElementById('playerTeamScore').textContent = score;
+
+        const box = document.getElementById('playerQuestionBox');
+        if (res.success) {
+          box.classList.remove('flash-wrong', 'flash-correct');
+          void box.offsetWidth;
+          box.classList.add('flash-correct');
+          if (window.soundEngine) window.soundEngine.playCorrect();
+
+          const nextQ = chosenTeam === 'blue' ? res.next_blue_question : res.next_red_question;
+          if (nextQ) {
+            currentQuestion = nextQ;
+            document.getElementById('playerQuestionText').textContent = nextQ.prompt;
+          }
+        } else {
+          box.classList.remove('flash-wrong', 'flash-correct');
+          void box.offsetWidth;
+          box.classList.add('flash-wrong');
+          if (window.soundEngine) window.soundEngine.playWrong();
+        }
+      }
+    }
+  }
+
+  function updateState(r) {
+    const q = chosenTeam === 'blue' ? r.current_blue_question : r.current_red_question;
+    if (q && q.prompt) {
+      currentQuestion = q;
+      document.getElementById('playerQuestionText').textContent = q.prompt;
+    }
+    const score = chosenTeam === 'blue' ? r.blue_score : r.red_score;
+    document.getElementById('playerTeamScore').textContent = score;
+    updateTension(r.rope_position);
+  }
+
+  function updateTension(pos) {
+    // -100 to +100 mapped to 0% - 100%
+    const pct = Math.max(0, Math.min(100, ((pos + 100) / 200) * 100));
+    const needle = document.getElementById('miniRopeNeedle');
+    if (needle) {
+      needle.style.left = `calc(${pct}% - 10px)`;
+    }
+  }
+
+  function pressKey(key) {
+    if (key === 'del') {
+      playerInput = playerInput.slice(0, -1);
+    } else {
+      if (playerInput.length < 8) playerInput += key;
+    }
+    renderPlayerAnswer();
+  }
+
+  function renderPlayerAnswer() {
+    const box = document.getElementById('playerAnswerBox');
+    box.innerHTML = playerInput ? `<span class="answer-value">${playerInput}</span>` : `<span class="answer-placeholder">Tap numbers below...</span>`;
+  }
+
+  function submitPlayerAnswer() {
+    const val = playerInput.trim();
+    if (!val || !socket) return;
+
+    socket.send(JSON.stringify({
+      action: "submit_answer",
+      team: chosenTeam,
+      answer: val,
+      player_name: playerName,
+      response_time: 2.0,
+    }));
+
+    playerInput = '';
+    renderPlayerAnswer();
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,344 @@
+/* KiddoPlay – Global Responsive Foundation, Safe Areas & Mobile Hamburger Menu */
+
+:root {
+  --kp-safe-top: env(safe-area-inset-top, 0px);
+  --kp-safe-right: env(safe-area-inset-right, 0px);
+  --kp-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --kp-safe-left: env(safe-area-inset-left, 0px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  padding-left: var(--kp-safe-left);
+  padding-right: var(--kp-safe-right);
+  padding-bottom: var(--kp-safe-bottom);
+  overflow-wrap: break-word;
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+/* Reduced motion across entire site */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Accessible Responsive Header & Hamburger Menu ─────────────── */
+.kp-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 14px;
+  border: 3px solid #0f1c38;
+  box-shadow: 0 3px 0 #0f1c38;
+  background: #fbc42f;
+  color: #0f1c38;
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.kp-nav-toggle:hover {
+  background: #ffd93d;
+}
+
+.kp-nav-toggle:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0f1c38;
+}
+
+.kp-nav-toggle:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.kp-hamburger-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 22px;
+}
+
+.kp-hamburger-lines span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  border-radius: 999px;
+  background: #0f1c38;
+  transition: transform 0.2s ease, opacity 0.15s ease;
+}
+
+.kp-nav-toggle[aria-expanded="true"] .kp-hamburger-lines span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.kp-nav-toggle[aria-expanded="true"] .kp-hamburger-lines span:nth-child(2) {
+  opacity: 0;
+}
+
+.kp-nav-toggle[aria-expanded="true"] .kp-hamburger-lines span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile & Tablet Navigation Drawer */
+@media (max-width: 960px) {
+  .lc-header,
+  .tc-header {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 12px max(16px, var(--kp-safe-right)) 12px max(16px, var(--kp-safe-left)) !important;
+    padding-top: max(12px, var(--kp-safe-top)) !important;
+  }
+
+  .kp-nav-toggle {
+    display: inline-flex;
+  }
+
+  .lc-nav,
+  .tc-nav {
+    display: none !important;
+    width: 100%;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    background: #ffffff;
+    border: 3px solid #0f1c38;
+    border-radius: 20px;
+    box-shadow: 0 6px 0 #0f1c38;
+    padding: 12px;
+    margin-top: 10px;
+  }
+
+  .lc-nav.is-open,
+  .tc-nav.is-open {
+    display: flex !important;
+  }
+
+  .lc-nav .lc-nav-link,
+  .tc-nav .tc-nav-link {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f1c38;
+    background: #f8fafc;
+    border: 2px solid transparent;
+  }
+
+  .lc-nav .lc-nav-link:hover,
+  .lc-nav .lc-nav-link:focus-visible,
+  .tc-nav .tc-nav-link:hover,
+  .tc-nav .tc-nav-link:focus-visible {
+    background: #fff7cc;
+    border-color: #0f1c38;
+    transform: none;
+  }
+
+  .lc-nav .lc-nav-link[aria-current="page"] {
+    background: #fce7f3;
+    border-color: #b81d62;
+    color: #b81d62;
+  }
+}
+
+/* ── Homepage Search & Category Filter Bar ─────────────────────── */
+.kp-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.kp-search-wrap {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+.kp-search-input {
+  width: 100%;
+  min-height: 48px;
+  border: 2.5px solid #0f1c38;
+  border-radius: 14px;
+  padding: 10px 14px 10px 42px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #0f1c38;
+  background: #ffffff;
+  outline: none;
+}
+
+.kp-search-input:focus {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
+.kp-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 1.05rem;
+}
+
+.kp-cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kp-cat-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2.5px solid #0f1c38;
+  background: #ffffff;
+  color: #0f1c38;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.14s ease, transform 0.12s ease;
+}
+
+.kp-cat-chip:hover {
+  background: #fff7cc;
+}
+
+.kp-cat-chip.is-active {
+  background: #0f1c38;
+  color: #fde047;
+}
+
+.kp-cat-chip:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.kp-no-games {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 28px 16px;
+  background: #ffffff;
+  border: 2.5px dashed #0f1c38;
+  border-radius: 20px;
+  font-weight: 700;
+  color: #334155;
+}
+
+/* ── Touch Target Floor (Child-Friendly) ───────────────────────── */
+.lc-btn-gold,
+.lc-code-input,
+.lc-select,
+.kp-tw-btn,
+.kp-info-btn,
+.lc-hero-ll-btn {
+  min-height: 48px;
+}
+
+@media (max-width: 479px) {
+  .kp-search-wrap {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .kp-cat-chips {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .kp-cat-chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* Collapsible Footer Accordions on Small Phones */
+.kp-footer-toggle {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .kp-footer-col .kp-footer-heading {
+    margin-bottom: 8px;
+  }
+
+  .kp-footer-col .kp-footer-heading::after {
+    display: none;
+  }
+
+  .kp-footer-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 8px 0;
+    background: none;
+    border: none;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.16);
+    font-family: inherit;
+    font-size: 1.04rem;
+    font-weight: 900;
+    color: #ffffff;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .kp-footer-toggle:focus-visible {
+    outline: 3px solid #fbc42f;
+    outline-offset: 2px;
+  }
+
+  .kp-footer-col .kp-footer-heading-desktop {
+    display: none;
+  }
+
+  .kp-footer-col .kp-footer-list {
+    display: none;
+    padding: 10px 0 6px;
+  }
+
+  .kp-footer-col.is-open .kp-footer-list {
+    display: flex;
+  }
+
+  .kp-footer-list a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}

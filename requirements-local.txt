@@ -1,0 +1,4 @@
+# Local development & persistent ASGI/WebSocket hosting dependencies
+-r requirements.txt
+channels==4.0.0
+daphne==4.0.0

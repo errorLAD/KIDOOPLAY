@@ -1,0 +1,445 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Teacher Panel – KiddoPlay | Classroom Match Control{% endblock %}
+{% block meta_description %}Create and manage live educational classroom battles, share student join codes, and track team results on KiddoPlay (KiddoPlay.in).{% endblock %}
+{% block meta_keywords %}KiddoPlay teacher panel, classroom maths games, multiplayer quiz, educational games for schools, KiddoPlay.in{% endblock %}
+{% block og_title %}Teacher Panel – KiddoPlay{% endblock %}
+{% block og_description %}Create and manage live educational classroom battles and track team results on KiddoPlay.in.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/teacher.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/site_footer.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
+{% endblock %}
+
+{% block content %}
+<div class="tc-page">
+  <!-- Clean Top Header (Matches Landing Page) -->
+  <header class="tc-header" id="top">
+    <a href="{% url 'game:index' %}" class="tc-brand" aria-label="KiddoPlay – Play. Learn. Grow. Home">
+      <img src="{% static 'images/kiddoplay-logo.svg' %}?v=20261228_1" alt="KiddoPlay" class="tc-logo-img" width="200" height="46">
+    </a>
+
+    <button type="button" class="kp-nav-toggle" data-kp-nav-toggle aria-expanded="false" aria-controls="kpTeacherNav" aria-label="Toggle navigation menu">
+      <span class="kp-hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+
+    <nav class="tc-nav" id="kpTeacherNav" aria-label="Teacher navigation">
+      <a href="{% url 'game:index' %}" class="tc-nav-link">Home</a>
+      <a href="{% url 'game:index' %}#more-games" class="tc-nav-link">Games</a>
+      <a href="{% url 'game:table_world' %}" class="tc-nav-link">Table World</a>
+      <a href="{% url 'game:parents' %}" class="tc-nav-link">Parents &amp; Teachers</a>
+      <a href="{% url 'game:faq' %}" class="tc-nav-link">FAQs</a>
+      <a href="{% url 'game:practice' %}" class="tc-nav-link">Practice mode</a>
+    </nav>
+  </header>
+
+  <!-- Sky-Blue Illustrated Hero Banner -->
+  <section class="tc-hero-wrap" aria-label="Teacher dashboard header">
+    <div class="tc-hero-decor" aria-hidden="true">
+      <svg class="tc-cloud tc-cloud-1" viewBox="0 0 120 60" fill="none">
+        <path d="M22 48h74c12 0 20-7 20-17 0-9-7-16-16-17-3-11-14-18-27-16-8-1-16 3-21 9-4-1-8-1-12 0-9 3-15 11-14 20-6 2-10 7-10 13 0 5 6 8 6 8z" fill="#ffffff"/>
+      </svg>
+      <svg class="tc-cloud tc-cloud-2" viewBox="0 0 120 60" fill="none">
+        <path d="M24 48h72c12 0 20-7 20-17 0-9-7-16-16-17-3-11-14-18-27-16-8-1-16 3-21 9-4-1-8-1-12 0-9 3-15 11-14 20-6 2-10 7-10 13 0 5 6 8 6 8z" fill="#ffffff"/>
+      </svg>
+      <svg class="tc-star tc-star-1" viewBox="0 0 32 32" fill="#fbc42f">
+        <path d="M16 2l4.2 8.7 9.6 1.3-7 6.7 1.7 9.5-8.5-4.6-8.5 4.6 1.7-9.5-7-6.7 9.6-1.3z"/>
+      </svg>
+      <svg class="tc-star tc-star-2" viewBox="0 0 32 32" fill="#f472b6">
+        <path d="M16 2l4.2 8.7 9.6 1.3-7 6.7 1.7 9.5-8.5-4.6-8.5 4.6 1.7-9.5-7-6.7 9.6-1.3z"/>
+      </svg>
+      <svg class="tc-star tc-star-3" viewBox="0 0 32 32" fill="#8b5cf6">
+        <path d="M16 2l4.2 8.7 9.6 1.3-7 6.7 1.7 9.5-8.5-4.6-8.5 4.6 1.7-9.5-7-6.7 9.6-1.3z"/>
+      </svg>
+      <svg class="tc-sun" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="36" fill="#ffd93d"/>
+        <circle cx="28" cy="34" r="4" fill="#0f1c38"/>
+        <circle cx="52" cy="34" r="4" fill="#0f1c38"/>
+        <path d="M25 46c4 10 26 10 30 0" stroke="#0f1c38" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="tc-hero-inner">
+      <div class="tc-hero-copy">
+        <h1 class="tc-hero-title">Teacher Control Command Center</h1>
+        <p class="tc-hero-sub">Create classroom matches, share student join codes, and track team results in real time.</p>
+      </div>
+
+      <div class="tc-hero-stats">
+        <div class="tc-stat-pill gold">
+          <span class="tc-stat-num">{{ rooms|length }}</span>
+          <span class="tc-stat-lbl">Recent rooms</span>
+        </div>
+        <div class="tc-stat-pill mint">
+          <span class="tc-stat-num">{{ analytics|length }}</span>
+          <span class="tc-stat-lbl">Matches logged</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tc-grass-curve" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <rect x="0" y="0" width="1440" height="44" fill="#b6e4fe"/>
+        <path d="M0 10 Q 720 34 1440 10 L 1440 44 L 0 44 Z" fill="#fffdf5"/>
+        <path d="M0 0 Q 720 34 1440 0 L 1440 16 Q 720 50 0 16 Z" fill="#70dc67"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="tc-main">
+    <div class="tc-grid-2">
+      <!-- LEFT: CREATE NEW MATCH FORM -->
+      <section class="tc-card" aria-labelledby="create-heading">
+        <div class="tc-card-head">
+          <div class="tc-card-icon yellow" aria-hidden="true">✨</div>
+          <div>
+            <h2 id="create-heading" class="tc-card-title">Create New Classroom Match</h2>
+            <p class="tc-card-sub">Configure math topics, game rules, and team names.</p>
+          </div>
+        </div>
+
+        <form id="createMatchForm" class="tc-form" onsubmit="handleCreateMatch(event)">
+          <div class="tc-field">
+            <label for="matchName" class="tc-label">Match title / classroom name</label>
+            <input type="text" id="matchName" class="tc-input" value="Grade 5 Math Championship" required>
+          </div>
+
+          <div class="tc-form-row">
+            <div class="tc-field">
+              <label for="matchMode" class="tc-label">Game mode</label>
+              <select id="matchMode" class="tc-select" onchange="toggleAiSelect()">
+                <option value="classroom_battle" selected>Classroom battle</option>
+                <option value="team_relay">Team relay (turn-based)</option>
+                <option value="vs_computer">Team vs computer (AI)</option>
+                <option value="individual">Individual challenge</option>
+                <option value="practice">Practice mode</option>
+              </select>
+            </div>
+
+            <div class="tc-field">
+              <label for="matchCategory" class="tc-label">Math topic</label>
+              <select id="matchCategory" class="tc-select">
+                {% for cat_id, cat_name, icon in categories %}
+                  <option value="{{ cat_id }}">
+                    {% if cat_id == 'addition' %}Addition
+                    {% elif cat_id == 'subtraction' %}Subtraction
+                    {% elif cat_id == 'multiplication' %}Multiplication
+                    {% elif cat_id == 'division' %}Division
+                    {% elif cat_id == 'mixed' %}Mixed operations
+                    {% elif cat_id == 'algebra' %}Basic algebra
+                    {% elif cat_id == 'percentages' %}Percentages
+                    {% else %}{{ cat_name }}{% endif %}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="tc-form-row">
+            <div class="tc-field">
+              <label for="matchDifficulty" class="tc-label">Grade / difficulty</label>
+              <select id="matchDifficulty" class="tc-select">
+                {% for diff_id, diff_name in difficulties %}
+                  <option value="{{ diff_id }}" {% if diff_id == 'easy' %}selected{% endif %}>
+                    {% if diff_id == 'beginner' %}Grade 1, single digits (1–9)
+                    {% elif diff_id == 'easy' %}Grade 2, numbers up to 20
+                    {% elif diff_id == 'medium' %}Grade 3, up to 35 &amp; 2–5× tables
+                    {% elif diff_id == 'hard' %}Grade 4–5, up to 60 &amp; full tables
+                    {% elif diff_id == 'advanced' %}Grade 6+, advanced challenge
+                    {% else %}{{ diff_name }}{% endif %}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="tc-field">
+              <label for="matchDuration" class="tc-label">Match length</label>
+              <select id="matchDuration" class="tc-select">
+                <option value="45">45 seconds (speed blitz)</option>
+                <option value="60">60 seconds (1 minute)</option>
+                <option value="90" selected>90 seconds (standard)</option>
+                <option value="120">2 minutes</option>
+                <option value="180">3 minutes</option>
+                <option value="0">Unlimited (until pull win)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tc-form-row">
+            <div class="tc-field">
+              <label for="blueTeamName" class="tc-label blue">Blue team name</label>
+              <input type="text" id="blueTeamName" class="tc-input" value="Blue Titans">
+            </div>
+            <div class="tc-field">
+              <label for="redTeamName" class="tc-label red">Red team name</label>
+              <input type="text" id="redTeamName" class="tc-input" value="Red Dragons">
+            </div>
+          </div>
+
+          <div class="tc-form-row">
+            <div class="tc-field">
+              <label for="winningScore" class="tc-label">Winning boundary force</label>
+              <select id="winningScore" class="tc-select">
+                <option value="60">60 units (quick finish)</option>
+                <option value="100" selected>100 units (balanced)</option>
+                <option value="140">140 units (endurance)</option>
+              </select>
+            </div>
+
+            <div class="tc-field">
+              <label for="pullStrength" class="tc-label">Pull per correct answer</label>
+              <select id="pullStrength" class="tc-select">
+                <option value="8">8 units (tough tug)</option>
+                <option value="10" selected>10 units (standard)</option>
+                <option value="15">15 units (fast &amp; furious)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tc-field" id="teacherAiDiffBox" style="display: none;">
+            <label for="matchAiDiff" class="tc-label">AI computer opponent level</label>
+            <select id="matchAiDiff" class="tc-select">
+              <option value="easy">Gentle bot (65% accuracy, 5s delay)</option>
+              <option value="medium" selected>Classmate bot (80% accuracy, 3.5s delay)</option>
+              <option value="hard">Math champion (92% accuracy, 2.5s delay)</option>
+              <option value="beast">Supercomputer (98% accuracy, 1.5s delay)</option>
+            </select>
+          </div>
+
+          <div class="tc-toggles">
+            <label class="tc-check">
+              <input type="checkbox" id="toggleSound" checked>
+              Enable sound effects
+            </label>
+            <label class="tc-check">
+              <input type="checkbox" id="toggleExplanations" checked>
+              Show step-by-step solutions
+            </label>
+          </div>
+
+          <div id="createError" class="tc-error" role="alert"></div>
+
+          <button type="submit" id="launchBtn" class="tc-btn-gold tc-btn-full">
+            🚀 Launch game &amp; open smartboard
+          </button>
+        </form>
+      </section>
+
+      <!-- RIGHT: ACTIVE ROOMS & STUDENT CONNECT -->
+      <div class="tc-side-stack">
+        <section class="tc-card soft-mint" aria-labelledby="rooms-heading">
+          <div class="tc-card-head">
+            <div class="tc-card-icon mint" aria-hidden="true">📡</div>
+            <div>
+              <h2 id="rooms-heading" class="tc-card-title">Active Classroom Matches</h2>
+              <p class="tc-card-sub">Open an arena or grab a student join link.</p>
+            </div>
+          </div>
+
+          <div class="tc-rooms-list">
+            {% for r in rooms %}
+              <div class="tc-room-item">
+                <div>
+                  <div class="tc-room-top">
+                    <span class="tc-code-badge">{{ r.room_code }}</span>
+                    <span class="tc-mode-chip">{{ r.get_mode_display }}</span>
+                  </div>
+                  <div class="tc-room-score">
+                    {{ r.blue_team_name }} ({{ r.blue_score }}) vs {{ r.red_team_name }} ({{ r.red_score }})
+                  </div>
+                </div>
+
+                <div class="tc-room-actions">
+                  <a href="{% url 'game:smartboard' r.room_code %}" class="tc-btn-sm gold">Arena</a>
+                  <a href="{% url 'game:join' r.room_code %}" class="tc-btn-sm blue">Join link</a>
+                </div>
+              </div>
+            {% empty %}
+              <div class="tc-empty">
+                No rooms created yet. Use the form on the left to start your first math match!
+              </div>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section class="tc-card soft-yellow" aria-labelledby="connect-heading">
+          <div class="tc-card-head" style="margin-bottom: 8px;">
+            <div class="tc-card-icon purple" aria-hidden="true">📲</div>
+            <div>
+              <h2 id="connect-heading" class="tc-card-title">How Students Connect</h2>
+              <p class="tc-card-sub">Students open this link on iPads, Chromebooks, or phones and enter the 6-digit code.</p>
+            </div>
+          </div>
+
+          <div class="tc-connect-box">
+            <div class="tc-join-url" id="studentJoinUrl">/join/</div>
+            <button type="button" id="copyJoinBtn" class="tc-btn-sm gold" onclick="copyJoinUrl()">Copy link</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- PAST MATCHES & ANALYTICS -->
+    <section aria-labelledby="analytics-heading">
+      <h2 id="analytics-heading" class="tc-section-title">Match results &amp; performance analytics</h2>
+
+      <div class="tc-table-wrap">
+        <table class="tc-table">
+          <thead>
+            <tr>
+              <th>Match / Room</th>
+              <th>Topic &amp; Level</th>
+              <th>Blue Team</th>
+              <th>Red Team</th>
+              <th>Winner</th>
+              <th>Duration</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for a in analytics %}
+              <tr>
+                <td>
+                  <div class="tc-match-name">{{ a.match_name }}</div>
+                  <div class="tc-match-code">#{{ a.room_code }}</div>
+                </td>
+                <td class="tc-muted">
+                  {{ a.category|title }} ({{ a.difficulty|title }})
+                </td>
+                <td>
+                  <span class="tc-score-blue">{{ a.blue_score }} pts</span>
+                  <span class="tc-score-acc">({{ a.blue_correct }}✓ / {{ a.blue_wrong }}✗)</span>
+                </td>
+                <td>
+                  <span class="tc-score-red">{{ a.red_score }} pts</span>
+                  <span class="tc-score-acc">({{ a.red_correct }}✓ / {{ a.red_wrong }}✗)</span>
+                </td>
+                <td>
+                  {% if a.winner == 'blue' %}
+                    <span class="tc-winner-pill blue">🛡️ {{ a.blue_team_name }}</span>
+                  {% elif a.winner == 'red' %}
+                    <span class="tc-winner-pill red">🔥 {{ a.red_team_name }}</span>
+                  {% else %}
+                    <span class="tc-winner-pill tie">🤝 Tie match</span>
+                  {% endif %}
+                </td>
+                <td class="tc-muted">{{ a.duration_seconds }}s</td>
+                <td class="tc-muted" style="font-size: 0.85rem;">{{ a.created_at|date:"M d, H:i" }}</td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="7" style="text-align: center; padding: 30px;" class="tc-muted">
+                  No completed matches recorded yet. Match stats will automatically appear here once games finish.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  {% include "game/partials/site_footer.html" %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/responsive_nav.js' %}?v=20261228_1" defer></script>
+<script>
+  // Populate real join URL based on current host
+  (function () {
+    const urlEl = document.getElementById('studentJoinUrl');
+    if (urlEl) {
+      urlEl.textContent = `${window.location.origin}/join/`;
+    }
+  })();
+
+  function copyJoinUrl() {
+    const url = document.getElementById('studentJoinUrl').textContent.trim();
+    const btn = document.getElementById('copyJoinBtn');
+    const done = () => {
+      const prev = btn.textContent;
+      btn.textContent = 'Copied! ✓';
+      setTimeout(() => { btn.textContent = prev; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(done);
+    } else {
+      const temp = document.createElement('input');
+      temp.value = url;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+      done();
+    }
+  }
+
+  function toggleAiSelect() {
+    const mode = document.getElementById('matchMode').value;
+    document.getElementById('teacherAiDiffBox').style.display = (mode === 'vs_computer') ? 'flex' : 'none';
+  }
+
+  async function handleCreateMatch(e) {
+    e.preventDefault();
+    const btn = document.getElementById('launchBtn');
+    const err = document.getElementById('createError');
+    err.classList.remove('visible');
+
+    const payload = {
+      name: document.getElementById('matchName').value,
+      mode: document.getElementById('matchMode').value,
+      category: document.getElementById('matchCategory').value,
+      difficulty: document.getElementById('matchDifficulty').value,
+      duration: document.getElementById('matchDuration').value,
+      blue_team_name: document.getElementById('blueTeamName').value,
+      red_team_name: document.getElementById('redTeamName').value,
+      winning_score: document.getElementById('winningScore').value,
+      pull_strength: document.getElementById('pullStrength').value,
+      ai_difficulty: document.getElementById('matchAiDiff').value,
+    };
+
+    const orig = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Launching match...';
+
+    const qs = new URLSearchParams({
+      mode: payload.mode,
+      category: payload.category,
+      difficulty: payload.difficulty,
+      duration: payload.duration,
+      ai_difficulty: payload.ai_difficulty,
+      winning_score: payload.winning_score,
+      pull_strength: payload.pull_strength,
+      blue: payload.blue_team_name || 'Blue Titans',
+      red: payload.red_team_name || 'Red Dragons',
+    });
+
+    // Static hosting (Vercel): launch client-side arena immediately
+    if (window.location.hostname !== '127.0.0.1' && window.location.hostname !== 'localhost') {
+      window.location.href = `/smartboard/?${qs.toString()}`;
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/rooms/create/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data.success && data.redirect_url) {
+        window.location.href = data.redirect_url;
+        return;
+      }
+      throw new Error('Invalid response');
+    } catch (ex) {
+      window.location.href = `/smartboard/?${qs.toString()}`;
+    }
+  }
+</script>
+{% endblock %}

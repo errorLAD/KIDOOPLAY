@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Coin Collector – KiddoPlay | Fun Money Arcade Game for Kids</title>
+  <meta name="description" content="Tap coins, match the exact target value, and unlock fun skins in Coin Collector on KiddoPlay (KiddoPlay.in).">
+  <link rel="canonical" href="https://kiddoplay.in/games/coin-collector/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-sky skin-classic">
+  <!-- Background decorations (clouds, sparkles, bubbles, stars) -->
+  <div class="bg-decor" aria-hidden="true">
+    <span class="decor-item d1"></span>
+    <span class="decor-item d2"></span>
+    <span class="decor-item d3"></span>
+    <span class="decor-item d4"></span>
+    <span class="decor-item d5"></span>
+    <span class="decor-item d6"></span>
+  </div>
+
+  <!-- Confetti & Sparkle Celebration Canvas -->
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- App Shell -->
+  <div class="app">
+    <!-- Persistent Top Bar -->
+    <header class="topbar">
+      <button type="button" id="brandHomeBtn" class="brand-btn" aria-label="Go to Coin Collector Home">
+        <span class="brand-coin" aria-hidden="true">¢</span>
+        <span class="brand-text">Coin Collector</span>
+      </button>
+
+      <div class="topbar-stats">
+        <div class="stat-pill star-pill" title="Total stars earned">
+          <span class="stat-ico" aria-hidden="true">★</span>
+          <span id="totalStarsLabel">0</span>
+        </div>
+        <button type="button" id="openShopBtn" class="icon-btn" aria-label="Open Coins and Backgrounds Shop" title="Designs & Themes">
+          <span aria-hidden="true">🎨</span>
+          <span class="icon-btn-label">Style</span>
+        </button>
+        <button type="button" id="soundBtn" class="icon-btn" aria-label="Toggle Sound" aria-pressed="true" title="Toggle Sound">
+          <span id="soundIcon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ══════════════ SCREEN 1: HOME HUB ══════════════ -->
+    <main id="screenHome" class="screen active">
+      <section class="hero-card">
+        <div class="hero-mascot" aria-hidden="true">
+          <div class="hero-coin-stack">
+            <span class="mini-float mf-1">1¢</span>
+            <span class="mini-float mf-2">25¢</span>
+            <span class="mini-float mf-3">$1</span>
+            <div class="piggy-badge">
+              <svg viewBox="0 0 120 110" width="96" height="88">
+                <!-- Slot glow -->
+                <rect x="44" y="14" width="32" height="7" rx="3.5" fill="#1e293b"/>
+                <!-- Dropping coin -->
+                <circle cx="60" cy="8" r="9" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+                <!-- Ears -->
+                <path d="M30 42 L22 22 L44 32 Z" fill="#ff9bb5" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M90 42 L98 22 L76 32 Z" fill="#ff9bb5" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+                <!-- Legs -->
+                <rect x="34" y="84" width="16" height="18" rx="6" fill="#ff7aa2" stroke="#1e293b" stroke-width="4"/>
+                <rect x="70" y="84" width="16" height="18" rx="6" fill="#ff7aa2" stroke="#1e293b" stroke-width="4"/>
+                <!-- Body -->
+                <ellipse cx="60" cy="60" rx="44" ry="34" fill="#ff8fb1" stroke="#1e293b" stroke-width="4"/>
+                <!-- Belly highlight -->
+                <ellipse cx="52" cy="48" rx="22" ry="11" fill="#ffc2d4" opacity="0.7"/>
+                <!-- Eyes -->
+                <circle cx="44" cy="54" r="5.5" fill="#1e293b"/>
+                <circle cx="42" cy="52" r="2" fill="#ffffff"/>
+                <circle cx="76" cy="54" r="5.5" fill="#1e293b"/>
+                <circle cx="74" cy="52" r="2" fill="#ffffff"/>
+                <!-- Cheeks -->
+                <ellipse cx="32" cy="64" rx="7" ry="4.5" fill="#ff5c8a" opacity="0.6"/>
+                <ellipse cx="88" cy="64" rx="7" ry="4.5" fill="#ff5c8a" opacity="0.6"/>
+                <!-- Snout -->
+                <ellipse cx="60" cy="67" rx="16" ry="11" fill="#ffb3c6" stroke="#1e293b" stroke-width="3.5"/>
+                <circle cx="54" cy="67" r="2.8" fill="#1e293b"/>
+                <circle cx="66" cy="67" r="2.8" fill="#1e293b"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="hero-title">Count, Tap &amp; Match!</h1>
+        <p class="hero-sub">Collect the exact target amount across <strong>50 fun levels</strong>, beat the clock, and unlock awesome coin designs!</p>
+
+        <!-- Daily Challenge Banner -->
+        <button type="button" id="dailyChallengeBtn" class="daily-card">
+          <div class="daily-left">
+            <span class="daily-badge" id="dailyBadge">NEW TODAY</span>
+            <strong class="daily-title">Daily Challenge</strong>
+            <span class="daily-sub" id="dailySub">3 special puzzles • Earn bonus stars!</span>
+          </div>
+          <div class="daily-right">
+            <div class="streak-chip">
+              <span aria-hidden="true">🔥</span>
+              <span id="dailyStreakLabel">0</span>
+            </div>
+            <span class="daily-arrow" aria-hidden="true">▶</span>
+          </div>
+        </button>
+
+        <!-- 3 Game Modes -->
+        <div class="mode-grid">
+          <button type="button" class="mode-card mode-easy" data-mode="easy">
+            <span class="mode-ico" aria-hidden="true">🌱</span>
+            <div class="mode-body">
+              <strong class="mode-title">Easy Mode</strong>
+              <span class="mode-desc">Small targets, unlimited time &amp; open coin bank.</span>
+              <span class="mode-meta" id="easyMeta">0 / 50 levels</span>
+            </div>
+          </button>
+
+          <button type="button" class="mode-card mode-challenge" data-mode="challenge">
+            <span class="mode-ico" aria-hidden="true">🏆</span>
+            <div class="mode-body">
+              <strong class="mode-title">Challenge Mode</strong>
+              <span class="mode-desc">Bigger amounts with a limited tray of coins!</span>
+              <span class="mode-meta" id="challengeMeta">0 / 50 levels</span>
+            </div>
+          </button>
+
+          <button type="button" class="mode-card mode-time" data-mode="time">
+            <span class="mode-ico" aria-hidden="true">⚡</span>
+            <div class="mode-body">
+              <strong class="mode-title">Time Attack</strong>
+              <span class="mode-desc">60 seconds! Solve as many targets as you can!</span>
+              <span class="mode-meta" id="timeMeta">Best: 0 solved</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="home-footer-links">
+          <button type="button" id="howToPlayBtn" class="text-btn">How to play</button>
+          <span class="dot-sep" aria-hidden="true">•</span>
+          <button type="button" id="homeShopBtn" class="text-btn">Unlock designs &amp; themes</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ══════════════ SCREEN 2: LEVEL SELECT (50 LEVELS) ══════════════ -->
+    <main id="screenLevels" class="screen">
+      <div class="panel-header">
+        <button type="button" id="levelsBackBtn" class="pill-btn">← Back</button>
+        <div class="panel-title-wrap">
+          <h2 id="levelsModeTitle" class="panel-title">Easy Mode</h2>
+          <p id="levelsModeSub" class="panel-sub">Pick a level to start collecting coins!</p>
+        </div>
+        <button type="button" id="levelsQuickPlayBtn" class="pill-btn pill-gold">Play Next ▶</button>
+      </div>
+
+      <!-- World Filter Tabs -->
+      <div class="world-tabs" id="worldTabs" role="tablist" aria-label="Level worlds"></div>
+
+      <!-- Levels Grid -->
+      <section class="levels-card">
+        <div class="world-banner" id="worldBanner">
+          <span class="world-emoji" id="worldEmoji" aria-hidden="true">🌻</span>
+          <div>
+            <h3 id="worldName" class="world-name">Sunny Meadow</h3>
+            <p id="worldDesc" class="world-desc">Levels 1–10 • Pennies, nickels &amp; dimes</p>
+          </div>
+          <span class="world-progress" id="worldProgress">0 / 30 ★</span>
+        </div>
+        <div id="levelsGrid" class="levels-grid"></div>
+      </section>
+    </main>
+
+    <!-- ══════════════ SCREEN 3: ACTIVE GAME ARENA ══════════════ -->
+    <main id="screenGame" class="screen">
+      <!-- Game Sub-Header -->
+      <div class="game-hud">
+        <button type="button" id="gameBackBtn" class="pill-btn pill-sm">← Back</button>
+
+        <div class="hud-center">
+          <span id="hudModeBadge" class="hud-badge">EASY • LVL 1</span>
+          <span id="hudTimer" class="hud-timer" hidden>
+            <span aria-hidden="true">⏱</span>
+            <span id="hudTimerVal">60s</span>
+          </span>
+          <span id="hudStreak" class="hud-streak" hidden>
+            <span aria-hidden="true">🔥</span>
+            <span id="hudStreakVal">0</span>
+          </span>
+          <span id="hudSolved" class="hud-solved" hidden>
+            Solved: <strong id="hudSolvedVal">0</strong>
+          </span>
+        </div>
+
+        <button type="button" id="hintBtn" class="pill-btn pill-sm pill-hint" title="Get a helpful hint">
+          <span aria-hidden="true">💡</span>
+          <span>Hint</span>
+        </button>
+      </div>
+
+      <!-- Target Card -->
+      <section class="target-card" id="targetCard">
+        <div class="target-top">
+          <span class="target-label" id="targetLabel">TARGET AMOUNT</span>
+          <span class="target-rule" id="targetRule">Tap coins to match exactly!</span>
+        </div>
+
+        <div class="target-amount-row">
+          <div id="targetAmount" class="target-amount">25¢</div>
+          <div class="meter-side">
+            <div class="total-readout">
+              <span>Your Total:</span>
+              <strong id="currentTotal" class="current-total">0¢</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <div id="statusText" class="status-text" aria-live="polite">Tap a coin below to start!</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Coins Tray ("My Purse") -->
+      <section class="tray-card" aria-label="Selected coins">
+        <div class="tray-header">
+          <div class="tray-title">
+            <span aria-hidden="true">👛</span>
+            <span>Selected Coins</span>
+            <span id="selectedCountBadge" class="count-chip">0</span>
+          </div>
+          <span class="tray-tip">Tap a coin here to remove it</span>
+        </div>
+        <div id="selectedTray" class="selected-tray">
+          <div class="tray-empty" id="trayEmpty">Your purse is empty — tap coins below!</div>
+        </div>
+      </section>
+
+      <!-- Coin Bank / Playfield -->
+      <section class="bank-card" aria-label="Available coins">
+        <div class="bank-header">
+          <span id="bankTitle" class="bank-title">Tap coins to collect</span>
+          <span id="bankSub" class="bank-sub"></span>
+        </div>
+        <div id="coinBank" class="coin-bank"></div>
+      </section>
+
+      <!-- Action Bar -->
+      <div class="action-bar">
+        <button type="button" id="undoBtn" class="act-btn act-soft" disabled>
+          <span aria-hidden="true">↩</span>
+          <span>Undo</span>
+        </button>
+        <button type="button" id="clearBtn" class="act-btn act-soft" disabled>
+          <span aria-hidden="true">🗑</span>
+          <span>Clear</span>
+        </button>
+        <button type="button" id="submitBtn" class="act-btn act-submit">
+          <span aria-hidden="true">✔</span>
+          <span id="submitBtnText">Submit</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ══════════════ MODAL: LEVEL VICTORY / COMPLETE ══════════════ -->
+  <div id="modalWin" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
+    <div class="modal-card">
+      <div id="winEmoji" class="modal-emoji" aria-hidden="true">🎉</div>
+      <h2 id="winTitle" class="modal-title">Exact Match!</h2>
+      <p id="winSub" class="modal-sub">You collected exactly 25¢!</p>
+
+      <div id="winStars" class="win-stars" aria-label="Stars earned">
+        <span class="w-star" data-idx="1">★</span>
+        <span class="w-star" data-idx="2">★</span>
+        <span class="w-star" data-idx="3">★</span>
+      </div>
+
+      <div id="winBreakdown" class="win-breakdown"></div>
+      <div id="unlockToast" class="unlock-toast" hidden></div>
+
+      <div class="modal-actions">
+        <button type="button" id="winReplayBtn" class="act-btn act-soft">↻ Replay</button>
+        <button type="button" id="winNextBtn" class="act-btn act-submit">Next Level ▶</button>
+      </div>
+      <button type="button" id="winMenuBtn" class="text-btn modal-link">Back to Levels</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ MODAL: TIME ATTACK SUMMARY ══════════════ -->
+  <div id="modalTimeEnd" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="timeEndTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-emoji" aria-hidden="true">⚡</div>
+      <h2 id="timeEndTitle" class="modal-title">Time's Up!</h2>
+      <p id="timeEndSub" class="modal-sub">Awesome counting speed!</p>
+
+      <div class="summary-grid">
+        <div class="sum-box">
+          <span class="sum-lbl">Solved</span>
+          <strong id="sumSolved" class="sum-val">0</strong>
+        </div>
+        <div class="sum-box">
+          <span class="sum-lbl">Score</span>
+          <strong id="sumScore" class="sum-val">0</strong>
+        </div>
+        <div class="sum-box">
+          <span class="sum-lbl">Best Streak</span>
+          <strong id="sumStreak" class="sum-val">0</strong>
+        </div>
+        <div class="sum-box">
+          <span class="sum-lbl">High Score</span>
+          <strong id="sumBest" class="sum-val">0</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="timeHomeBtn" class="act-btn act-soft">Home</button>
+        <button type="button" id="timeAgainBtn" class="act-btn act-submit">Play Again ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MODAL: SHOP (COIN SKINS & BACKGROUNDS) ══════════════ -->
+  <div id="modalShop" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="shopTitle" hidden>
+    <div class="modal-card modal-wide">
+      <div class="modal-header-row">
+        <h2 id="shopTitle" class="modal-title">Designs &amp; Themes</h2>
+        <button type="button" class="close-btn" data-close="modalShop" aria-label="Close">✕</button>
+      </div>
+      <p class="shop-star-note">You have <strong id="shopStarsVal">0</strong> ★ total stars. Earn more to unlock everything!</p>
+
+      <div class="shop-tabs">
+        <button type="button" class="shop-tab active" data-shop-tab="skins">Coin Designs</button>
+        <button type="button" class="shop-tab" data-shop-tab="themes">Backgrounds</button>
+      </div>
+
+      <div id="shopGrid" class="shop-grid"></div>
+
+      <div class="shop-footer">
+        <div id="resetConfirmArea" class="reset-area">
+          <button type="button" id="resetStartBtn" class="text-btn danger-text">Reset saved progress</button>
+          <div id="resetConfirmBox" class="reset-confirm" hidden>
+            <span>Erase all stars &amp; unlocks?</span>
+            <button type="button" id="resetCancelBtn" class="pill-btn pill-sm">Keep</button>
+            <button type="button" id="resetYesBtn" class="pill-btn pill-sm pill-danger">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MODAL: HOW TO PLAY ══════════════ -->
+  <div id="modalHelp" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header-row">
+        <h2 id="helpTitle" class="modal-title">How to Play</h2>
+        <button type="button" class="close-btn" data-close="modalHelp" aria-label="Close">✕</button>
+      </div>
+      <ul class="help-list">
+        <li><span aria-hidden="true">🎯</span> Look at the <strong>Target Amount</strong> at the top of the screen.</li>
+        <li><span aria-hidden="true">🪙</span> Tap coins in the bank to add them to your <strong>Selected Coins</strong> purse.</li>
+        <li><span aria-hidden="true">👛</span> Made a mistake? Tap a coin in your purse (or hit <strong>Undo</strong>) to take it back!</li>
+        <li><span aria-hidden="true">✔</span> Hit <strong>Submit</strong> when your total matches the target exactly!</li>
+        <li><span aria-hidden="true">★</span> Earn up to <strong>3 stars</strong> per level by solving cleanly with fewer coins and no hints!</li>
+        <li><span aria-hidden="true">🔥</span> Come back every day for a fresh <strong>Daily Challenge</strong> and grow your streak!</li>
+      </ul>
+      <div class="modal-actions">
+        <button type="button" class="act-btn act-submit" data-close="modalHelp">Got It! Let's Play</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>

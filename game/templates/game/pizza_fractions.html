@@ -1,0 +1,348 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pizza Fractions – KiddoPlay | Fun Fraction Game for Kids</title>
+  <meta name="description" content="Slice, tap, and serve yummy fraction orders in Pizza Fractions on KiddoPlay. Interactive maths fraction game for kids aged 2–12 at KiddoPlay.in.">
+  <meta name="keywords" content="Pizza Fractions, fractions game for kids, maths games, KiddoPlay, educational games, KiddoPlay.in">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://kiddoplay.in/games/pizza-fractions/">
+  <meta property="og:site_name" content="KiddoPlay">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pizza Fractions – KiddoPlay">
+  <meta property="og:description" content="Slice, tap, and serve yummy fraction orders on KiddoPlay.in.">
+  <meta property="og:url" content="https://kiddoplay.in/games/pizza-fractions/">
+  <meta property="og:image" content="https://kiddoplay.in/static/images/kiddoplay-og.png">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32.png' %}?v=20261228_1">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}?v=20261228_1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/pizza_fractions.css' %}?v=20261228_2">
+  {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
+  {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
+  {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
+</head>
+<body class="deco-checkered crust-classic">
+  <div class="restaurant-awning" aria-hidden="true"></div>
+  <div class="bg-stickers" aria-hidden="true">
+    <span class="st s1">🍅</span>
+    <span class="st s2">🌿</span>
+    <span class="st s3">🧀</span>
+    <span class="st s4">⭐</span>
+  </div>
+
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <header class="topbar">
+      <button type="button" id="brandBtn" class="brand-btn" aria-label="Pizza Fractions Home">
+        <span class="brand-ico" aria-hidden="true">🍕</span>
+        <span class="brand-title">Pizza Fractions</span>
+      </button>
+      <a href="{% url 'game:index' %}" style="display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-weight:700;font-size:0.85rem;color:#0f1c38;background:#fffdf5;border:2px solid #0f1c38;border-radius:999px;padding:4px 10px;box-shadow:0 2px 0 #0f1c38;white-space:nowrap;" aria-label="Back to KiddoPlay Home">
+        <img src="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1" alt="" width="18" height="18" style="display:block;border-radius:4px;">
+        <span>KiddoPlay</span>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="stat-chip star-chip" title="Total stars earned">
+          <span class="star-sym" aria-hidden="true">★</span>
+          <span id="headerStars">0</span>
+        </div>
+        <div class="stat-chip score-chip" title="Total score">
+          <span aria-hidden="true">🪙</span>
+          <span id="headerScore">0</span>
+        </div>
+        <button type="button" id="openShopBtn" class="icon-pill" title="Toppings & Decorations" aria-label="Open Kitchen Shop">
+          <span aria-hidden="true">🛍️</span>
+          <span class="pill-lbl">Shop</span>
+        </button>
+        <button type="button" id="soundBtn" class="icon-pill" title="Toggle Sound" aria-label="Toggle Sound" aria-pressed="true">
+          <span id="soundIco" aria-hidden="true">🔊</span>
+        </button>
+        <a href="{% url 'game:index' %}" class="icon-pill" title="All Games" aria-label="Back to All Games">
+          <span aria-hidden="true">🏠</span>
+          <span class="pill-lbl">Games</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ══════════════ SCREEN 1: HOME HUB ══════════════ -->
+    <main id="screenHome" class="screen active">
+      <section class="home-card">
+        <div class="hero-pizza-wrap" aria-hidden="true">
+          <svg class="hero-pizza-svg" viewBox="0 0 140 140" width="112" height="112">
+            <circle cx="70" cy="70" r="64" fill="#d97706" stroke="#1e293b" stroke-width="5"/>
+            <circle cx="70" cy="70" r="53" fill="#fde047" stroke="#b45309" stroke-width="3"/>
+            <path d="M70 70 L70 6 A64 64 0 0 1 134 70 Z" fill="#fef3c7" stroke="#1e293b" stroke-width="4" stroke-dasharray="6,5" opacity="0.55"/>
+            <line x1="70" y1="6" x2="70" y2="134" stroke="#92400e" stroke-width="3.5"/>
+            <line x1="6" y1="70" x2="134" y2="70" stroke="#92400e" stroke-width="3.5"/>
+            <circle cx="44" cy="46" r="9" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+            <circle cx="42" cy="94" r="9" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+            <circle cx="96" cy="94" r="9" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+            <circle cx="52" cy="80" r="5" fill="#16a34a"/>
+            <circle cx="88" cy="108" r="5" fill="#16a34a"/>
+            <circle cx="52" cy="59" r="4" fill="#1e293b"/>
+            <circle cx="50" cy="57" r="1.4" fill="#fff"/>
+            <circle cx="62" cy="104" r="4" fill="#1e293b"/>
+            <path d="M36 62 Q48 70 58 62" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="hero-badge-frac">3/4</span>
+        </div>
+
+        <h1 class="home-title">Slice, Tap &amp; Serve!</h1>
+        <p class="home-sub">Become the town's favorite pizza chef! Learn halves, thirds, quarters, fifths &amp; eighths across <strong>50 delicious levels</strong>.</p>
+
+        <div class="mode-grid">
+          <button type="button" class="mode-card mode-learn" data-action="learn">
+            <span class="mode-ico" aria-hidden="true">📘</span>
+            <div class="mode-copy">
+              <strong>Learn Mode</strong>
+              <span>Explore slices &amp; see how fractions match!</span>
+              <em class="mode-tag">No timer • Guided visuals</em>
+            </div>
+          </button>
+
+          <button type="button" class="mode-card mode-shop" data-action="levels">
+            <span class="mode-ico" aria-hidden="true">🏪</span>
+            <div class="mode-copy">
+              <strong>Pizza Shop</strong>
+              <span>Serve happy customers across 50 levels!</span>
+              <em class="mode-tag" id="homeLevelsMeta">0 / 50 levels</em>
+            </div>
+          </button>
+
+          <button type="button" class="mode-card mode-time" data-action="time">
+            <span class="mode-ico" aria-hidden="true">⏱️</span>
+            <div class="mode-copy">
+              <strong>Time Challenge</strong>
+              <span>60 seconds! Build combos &amp; beat your best!</span>
+              <em class="mode-tag" id="homeTimeMeta">Best: 0 served</em>
+            </div>
+          </button>
+        </div>
+
+        <div class="home-links">
+          <button type="button" id="helpBtn" class="link-btn">How to play</button>
+          <span aria-hidden="true">•</span>
+          <button type="button" id="homeShopBtn" class="link-btn">Toppings &amp; Restaurant Style</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ══════════════ SCREEN 2: LEVEL MAP (50 LEVELS) ══════════════ -->
+    <main id="screenLevels" class="screen">
+      <div class="bar-card">
+        <button type="button" id="levelsBackBtn" class="pill-btn">← Back</button>
+        <div class="bar-title-wrap">
+          <h2 class="bar-title">Pizza Shop Levels</h2>
+          <p class="bar-sub">5 themed kitchens • 50 fraction orders</p>
+        </div>
+        <button type="button" id="playNextBtn" class="pill-btn pill-cheese">Play Next ▶</button>
+      </div>
+
+      <div id="chapterTabs" class="chapter-tabs" role="tablist" aria-label="Pizza Shop Chapters"></div>
+
+      <section class="levels-panel">
+        <div class="chapter-banner">
+          <span id="chapEmoji" class="chap-ico" aria-hidden="true">🔥</span>
+          <div>
+            <h3 id="chapName" class="chap-name">Warm Oven</h3>
+            <p id="chapDesc" class="chap-desc">Levels 1–10 • Halves &amp; Quarters</p>
+          </div>
+          <span id="chapStars" class="chap-stars">0 / 30 ★</span>
+        </div>
+        <div id="levelsGrid" class="levels-grid"></div>
+      </section>
+    </main>
+
+    <!-- ══════════════ SCREEN 3: ACTIVE PIZZA KITCHEN ══════════════ -->
+    <main id="screenGame" class="screen">
+      <div class="game-hud">
+        <button type="button" id="gameBackBtn" class="pill-btn pill-sm">← Back</button>
+
+        <div class="hud-pills">
+          <span id="hudMode" class="hud-pill">SHOP • LVL 1</span>
+          <span id="hudTimer" class="hud-pill hud-timer" hidden>⏱ <span id="hudTimerVal">60s</span></span>
+          <span id="hudCombo" class="hud-pill hud-combo" hidden>🔥 <span id="hudComboVal">0</span></span>
+          <span id="hudServed" class="hud-pill hud-served" hidden>Served: <strong id="hudServedVal">0</strong></span>
+        </div>
+
+        <button type="button" id="hintBtn" class="pill-btn pill-sm pill-cheese" title="Show a visual hint">
+          <span aria-hidden="true">💡</span>
+          <span>Hint</span>
+        </button>
+      </div>
+
+      <div id="learnBar" class="learn-bar" hidden>
+        <span class="learn-lbl">Slice pizza into:</span>
+        <div class="learn-cuts">
+          <button type="button" class="cut-btn" data-cut="2">2 (Halves)</button>
+          <button type="button" class="cut-btn" data-cut="3">3 (Thirds)</button>
+          <button type="button" class="cut-btn active" data-cut="4">4 (Quarters)</button>
+          <button type="button" class="cut-btn" data-cut="5">5 (Fifths)</button>
+          <button type="button" class="cut-btn" data-cut="8">8 (Eighths)</button>
+        </div>
+        <button type="button" id="learnNextPromptBtn" class="pill-btn pill-sm pill-mint">New Order ↻</button>
+      </div>
+
+      <section class="customer-card" id="customerCard">
+        <div id="customerAvatar" class="customer-avatar" aria-hidden="true">
+          <span id="customerEmoji" class="cust-emoji">🐻</span>
+        </div>
+        <div class="order-bubble">
+          <div class="order-speaker" id="customerName">Barnaby Bear</div>
+          <div class="order-text" id="orderText">
+            I want <span class="frac-badge" id="orderFrac"><span class="fn">3</span><span class="fbar"></span><span class="fd">4</span></span> of a pizza!
+          </div>
+          <div class="order-note" id="orderNote">Tap equal slices to match the order!</div>
+        </div>
+        <div class="selected-readout" aria-live="polite">
+          <span class="sel-lbl">Your Plate</span>
+          <div class="frac-badge frac-live" id="liveFrac">
+            <span class="fn" id="liveNum">0</span>
+            <span class="fbar"></span>
+            <span class="fd" id="liveDen">4</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="hintCompare" class="hint-compare" hidden aria-live="polite">
+        <div class="hint-title" id="hintMessage">Let's compare the fractions!</div>
+        <div class="compare-bars">
+          <div class="cbar-row">
+            <span class="cbar-lbl">Order</span>
+            <div class="cbar-track" id="orderBarTrack"></div>
+          </div>
+          <div class="cbar-row">
+            <span class="cbar-lbl">Yours</span>
+            <div class="cbar-track" id="yoursBarTrack"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pizza-stage">
+        <div id="pizzaBoard" class="pizza-board">
+          <div class="peel-handle" aria-hidden="true"></div>
+          <svg id="pizzaSvg" class="pizza-svg" viewBox="0 0 360 360" role="group" aria-label="Interactive pizza slices"></svg>
+          <div id="serveBanner" class="serve-banner" aria-hidden="true">Order Up! 🔔</div>
+        </div>
+      </section>
+
+      <div class="action-bar">
+        <button type="button" id="clearSlicesBtn" class="act-btn act-soft" disabled>
+          <span aria-hidden="true">🔄</span>
+          <span>Clear</span>
+        </button>
+        <button type="button" id="serveBtn" class="act-btn act-serve">
+          <span aria-hidden="true">🔔</span>
+          <span>Serve Pizza!</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ══════════════ MODAL: LEVEL WIN ══════════════ -->
+  <div id="modalWin" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
+    <div class="modal-card">
+      <div id="winEmoji" class="modal-ico" aria-hidden="true">😋</div>
+      <h2 id="winTitle" class="modal-title">Yummy! Exact Fraction!</h2>
+      <p id="winSub" class="modal-sub">Customer loved your 3/4 pizza!</p>
+
+      <div id="winStars" class="win-stars">
+        <span class="w-star" data-idx="1">★</span>
+        <span class="w-star" data-idx="2">★</span>
+        <span class="w-star" data-idx="3">★</span>
+      </div>
+
+      <div id="winDetails" class="win-details"></div>
+      <div id="winUnlock" class="unlock-banner" hidden></div>
+
+      <div class="modal-actions">
+        <button type="button" id="winReplayBtn" class="act-btn act-soft">↻ Replay</button>
+        <button type="button" id="winNextBtn" class="act-btn act-serve">Next Order ▶</button>
+      </div>
+      <button type="button" id="winBackBtn" class="link-btn modal-back-link">Back to Levels</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ MODAL: TIME CHALLENGE END ══════════════ -->
+  <div id="modalTimeEnd" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="timeTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-ico" aria-hidden="true">⏱️</div>
+      <h2 id="timeTitle" class="modal-title">Kitchen Closed!</h2>
+      <p class="modal-sub">Look how many hungry customers you served!</p>
+
+      <div class="summary-grid">
+        <div class="sum-box"><span>Served</span><strong id="sumServed">0</strong></div>
+        <div class="sum-box"><span>Score</span><strong id="sumScore">0</strong></div>
+        <div class="sum-box"><span>Best Combo</span><strong id="sumCombo">0</strong></div>
+        <div class="sum-box"><span>High Score</span><strong id="sumBest">0</strong></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="timeHomeBtn" class="act-btn act-soft">Home</button>
+        <button type="button" id="timeAgainBtn" class="act-btn act-serve">Play Again ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MODAL: KITCHEN SHOP ══════════════ -->
+  <div id="modalShop" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="shopTitle" hidden>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h2 id="shopTitle" class="modal-title">Pizza Kitchen Shop</h2>
+        <button type="button" class="close-btn" data-close="modalShop" aria-label="Close">✕</button>
+      </div>
+      <p class="shop-note">You have <strong id="shopStars">0</strong> ★ stars to unlock tasty upgrades!</p>
+
+      <div class="shop-tabs">
+        <button type="button" class="shop-tab active" data-tab="toppings">Toppings</button>
+        <button type="button" class="shop-tab" data-tab="crusts">Pizza Designs</button>
+        <button type="button" class="shop-tab" data-tab="decos">Restaurant</button>
+      </div>
+
+      <div id="shopGrid" class="shop-grid"></div>
+
+      <div class="shop-footer">
+        <button type="button" id="resetStartBtn" class="link-btn danger-link">Reset saved progress</button>
+        <div id="resetConfirm" class="reset-confirm" hidden>
+          <span>Reset all stars &amp; unlocks?</span>
+          <button type="button" id="resetKeepBtn" class="pill-btn pill-sm">Keep</button>
+          <button type="button" id="resetYesBtn" class="pill-btn pill-sm pill-danger">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MODAL: HOW TO PLAY ══════════════ -->
+  <div id="modalHelp" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle" class="modal-title">How to Play</h2>
+        <button type="button" class="close-btn" data-close="modalHelp" aria-label="Close">✕</button>
+      </div>
+      <ul class="help-list">
+        <li><span aria-hidden="true">🗣️</span> Read the customer's order — e.g. <strong>3/4 of a pizza</strong>.</li>
+        <li><span aria-hidden="true">🍕</span> Tap slices to fill them with cheese &amp; toppings! Tap again to unselect.</li>
+        <li><span aria-hidden="true">✨</span> Watch for <strong>equivalent fractions</strong> — e.g. <strong>1/2 = 2/4 = 4/8</strong>!</li>
+        <li><span aria-hidden="true">🔔</span> Hit <strong>Serve Pizza!</strong> when your slices match the order exactly.</li>
+        <li><span aria-hidden="true">💡</span> Need help? Tap <strong>Hint</strong> to compare fraction bars side by side!</li>
+      </ul>
+      <div class="modal-actions">
+        <button type="button" class="act-btn act-serve" data-close="modalHelp">Let's Bake! 🍕</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="{% static 'js/pizza_fractions.js' %}?v=20261225_2"></script>
+{% include "game/partials/game_seo_section.html" %}
+</body>
+</html>

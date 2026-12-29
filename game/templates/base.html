@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{% block title %}{{ DEFAULT_META_TITLE }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ DEFAULT_META_DESCRIPTION }}{% endblock %}">
+  <meta name="keywords" content="{% block meta_keywords %}{{ DEFAULT_META_KEYWORDS }}{% endblock %}">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="{% block canonical_url %}{{ SITE_URL }}{{ request.path }}{% endblock %}">
+
+  <!-- Open Graph & Social Sharing -->
+  <meta property="og:site_name" content="{{ SITE_NAME }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ DEFAULT_META_TITLE }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ DEFAULT_META_DESCRIPTION }}{% endblock %}">
+  <meta property="og:url" content="{% block og_url %}{{ SITE_URL }}{{ request.path }}{% endblock %}">
+  <meta property="og:image" content="{{ SITE_URL }}{% static 'images/kiddoplay-og.png' %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block twitter_title %}{{ DEFAULT_META_TITLE }}{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}{{ DEFAULT_META_DESCRIPTION }}{% endblock %}">
+  <meta name="twitter:image" content="{{ SITE_URL }}{% static 'images/kiddoplay-og.png' %}">
+
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32.png' %}?v=20261228_1">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}?v=20261228_1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  {% block extra_head %}{% endblock %}
+  
+  <!-- Google Fonts: Fredoka (Playful, Child-Friendly) & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700;800;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="{% static 'css/game.css' %}?v=20261108_4">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  {% block content %}{% endblock %}
+
+  <!-- Web Audio Sound Engine -->
+  <script src="{% static 'js/sound_engine.js' %}?v=20261224_2"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

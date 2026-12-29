@@ -1,0 +1,755 @@
+/* ═══════════════════════════════════════════════════════════════════
+   MAGIC COLORING STUDIO – PREMIUM KIDS PAINTING EXPERIENCE
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --cs-primary: #ec4899;
+  --cs-primary-dark: #be185d;
+  --cs-accent: #38bdf8;
+  --cs-bg-light: #fdf4ff;
+  --cs-bg-gradient: linear-gradient(135deg, #fdf4ff 0%, #ede9fe 50%, #e0f2fe 100%);
+  --cs-panel-bg: rgba(255, 255, 255, 0.95);
+  --cs-border: #e2e8f0;
+  --cs-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  --cs-radius-pill: 9999px;
+  --cs-radius-card: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.cs-body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Fredoka', 'Outfit', sans-serif;
+  background: var(--cs-bg-gradient);
+  color: #1e293b;
+  min-height: 100vh;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ── Container Layout ───────────────────────────────────────────── */
+.cs-app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Top Navigation Bar ─────────────────────────────────────────── */
+.cs-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid #e2e8f0;
+  z-index: 50;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.cs-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-brand-icon {
+  font-size: 2rem;
+  animation: csBounce 2.5s infinite ease-in-out;
+}
+
+@keyframes csBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(6deg); }
+}
+
+.cs-brand-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  margin: 0;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+}
+
+.cs-brand-sub {
+  font-size: 0.72rem;
+  color: #64748b;
+  margin: 0;
+  font-weight: 700;
+}
+
+/* Middle Toolbar: Categories & Picture Picker */
+.cs-nav-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 4px;
+}
+
+.cs-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--cs-radius-pill);
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.cs-pill-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.cs-pill-btn.primary {
+  background: linear-gradient(135deg, #ec4899, #d946ef);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 3px 10px rgba(236, 72, 153, 0.35);
+}
+
+.cs-pill-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(236, 72, 153, 0.45);
+}
+
+.cs-pill-btn.active {
+  background: #ede9fe;
+  color: #6d28d9;
+  border-color: #8b5cf6;
+}
+
+/* Right Nav Controls */
+.cs-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Main Studio Work Area (Tablet Simulator) ───────────────────── */
+.cs-studio-viewport {
+  flex: 1;
+  display: flex;
+  padding: 10px 14px 14px 14px;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+/* Left Tools Bar */
+.cs-tools-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--cs-panel-bg);
+  border-radius: 24px;
+  border: 2px solid rgba(226, 232, 240, 0.9);
+  box-shadow: var(--cs-shadow);
+  padding: 10px 8px;
+  gap: 6px;
+  width: 68px;
+  align-items: center;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.cs-tool-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 1.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+.cs-tool-btn:hover {
+  transform: scale(1.08);
+  background: #f1f5f9;
+}
+
+.cs-tool-btn.active {
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.4);
+  transform: scale(1.1);
+}
+
+.cs-tool-btn[data-tool="bucket"].active {
+  background: linear-gradient(135deg, #ec4899, #db2777);
+  box-shadow: 0 6px 16px rgba(219, 39, 119, 0.4);
+}
+
+.cs-tool-btn[data-tool="glitter"].active {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
+}
+
+.cs-tool-btn[data-tool="rainbow"].active {
+  background: linear-gradient(135deg, #ef4444, #f59e0b, #10b981, #06b6d4, #8b5cf6);
+  box-shadow: 0 6px 16px rgba(139, 92, 246, 0.4);
+}
+
+.cs-tool-btn[data-tool="eraser"].active {
+  background: linear-gradient(135deg, #64748b, #475569);
+  box-shadow: 0 6px 16px rgba(71, 85, 105, 0.4);
+}
+
+.cs-tool-separator {
+  width: 36px;
+  height: 2px;
+  background: #e2e8f0;
+  margin: 4px 0;
+}
+
+/* Vertical Color Palette Strip */
+.cs-palette-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--cs-panel-bg);
+  border-radius: 24px;
+  border: 2px solid rgba(226, 232, 240, 0.9);
+  box-shadow: var(--cs-shadow);
+  padding: 10px 8px;
+  gap: 8px;
+  width: 54px;
+  align-items: center;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.cs-color-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+  transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.cs-color-swatch:hover {
+  transform: scale(1.2);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+}
+
+.cs-color-swatch.active {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 3.5px #0284c7, 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.cs-color-swatch.suggested {
+  animation: suggestedSparkle 1.6s infinite ease-in-out;
+}
+
+@keyframes suggestedSparkle {
+  0%, 100% { box-shadow: 0 0 0 3px #facc15, 0 4px 10px rgba(250, 204, 21, 0.5); }
+  50% { box-shadow: 0 0 0 6px #facc15, 0 8px 18px rgba(250, 204, 21, 0.8); }
+}
+
+.cs-color-picker-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px dashed #94a3b8;
+  background: conic-gradient(red, yellow, green, cyan, blue, magenta, red);
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cs-color-picker-input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* ── Center Canvas Area ─────────────────────────────────────────── */
+.cs-canvas-viewport {
+  flex: 1;
+  background: var(--cs-panel-bg);
+  border-radius: 28px;
+  border: 3px solid #cbd5e1;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05), var(--cs-shadow);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Top Canvas Hint / Learning Bar */
+.cs-guide-banner {
+  background: #fefce8;
+  border-bottom: 2px solid #fef08a;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #854d0e;
+  z-index: 20;
+}
+
+.cs-guide-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Main Canvas Layered Stack */
+.cs-canvas-stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.cs-canvas-layers-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 900px;
+  max-height: 700px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  transition: transform 0.2s ease-out;
+}
+
+/* Layer 1: Base SVG (for region fills) */
+.cs-svg-base {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.cs-svg-base .color-region {
+  transition: fill 0.2s ease-out;
+  cursor: pointer;
+}
+
+.cs-svg-base .color-region:hover {
+  filter: brightness(0.95);
+}
+
+/* Layer 2: Freehand Paint & Glitter Canvas */
+#csPaintCanvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+/* Layer 3: Crisp Black Outlines on Top */
+.cs-svg-outline {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  pointer-events: none; /* Touches pass through to brush or bucket */
+  mix-blend-mode: multiply;
+}
+
+/* Floating Zoom & Canvas Controls */
+.cs-canvas-floating-controls {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  display: flex;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--cs-radius-pill);
+  padding: 4px 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  z-index: 40;
+}
+
+.cs-float-btn {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #475569;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.15s;
+}
+
+.cs-float-btn:hover {
+  background: #f1f5f9;
+  color: #0284c7;
+}
+
+/* Brush Size Selector floating overlay */
+.cs-brush-size-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--cs-radius-pill);
+  padding: 4px 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  z-index: 40;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #64748b;
+}
+
+.cs-size-dot {
+  border-radius: 50%;
+  background: #94a3b8;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.cs-size-dot:hover {
+  background: #0284c7;
+  transform: scale(1.2);
+}
+
+.cs-size-dot.active {
+  background: #0284c7;
+  box-shadow: 0 0 0 2px #bae6fd;
+}
+
+/* ── MODALS ─────────────────────────────────────────────────────── */
+.cs-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(6px);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.cs-modal-overlay.active {
+  display: flex;
+  animation: csFadeIn 0.2s ease-out;
+}
+
+@keyframes csFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cs-dialog {
+  background: #ffffff;
+  border-radius: 28px;
+  border: 3px solid #e2e8f0;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  max-width: 900px;
+  width: 100%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: csPopIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes csPopIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.cs-dialog-header {
+  padding: 14px 20px;
+  border-bottom: 2px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cs-dialog-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.cs-dialog-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Category Filter Tabs inside Picture Selector */
+.cs-cat-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1.5px solid #f1f5f9;
+}
+
+.cs-cat-tab-btn {
+  padding: 6px 14px;
+  border-radius: var(--cs-radius-pill);
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.cs-cat-tab-btn:hover {
+  background: #f1f5f9;
+}
+
+.cs-cat-tab-btn.active {
+  background: #ec4899;
+  color: #ffffff;
+  border-color: #ec4899;
+}
+
+/* Picture Selector Grid */
+.cs-drawing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.cs-drawing-card {
+  border-radius: 18px;
+  border: 2.5px solid #e2e8f0;
+  background: #ffffff;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.cs-drawing-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: #ec4899;
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.2);
+}
+
+.cs-drawing-card.active {
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.35);
+  background: #fdf4ff;
+}
+
+.cs-thumb-preview {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.cs-thumb-preview svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cs-drawing-card-title {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #0f172a;
+  text-align: center;
+  margin: 0;
+}
+
+.cs-drawing-card-cat {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 700;
+}
+
+/* Celebration Modal */
+.cs-celebrate-dialog {
+  text-align: center;
+  padding: 30px 24px;
+  max-width: 460px;
+}
+
+.cs-celebrate-stars {
+  font-size: 2.5rem;
+  margin: 10px 0;
+  animation: csStarPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes csStarPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* Toast Messages */
+.cs-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  padding: 10px 22px;
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: var(--cs-radius-pill);
+  font-size: 0.9rem;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease-out;
+  z-index: 200;
+}
+
+.cs-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive adjustments */
+#csPaintCanvas {
+  touch-action: none;
+}
+
+@media (max-width: 768px) {
+  .cs-app {
+    height: auto;
+    min-height: 100dvh;
+    max-height: none;
+    overflow-y: auto;
+    padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  }
+  .cs-studio-viewport {
+    flex-direction: column;
+    padding: 8px max(8px, env(safe-area-inset-right, 0px)) 8px max(8px, env(safe-area-inset-left, 0px));
+    gap: 8px;
+    min-height: 0;
+  }
+  .cs-canvas-viewport {
+    width: 100%;
+    min-height: 56dvh;
+  }
+  .cs-tools-panel {
+    flex-direction: row;
+    width: 100%;
+    min-height: 58px;
+    height: auto;
+    padding: 6px 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cs-palette-panel {
+    flex-direction: row;
+    width: 100%;
+    min-height: 54px;
+    height: auto;
+    padding: 6px 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cs-topbar {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .cs-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .cs-nav-center {
+    order: 3;
+    width: 100%;
+    flex: 1 1 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .cs-nav-right {
+    flex-shrink: 0;
+  }
+  .cs-canvas-stage {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .cs-canvas-layers-wrapper {
+    min-height: 46dvh;
+    flex: 1 1 auto;
+  }
+  .cs-brush-size-bar,
+  .cs-canvas-floating-controls {
+    position: static;
+    width: calc(100% - 16px);
+    margin: 4px 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,88 @@
+<!-- Compact, crawlable Educational SEO Companion Section (placed below the playable game) -->
+{% if game_seo %}
+<section class="kp-game-seo-wrap" aria-label="About {{ game_seo.name }}">
+  <div class="kp-game-seo-card">
+    <nav class="kp-gs-breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'game:index' %}">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="{% url 'game:cat_educational' %}">Educational Games</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">{{ game_seo.name }}</span>
+    </nav>
+
+    <div class="kp-gs-head">
+      <div>
+        <span class="kp-gs-badge">{{ game_seo.category_label }} &bull; {{ game_seo.age_group }} &bull; {{ game_seo.difficulty }}</span>
+        <h2>About {{ game_seo.name }}</h2>
+        <p>{{ game_seo.intro }}</p>
+      </div>
+    </div>
+
+    <div class="kp-gs-grid">
+      <div>
+        <h3>How to Play</h3>
+        <ol>
+          {% for step in game_seo.how_to_play %}
+          <li>{{ step }}</li>
+          {% endfor %}
+        </ol>
+      </div>
+      <div>
+        <h3>Learning Objectives</h3>
+        <ul>
+          {% for obj in game_seo.objectives %}
+          <li>{{ obj }}</li>
+          {% endfor %}
+        </ul>
+        <h3>Skills Developed</h3>
+        <div class="kp-gs-tags">
+          {% for sk in game_seo.skills %}
+          <span>{{ sk }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {% if game_seo.faqs %}
+    <div class="kp-gs-faqs">
+      <h3>Quick FAQs</h3>
+      {% for q, a in game_seo.faqs %}
+      <p><strong>{{ q }}</strong> {{ a }}</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if game_seo.related_games %}
+    <div class="kp-gs-related">
+      <h3>Related Free Games</h3>
+      <div class="kp-gs-rel-links">
+        {% for rg in game_seo.related_games %}
+        <a href="{{ rg.url_path }}">{{ rg.emoji }} {{ rg.name }}</a>
+        {% endfor %}
+        <a href="{% url 'game:math_tables_hub' %}">🧮 Math Tables 1–20</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+<style>
+  .kp-game-seo-wrap { max-width: 1120px; margin: 22px auto 12px; padding: 0 14px; font-family: "Fredoka", "Segoe UI", system-ui, sans-serif; }
+  .kp-game-seo-card { background: rgba(255,255,255,0.96); border: 2.5px solid #0f1c38; border-radius: 22px; box-shadow: 0 5px 0 #0f1c38; padding: 20px 22px; color: #1e293b; line-height: 1.55; text-align: left; }
+  .kp-gs-breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.85rem; font-weight: 700; color: #475569; margin-bottom: 10px; }
+  .kp-gs-breadcrumb a { color: #1d4ed8; text-decoration: none; }
+  .kp-gs-badge { display: inline-block; background: #fef08a; border: 2px solid #0f1c38; border-radius: 999px; padding: 2px 10px; font-size: 0.78rem; font-weight: 800; color: #0f1c38; margin-bottom: 6px; }
+  .kp-game-seo-card h2 { margin: 4px 0 6px; font-size: 1.32rem; font-weight: 900; color: #0f1c38; }
+  .kp-game-seo-card h3 { margin: 10px 0 6px; font-size: 1rem; font-weight: 800; color: #0f1c38; }
+  .kp-game-seo-card p, .kp-game-seo-card li { font-size: 0.94rem; margin: 0 0 6px; }
+  .kp-game-seo-card ol, .kp-game-seo-card ul { margin: 0 0 8px 20px; padding: 0; }
+  .kp-gs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 10px; }
+  .kp-gs-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kp-gs-tags span { background: #e0f2fe; border: 1.5px solid #0f1c38; border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 700; color: #0f1c38; }
+  .kp-gs-faqs { margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed rgba(15,28,56,0.18); }
+  .kp-gs-related { margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed rgba(15,28,56,0.18); }
+  .kp-gs-rel-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .kp-gs-rel-links a { display: inline-flex; align-items: center; gap: 4px; background: #f8fafc; border: 2px solid #0f1c38; border-radius: 999px; padding: 6px 12px; font-size: 0.86rem; font-weight: 800; color: #0f1c38; text-decoration: none; min-height: 40px; }
+  .kp-gs-rel-links a:hover { background: #fde047; }
+  @media (max-width: 720px) { .kp-gs-grid { grid-template-columns: 1fr; } .kp-game-seo-card { padding: 16px; } }
+</style>
+{% endif %}

@@ -1,0 +1,9 @@
+{
+  "name": "kiddoplay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KiddoPlay.in – Free educational games for kids aged 2–12 (Static Vercel Build)",
+  "scripts": {
+    "build": "python3 build_static.py"
+  }
+}

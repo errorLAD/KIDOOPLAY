@@ -1,0 +1,370 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Robot Maze – KiddoPlay | Coding &amp; Logic Game for Kids{% endblock %}
+{% block meta_description %}Learn visual block coding and logical thinking with Robot Maze on KiddoPlay. Play 20 fun coding puzzle levels for kids aged 2–12 at KiddoPlay.in.{% endblock %}
+{% block meta_keywords %}Robot Maze, coding games for kids, logic games, KiddoPlay, educational games, KiddoPlay.in{% endblock %}
+{% block og_title %}Robot Maze – KiddoPlay{% endblock %}
+{% block og_description %}Visual block coding and logic adventure for clever young minds on KiddoPlay.in.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/robot_maze.css' %}?v=20261108_3">
+{% endblock %}
+
+{% block content %}
+<div class="rm-container">
+  <!-- Top Navigation Header -->
+  <header class="rm-navbar">
+    <div class="rm-brand">
+      <span class="rm-brand-icon">🤖</span>
+      <div>
+        <h1 class="rm-brand-title">Robot Maze: Coding Adventure</h1>
+        <p class="rm-brand-sub">Visual block programming for clever young minds!</p>
+      </div>
+    </div>
+
+    <!-- Navigation & Game Actions -->
+    <div class="rm-nav-actions">
+      <!-- World Selector -->
+      <select id="rmWorldSelect" class="rm-world-select">
+        <option value="garden" selected>🌱 World 1: Green Garden</option>
+        <option value="jungle">🌴 World 2: Mystery Jungle</option>
+        <option value="ice">❄️ World 3: Ice World</option>
+        <option value="space">🚀 World 4: Space Mission</option>
+        <option value="factory">⚙️ World 5: Robot Factory</option>
+      </select>
+
+      <button type="button" class="rm-ctrl-btn" onclick="toggleRmShop()" title="Robot Skins & Customization">
+        🤖 Skins Shop
+      </button>
+
+      <button type="button" class="rm-ctrl-btn" onclick="toggleRmSound()" id="rmSoundBtn" title="Toggle Sound">
+        🔊 Sound: ON
+      </button>
+
+      <button type="button" class="rm-ctrl-btn" onclick="toggleRmFullscreen()" title="Toggle Fullscreen">
+        ⛶ Fullscreen
+      </button>
+
+      <!-- Cross Game Links -->
+      <a href="{% url 'game:coloring_studio' %}" class="rm-ctrl-btn" style="color: #ec4899; border-color: #fbcfe8;">
+        🎨 Coloring
+      </a>
+      <a href="{% url 'game:animal_habitat' %}" class="rm-ctrl-btn" style="color: #16a34a; border-color: #86efac;">
+        🐾 Animals
+      </a>
+      <a href="{% url 'game:missing_letters' %}" class="rm-ctrl-btn" style="color: #ea580c; border-color: #fed7aa;">
+        🐇 Spelling
+      </a>
+      <a href="{% url 'game:treasure_hunt' %}" class="rm-ctrl-btn" style="color: #d97706; border-color: #fde68a;">
+        🏴‍☠️ Treasure
+      </a>
+      <a href="{% url 'game:index' %}" class="rm-ctrl-btn" style="color: #0284c7; border-color: #bae6fd;">
+        🏠 KiddoPlay
+      </a>
+      <a href="{% url 'game:index' %}" class="rm-ctrl-btn">
+        🏠 Home
+      </a>
+    </div>
+  </header>
+
+  <!-- Level Header Strip -->
+  <div class="rm-level-strip">
+    <div class="rm-level-badge" id="rmLevelTitleDisplay">
+      🌱 World 1: Green Garden – Lvl 1: Straight Ahead
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <div class="rm-target-counter" id="rmBlockCountDisplay">
+        0 / 2 blocks
+      </div>
+      <div style="font-weight: 900; color: #f59e0b; font-size: 1rem;">
+        🪙 Coins: <span id="rmCoinDisplay">0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Column Coding Studio -->
+  <main class="rm-studio">
+    <!-- ═════════════════════════════════════════════════════════════ -->
+    <!-- LEFT COLUMN: COMMAND TOOLBOX                                 -->
+    <!-- ═════════════════════════════════════════════════════════════ -->
+    <aside class="rm-toolbox">
+      <h3 class="rm-panel-header">
+        <span>🧩 Command Blocks</span>
+        <span style="font-size:0.75rem; color:#64748b; font-weight:700;">Tap to Add</span>
+      </h3>
+
+      <!-- Movement Blocks -->
+      <div class="rm-toolbox-group-title">🚶 Movement</div>
+      <div class="rm-commands-list">
+        <div class="rm-block" data-cat="movement" data-cmd="forward">
+          <span class="rm-block-icon">🚶</span>
+          <div>
+            <div>Move Forward</div>
+            <div class="rm-block-desc">Step 1 tile ahead</div>
+          </div>
+        </div>
+
+        <div class="rm-block" data-cat="movement" data-cmd="backward">
+          <span class="rm-block-icon">🔙</span>
+          <div>
+            <div>Move Back</div>
+            <div class="rm-block-desc">Step 1 tile backward</div>
+          </div>
+        </div>
+
+        <div class="rm-block" data-cat="movement" data-cmd="turn_left">
+          <span class="rm-block-icon">↺</span>
+          <div>
+            <div>Turn Left</div>
+            <div class="rm-block-desc">Rotate 90° left</div>
+          </div>
+        </div>
+
+        <div class="rm-block" data-cat="movement" data-cmd="turn_right">
+          <span class="rm-block-icon">↻</span>
+          <div>
+            <div>Turn Right</div>
+            <div class="rm-block-desc">Rotate 90° right</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Blocks -->
+      <div class="rm-toolbox-group-title">⭐ Actions &amp; Items</div>
+      <div class="rm-commands-list">
+        <div class="rm-block" data-cat="action" data-cmd="collect">
+          <span class="rm-block-icon">⭐</span>
+          <div>
+            <div>Collect Star</div>
+            <div class="rm-block-desc">Pick up on current tile</div>
+          </div>
+        </div>
+
+        <div class="rm-block" data-cat="action" data-cmd="key_action">
+          <span class="rm-block-icon">🔑</span>
+          <div>
+            <div>Use Key / Switch</div>
+            <div class="rm-block-desc">Unlock doors &amp; toggle</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Control / Loops -->
+      <div class="rm-toolbox-group-title">🔁 Loops &amp; Repetition</div>
+      <div class="rm-commands-list">
+        <div class="rm-block" data-cat="control" data-cmd="repeat_2">
+          <span class="rm-block-icon">🔁</span>
+          <div>
+            <div>Repeat 2x</div>
+            <div class="rm-block-desc">Repeat next block 2 times</div>
+          </div>
+        </div>
+
+        <div class="rm-block" data-cat="control" data-cmd="repeat_3">
+          <span class="rm-block-icon">🔁</span>
+          <div>
+            <div>Repeat 3x</div>
+            <div class="rm-block-desc">Repeat next block 3 times</div>
+          </div>
+        </div>
+
+        <div class="rm-block" data-cat="control" data-cmd="repeat_4">
+          <span class="rm-block-icon">🔁</span>
+          <div>
+            <div>Repeat 4x</div>
+            <div class="rm-block-desc">Repeat next block 4 times</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logic / Conditionals -->
+      <div class="rm-toolbox-group-title">❓ Conditions</div>
+      <div class="rm-commands-list">
+        <div class="rm-block" data-cat="logic" data-cmd="if_wall">
+          <span class="rm-block-icon">❓</span>
+          <div>
+            <div>If Wall Ahead</div>
+            <div class="rm-block-desc">Run if wall is in front</div>
+          </div>
+        </div>
+
+        <div class="rm-block" data-cat="logic" data-cmd="if_star">
+          <span class="rm-block-icon">❓</span>
+          <div>
+            <div>If Star Here</div>
+            <div class="rm-block-desc">Run if standing on a star</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═════════════════════════════════════════════════════════════ -->
+    <!-- CENTRE COLUMN: INTERACTIVE MAZE ARENA                        -->
+    <!-- ═════════════════════════════════════════════════════════════ -->
+    <section class="rm-arena">
+      <div class="rm-arena-hint" id="rmLevelHintDisplay">
+        💡 Hint: Guide your robot to the battery charging station!
+      </div>
+
+      <!-- Real-time Status Toast for Kids -->
+      <div class="rm-status-toast" id="rmStatusToast"></div>
+
+      <!-- Grid Board and Robot -->
+      <div class="rm-grid-board" id="rmGridBoard">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Prominent Quick Controls directly under maze (Never off screen!) -->
+      <div class="rm-arena-controls">
+        <button type="button" class="rm-btn-run rm-arena-run-btn" id="rmArenaRunBtn">
+          <span>▶ RUN PROGRAM</span>
+        </button>
+        <button type="button" class="rm-ctrl-btn rm-arena-reset-btn" id="rmArenaResetBtn">
+          <span>⏹ Reset</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════════════════════════════════════════ -->
+    <!-- RIGHT COLUMN: PROGRAM SEQUENCE (WORKSPACE)                   -->
+    <!-- ═════════════════════════════════════════════════════════════ -->
+    <aside class="rm-program">
+      <h3 class="rm-panel-header">
+        <span>📜 Your Code Sequence</span>
+        <button type="button" class="rm-ctrl-btn" id="rmClearBtn" style="color: #ef4444; border-color: #fca5a5; font-size: 0.72rem; padding: 2px 8px;">
+          🗑️ Clear
+        </button>
+      </h3>
+
+      <!-- Execution Controls at TOP of panel so always 100% visible -->
+      <div class="rm-exec-controls">
+        <button type="button" class="rm-btn-run" id="rmRunBtn">
+          <span>▶ RUN PROGRAM</span>
+        </button>
+
+        <div class="rm-action-row">
+          <button type="button" class="rm-ctrl-btn" id="rmResetBtn" style="justify-content: center; padding: 8px;">
+            ⏹ Reset Robot
+          </button>
+          <button type="button" class="rm-ctrl-btn" onclick="robotUI.showConceptModal(robotGame.currentWorld)" style="justify-content: center; padding: 8px; background: #faf5ff; color: #7c3aed;">
+            📖 Help / Concept
+          </button>
+        </div>
+      </div>
+
+      <!-- Program Sequence List (internally scrollable) -->
+      <div class="rm-program-list" id="rmProgramList">
+        <!-- Rendered dynamically -->
+      </div>
+    </aside>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- MODAL 1: LEVEL VICTORY CELEBRATION                              -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div class="rm-modal-overlay" id="rmVictoryModal">
+    <div class="rm-dialog">
+      <div class="rm-dialog-emoji">🎉🤖⚡</div>
+      <h2 style="font-size: 1.8rem; font-weight: 900; margin: 0; color: #0f172a;">Mission Accomplished!</h2>
+      <div class="rm-stars-banner" id="rmVictoryStars">⭐⭐⭐</div>
+      <p style="color: #475569; font-size: 1rem; margin: 8px 0 20px 0;" id="rmVictoryDesc">
+        Your instructions guided the robot straight to the battery station!
+      </p>
+
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button type="button" class="rm-modal-btn" onclick="robotUI.closeVictoryModal()" style="background:#f1f5f9; color:#475569;">
+          Replay 🔄
+        </button>
+        <button type="button" class="rm-modal-btn primary" onclick="robotUI.nextLevel()">
+          Next Level ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- MODAL 2: CODING CONCEPT INTRO                                   -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div class="rm-modal-overlay" id="rmConceptModal">
+    <div class="rm-dialog" style="border-color: #8b5cf6;">
+      <div class="rm-dialog-emoji">🧠💡</div>
+      <h2 style="font-size: 1.6rem; font-weight: 900; margin: 0; color: #6d28d9;" id="rmConceptTitle">
+        Sequences &amp; Basic Movement
+      </h2>
+      <p style="color: #334155; font-size: 1.05rem; line-height: 1.5; margin: 16px 0 24px 0; background: #faf5ff; padding: 14px; border-radius: 16px;" id="rmConceptBody">
+        In coding, instructions run one after another in exact order!
+      </p>
+
+      <button type="button" class="rm-modal-btn" onclick="robotUI.closeConceptModal()" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff;">
+        Let's Code! 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- MODAL 3: ROBOT SKINS SHOP                                       -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div class="rm-modal-overlay" id="rmShopModal">
+    <div class="rm-dialog" style="border-color: #0284c7; max-width: 500px;">
+      <h2 style="font-size: 1.5rem; font-weight: 900; margin-top: 0; color: #0284c7;">
+        🤖 Robot Customization Shop
+      </h2>
+      <div id="rmSkinsShopList" style="text-align: left; max-height: 360px; overflow-y: auto;">
+        <!-- Rendered dynamically -->
+      </div>
+      <div style="margin-top: 16px;">
+        <button type="button" class="rm-modal-btn" onclick="toggleRmShop()" style="background:#f1f5f9; color:#475569;">
+          Close Shop
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/robot_maze.js' %}?v=20261108_3"></script>
+<script>
+  const worldsData = {{ worlds_json|safe }};
+  const commandsData = {{ commands_json|safe }};
+  const skinsData = {{ skins_json|safe }};
+  const directionsData = {{ directions_json|safe }};
+  const initialWorldId = "{{ initial_world_id }}";
+  const initialLevelId = {{ initial_level_id }};
+
+  robotGame = new RobotMazeGame({
+    worlds: worldsData,
+    commands: commandsData,
+    skins: skinsData,
+    directions: directionsData,
+    initialWorldId: initialWorldId,
+    initialLevelId: initialLevelId,
+  });
+
+  robotUI = new RobotMazeUI(robotGame);
+  robotUI.init();
+
+  function toggleRmSound() {
+    robotGame.soundEnabled = !robotGame.soundEnabled;
+    const btn = document.getElementById('rmSoundBtn');
+    if (btn) btn.textContent = robotGame.soundEnabled ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+  }
+
+  function toggleRmFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(err => {
+        console.log(`Fullscreen error: ${err.message}`);
+      });
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+    }
+  }
+
+  function toggleRmShop() {
+    const modal = document.getElementById('rmShopModal');
+    if (modal) modal.classList.toggle('active');
+  }
+</script>
+{% endblock %}

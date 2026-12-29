@@ -1,0 +1,239 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GK Team Battle – KiddoPlay | Two-Team General Knowledge Challenge</title>
+  <meta name="description" content="Play Red vs Blue GK Team Battle on KiddoPlay. Fun two-team general knowledge quiz game for kids aged 2–12 at KiddoPlay.in.">
+  <meta name="keywords" content="GK Team Battle, general knowledge quiz for kids, team quiz game, KiddoPlay, educational games, KiddoPlay.in">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://kiddoplay.in/games/gk-team-battle/">
+  <meta property="og:site_name" content="KiddoPlay">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GK Team Battle – KiddoPlay">
+  <meta property="og:description" content="Two-team general knowledge challenge for kids aged 2–12 on KiddoPlay.in.">
+  <meta property="og:url" content="https://kiddoplay.in/games/gk-team-battle/">
+  <meta property="og:image" content="https://kiddoplay.in/static/images/kiddoplay-og.png">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32.png' %}?v=20261228_1">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}?v=20261228_1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="{% static 'css/gk_team_battle.css' %}?v=20261227_2">
+  <link rel="stylesheet" href="{% static 'css/victory_punch.css' %}?v=20261227_3">
+  {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
+  {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
+  {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
+</head>
+<body>
+  <div class="gk-app">
+    <!-- Top Header -->
+    <header class="gk-header">
+      <div class="gk-header-left">
+        <a href="{% url 'game:index' %}" class="gk-top-btn gk-btn-home" aria-label="Back to KiddoPlay Home">
+          <img src="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1" alt="" width="20" height="20" style="display:block;border-radius:5px;">
+          <span class="gk-lbl">KiddoPlay</span>
+        </a>
+        <div class="gk-brand">
+          <span aria-hidden="true">🌍</span>
+          <span>GK Team Battle</span>
+        </div>
+      </div>
+
+      <div class="gk-header-right">
+        <button type="button" id="gkSoundBtn" class="gk-top-btn gk-btn-sound" aria-label="Toggle sound" aria-pressed="true">
+          <span id="gkSoundIco" aria-hidden="true">🔊</span>
+          <span class="gk-lbl" id="gkSoundLbl">Sound On</span>
+        </button>
+        <button type="button" id="gkSetupBtn" class="gk-top-btn" hidden>
+          <span aria-hidden="true">⚙️</span><span class="gk-lbl">Setup</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ══════════════ SCREEN 1: SETUP ══════════════ -->
+    <main id="gkScreenSetup" class="gk-screen active">
+      <section class="gk-setup-card">
+        <div class="gk-hero-badge">Two-Team Quiz • Ages 2–12</div>
+        <h1 class="gk-setup-title">General Knowledge Battle!</h1>
+        <p class="gk-setup-sub">Take turns answering questions. +10 points for every right answer!</p>
+
+        <!-- Team Names -->
+        <div class="gk-teams-input-grid">
+          <div class="gk-team-box is-red">
+            <label for="gkRedNameInput" class="gk-input-label">🔴 Team Red Name</label>
+            <input type="text" id="gkRedNameInput" class="gk-input" maxlength="18" value="Team Red" placeholder="Team Red">
+          </div>
+          <div class="gk-vs-badge" aria-hidden="true">VS</div>
+          <div class="gk-team-box is-blue">
+            <label for="gkBlueNameInput" class="gk-input-label">🔵 Team Blue Name</label>
+            <input type="text" id="gkBlueNameInput" class="gk-input" maxlength="18" value="Team Blue" placeholder="Team Blue">
+          </div>
+        </div>
+
+        <!-- Age / Difficulty Picker -->
+        <div class="gk-group">
+          <div class="gk-group-label">1. Choose Age Level</div>
+          <div class="gk-option-grid cols-3" id="gkLevelGroup" role="radiogroup" aria-label="Age difficulty level">
+            <button type="button" class="gk-opt-card" data-level="easy" role="radio" aria-checked="false">
+              <span class="gk-opt-ico">🧸</span>
+              <strong>Ages 2–5</strong>
+              <small>Easy GK</small>
+            </button>
+            <button type="button" class="gk-opt-card active" data-level="medium" role="radio" aria-checked="true">
+              <span class="gk-opt-ico">🚀</span>
+              <strong>Ages 6–9</strong>
+              <small>Medium GK</small>
+            </button>
+            <button type="button" class="gk-opt-card" data-level="advanced" role="radio" aria-checked="false">
+              <span class="gk-opt-ico">🧠</span>
+              <strong>Ages 9–12</strong>
+              <small>Advanced GK</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Picker -->
+        <div class="gk-group">
+          <div class="gk-group-label">2. Choose Match Length</div>
+          <div class="gk-option-grid cols-3" id="gkModeGroup" role="radiogroup" aria-label="Match mode">
+            <button type="button" class="gk-opt-card active" data-count="10" role="radio" aria-checked="true">
+              <span class="gk-opt-ico">⚡</span>
+              <strong>Quick Match</strong>
+              <small>10 Questions</small>
+            </button>
+            <button type="button" class="gk-opt-card" data-count="20" role="radio" aria-checked="false">
+              <span class="gk-opt-ico">🏆</span>
+              <strong>Standard Match</strong>
+              <small>20 Questions</small>
+            </button>
+            <button type="button" class="gk-opt-card" data-count="30" role="radio" aria-checked="false">
+              <span class="gk-opt-ico">👑</span>
+              <strong>Grand Challenge</strong>
+              <small>30 Questions</small>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" id="gkStartBtn" class="gk-start-btn">Start GK Battle! 🎉</button>
+      </section>
+    </main>
+
+    <!-- ══════════════ SCREEN 2: LIVE BATTLE ARENA ══════════════ -->
+    <section id="gkScreenPlay" class="gk-screen" aria-live="polite">
+      <!-- Turn Banner -->
+      <div id="gkTurnBanner" class="gk-turn-banner is-red">
+        <span id="gkTurnText">🔴 Team Red's Turn!</span>
+      </div>
+
+      <div class="gk-arena">
+        <!-- LEFT: TEAM RED SCOREBOARD -->
+        <aside id="gkRedPanel" class="gk-team-panel is-red active-turn">
+          <div class="gk-tp-header">
+            <span class="gk-tp-dot" aria-hidden="true">🔴</span>
+            <h2 id="gkRedLabel" class="gk-tp-name">Team Red</h2>
+          </div>
+          <div id="gkRedScore" class="gk-tp-score">0</div>
+          <div class="gk-tp-pts">points</div>
+          <div class="gk-tp-stats">
+            <span class="gk-stat-good">✅ <strong id="gkRedCorrect">0</strong></span>
+            <span class="gk-stat-bad">❌ <strong id="gkRedWrong">0</strong></span>
+          </div>
+          <div id="gkRedTurnTag" class="gk-tp-badge">YOUR TURN</div>
+        </aside>
+
+        <!-- CENTER: QUESTION CARD -->
+        <main class="gk-stage">
+          <div class="gk-stage-meta">
+            <span id="gkProgressText" class="gk-meta-pill">Question 1 of 10</span>
+            <div id="gkCountdown" class="gk-countdown" role="timer" aria-live="off" aria-label="Seconds left">
+              <span class="gk-cd-ico" aria-hidden="true">⏱️</span>
+              <strong id="gkCountdownNum">5</strong>
+              <span class="gk-cd-unit">s</span>
+            </div>
+            <span id="gkCategoryPill" class="gk-meta-pill gk-cat-pill">General</span>
+          </div>
+
+          <div class="gk-progress-track gk-timer-track">
+            <div id="gkTimerBar" class="gk-timer-fill" style="width: 100%"></div>
+          </div>
+
+          <div class="gk-progress-track">
+            <div id="gkProgressFill" class="gk-progress-fill" style="width: 10%"></div>
+          </div>
+
+          <div id="gkQuestionText" class="gk-question">Loading question...</div>
+
+          <div id="gkOptionsGrid" class="gk-options-grid"></div>
+
+          <div id="gkFeedbackBox" class="gk-feedback" hidden>
+            <div id="gkFeedbackTitle" class="gk-fb-title"></div>
+            <p id="gkFeedbackExplain" class="gk-fb-explain"></p>
+            <button type="button" id="gkNextBtn" class="gk-next-btn">Next Turn →</button>
+          </div>
+        </main>
+
+        <!-- RIGHT: TEAM BLUE SCOREBOARD -->
+        <aside id="gkBluePanel" class="gk-team-panel is-blue">
+          <div class="gk-tp-header">
+            <span class="gk-tp-dot" aria-hidden="true">🔵</span>
+            <h2 id="gkBlueLabel" class="gk-tp-name">Team Blue</h2>
+          </div>
+          <div id="gkBlueScore" class="gk-tp-score">0</div>
+          <div class="gk-tp-pts">points</div>
+          <div class="gk-tp-stats">
+            <span class="gk-stat-good">✅ <strong id="gkBlueCorrect">0</strong></span>
+            <span class="gk-stat-bad">❌ <strong id="gkBlueWrong">0</strong></span>
+          </div>
+          <div id="gkBlueTurnTag" class="gk-tp-badge">WAITING</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ══════════════ SCREEN 3: RESULTS ══════════════ -->
+    <section id="gkScreenResult" class="gk-screen" aria-live="polite">
+      <div class="gk-result-card">
+        <div id="gkResTrophy" class="gk-res-trophy" aria-hidden="true">🏆</div>
+        <h2 id="gkResTitle" class="gk-res-title">Team Red Wins!</h2>
+        <p id="gkResSub" class="gk-res-sub">Awesome General Knowledge Battle!</p>
+
+        <div class="gk-res-grid">
+          <div class="gk-res-team is-red" id="gkResRedCard">
+            <h3 id="gkResRedName">Team Red</h3>
+            <div id="gkResRedScore" class="gk-res-score">0 pts</div>
+            <div class="gk-res-cw">
+              <span>✅ Correct: <strong id="gkResRedCorrect">0</strong></span>
+              <span>❌ Wrong: <strong id="gkResRedWrong">0</strong></span>
+            </div>
+          </div>
+          <div class="gk-res-team is-blue" id="gkResBlueCard">
+            <h3 id="gkResBlueName">Team Blue</h3>
+            <div id="gkResBlueScore" class="gk-res-score">0 pts</div>
+            <div class="gk-res-cw">
+              <span>✅ Correct: <strong id="gkResBlueCorrect">0</strong></span>
+              <span>❌ Wrong: <strong id="gkResBlueWrong">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gk-res-actions">
+          <button type="button" id="gkTieBreakerBtn" class="gk-btn-tie" hidden>⚡ Play Tie-Breaker Question!</button>
+          <button type="button" id="gkPlayAgainBtn" class="gk-start-btn">🔄 Play Again</button>
+          <button type="button" id="gkChangeSetupBtn" class="gk-btn-secondary">⚙️ Change Setup</button>
+        </div>
+        <p style="margin-top:14px;font-size:0.85rem;font-weight:700;color:#475569;">KiddoPlay – Play. Learn. Grow. &bull; KiddoPlay.in</p>
+      </div>
+    </section>
+    <footer style="text-align:center;padding:12px 10px 4px;font-size:0.82rem;font-weight:600;color:#334155;">
+      <strong>KiddoPlay – Play. Learn. Grow.</strong> &bull; © {% now "Y" %} KiddoPlay.in. All rights reserved.
+    </footer>
+  </div>
+
+  <!-- Local scripts only (zero external requests) -->
+  <script src="{% static 'js/sound_engine.js' %}?v=20261224_2"></script>
+  <script src="{% static 'js/victory_punch.js' %}?v=20261227_3"></script>
+  <script src="{% static 'js/gk_team_battle_data.js' %}?v=20261227_1"></script>
+  <script src="{% static 'js/gk_team_battle.js' %}?v=20261227_2"></script>
+{% include "game/partials/game_seo_section.html" %}
+</body>
+</html>

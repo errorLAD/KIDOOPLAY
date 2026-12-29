@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <radialGradient id="patluSkin" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fed7aa"/>
+      <stop offset="100%" stop-color="#fba863"/>
+    </radialGradient>
+    <linearGradient id="patluBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Blue Kurta Shoulders & Collar -->
+  <path d="M 15 98 C 15 76 30 72 50 72 C 70 72 85 76 85 98 Z" fill="url(#patluBlue)"/>
+  <!-- Collar -->
+  <path d="M 44 72 L 50 82 L 56 72 Z" fill="#1e40af"/>
+  <circle cx="50" cy="88" r="2.5" fill="#facc15"/>
+
+  <!-- Slim Neck -->
+  <rect x="42" y="58" width="16" height="18" rx="4" fill="url(#patluSkin)"/>
+
+  <!-- Back Hair Tuft -->
+  <path d="M 28 32 C 20 28 18 36 24 42 C 20 44 22 52 30 48 Z" fill="#1e293b"/>
+
+  <!-- Patlu Tall Oval Head -->
+  <ellipse cx="50" cy="40" rx="22" ry="26" fill="url(#patluSkin)"/>
+
+  <!-- Ears -->
+  <ellipse cx="28" cy="42" rx="4" ry="7" fill="url(#patluSkin)"/>
+  <ellipse cx="72" cy="42" rx="4" ry="7" fill="url(#patluSkin)"/>
+
+  <!-- Hair Strands on top -->
+  <path d="M 46 14 Q 48 8 50 14 Q 52 8 54 14" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Spectacles (Round Glasses) -->
+  <circle cx="41" cy="38" r="8.5" fill="#ffffff" fill-opacity="0.85" stroke="#1e293b" stroke-width="2.5"/>
+  <circle cx="59" cy="38" r="8.5" fill="#ffffff" fill-opacity="0.85" stroke="#1e293b" stroke-width="2.5"/>
+  <!-- Glasses Bridge -->
+  <path d="M 49.5 38 Q 50 36 50.5 38" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Glasses Temple Arms -->
+  <path d="M 32.5 38 L 28 39" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 67.5 38 L 72 39" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Eyes behind glasses -->
+  <circle cx="41" cy="38" r="3" fill="#1e293b"/>
+  <circle cx="42" cy="37" r="1" fill="#ffffff"/>
+  <circle cx="59" cy="38" r="3" fill="#1e293b"/>
+  <circle cx="60" cy="37" r="1" fill="#ffffff"/>
+
+  <!-- Eyebrows -->
+  <path d="M 35 28 Q 41 26 47 28" stroke="#1e293b" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M 53 28 Q 59 26 65 28" stroke="#1e293b" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Patlu Nose -->
+  <path d="M 50 38 Q 53 45 49 48" stroke="#ea580c" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+  <!-- Big Friendly Smile -->
+  <path d="M 41 53 Q 50 60 59 53" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" fill="#ffffff"/>
+
+  <!-- Rosy Cheeks -->
+  <circle cx="33" cy="46" r="3" fill="#f43f5e" fill-opacity="0.35"/>
+  <circle cx="67" cy="46" r="3" fill="#f43f5e" fill-opacity="0.35"/>
+</svg>

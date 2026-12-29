@@ -1,0 +1,267 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Little Learners (Ages 2–5) – KiddoPlay | Fun Early Learning</title>
+  <meta name="description" content="Play gentle early learning games for toddlers and preschoolers aged 2–5 on KiddoPlay. Learn ABCs, numbers, phonics, animals, shapes, and colours at KiddoPlay.in.">
+  <meta name="keywords" content="Little Learners, toddler games, preschool learning games, ages 2-5, KiddoPlay, educational games, KiddoPlay.in">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://kiddoplay.in/little-learners/">
+  <meta property="og:site_name" content="KiddoPlay">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Little Learners (Ages 2–5) – KiddoPlay">
+  <meta property="og:description" content="Gentle early learning games for toddlers and preschoolers aged 2–5 on KiddoPlay.in.">
+  <meta property="og:url" content="https://kiddoplay.in/little-learners/">
+  <meta property="og:image" content="https://kiddoplay.in/static/images/kiddoplay-og.png">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32.png' %}?v=20261228_1">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}?v=20261228_1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="{% static 'css/little_learners.css' %}?v=20261227_3">
+  {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
+  {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
+  {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
+</head>
+<body data-audio-base="{% static 'audio/little_learners/' %}">
+  <!-- Cheerful Confetti Canvas -->
+  <canvas id="llConfetti" class="ll-confetti" aria-hidden="true"></canvas>
+
+  <!-- Gentle Floating Sky Decorations -->
+  <div class="ll-bg-decor" aria-hidden="true">
+    <svg class="ll-cloud ll-c1" viewBox="0 0 120 60" fill="none">
+      <path d="M22 48h74c12 0 20-7 20-17 0-9-7-16-16-17-3-11-14-18-27-16-8-1-16 3-21 9-4-1-8-1-12 0-9 3-15 11-14 20-6 2-10 7-10 13 0 5 6 8 6 8z" fill="#ffffff"/>
+    </svg>
+    <svg class="ll-cloud ll-c2" viewBox="0 0 120 60" fill="none">
+      <path d="M24 48h72c12 0 20-7 20-17 0-9-7-16-16-17-3-11-14-18-27-16-8-1-16 3-21 9-4-1-8-1-12 0-9 3-15 11-14 20-6 2-10 7-10 13 0 5 6 8 6 8z" fill="#ffffff"/>
+    </svg>
+    <svg class="ll-float-star ll-s1" viewBox="0 0 32 32" fill="#fbc42f">
+      <path d="M16 2l4.2 8.7 9.6 1.3-7 6.7 1.7 9.5-8.5-4.6-8.5 4.6 1.7-9.5-7-6.7 9.6-1.3z"/>
+    </svg>
+    <svg class="ll-float-star ll-s2" viewBox="0 0 32 32" fill="#f472b6">
+      <path d="M16 2l4.2 8.7 9.6 1.3-7 6.7 1.7 9.5-8.5-4.6-8.5 4.6 1.7-9.5-7-6.7 9.6-1.3z"/>
+    </svg>
+  </div>
+
+  <div class="ll-app">
+    <!-- Top Header Bar -->
+    <header class="ll-topbar">
+      <div class="ll-topbar-left">
+        <button type="button" id="llBackBtn" class="ll-top-btn ll-btn-back" aria-label="Back to Little Learners Home" hidden>
+          <span class="ll-btn-ico" aria-hidden="true">⬅️</span>
+          <span class="ll-btn-lbl">Back</span>
+        </button>
+        <a href="{% url 'game:index' %}" id="llSiteHomeLink" class="ll-top-btn ll-btn-home" aria-label="Back to KiddoPlay Home">
+          <img src="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1" alt="" width="20" height="20" style="display:block;border-radius:5px;">
+          <span class="ll-btn-lbl">KiddoPlay</span>
+        </a>
+        <button type="button" id="llBrandBtn" class="ll-brand" aria-label="Little Learners Home">
+          <span class="ll-brand-badge" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="6" fill="#fffdf5" stroke="#0f1c38" stroke-width="2"/>
+              <path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"/>
+              <circle cx="10" cy="11.2" r="1" fill="#0f1c38"/>
+              <circle cx="14" cy="11.2" r="1" fill="#0f1c38"/>
+              <path d="M9.8 13.8c1 1.2 3.4 1.2 4.4 0" stroke="#0f1c38" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="ll-brand-text">Little Learners</span>
+        </button>
+      </div>
+
+      <div class="ll-topbar-right">
+        <div class="ll-sticker-chip" title="Your Stickers" aria-label="Stickers collected">
+          <span class="ll-sticker-ico" aria-hidden="true">⭐</span>
+          <span id="llStickerCount">0</span>
+        </div>
+        <button type="button" id="llSoundQuickBtn" class="ll-top-btn ll-btn-sound" aria-label="Toggle Sound" aria-pressed="true">
+          <span id="llSoundQuickIco" aria-hidden="true">🔊</span>
+        </button>
+        <button type="button" id="llParentsBtn" class="ll-parents-btn" aria-label="Grown-ups settings">
+          <span aria-hidden="true">🔒</span>
+          <span class="ll-parents-lbl">Parents</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ══════════════ HUB HOME SCREEN ══════════════ -->
+    <main id="llScreenHub" class="ll-screen active" aria-label="Little Learners Menu">
+      <section class="ll-hero">
+        <div class="ll-hero-sun" aria-hidden="true">
+          <svg viewBox="0 0 110 110" width="96" height="96">
+            <g class="ll-spin-slow">
+              <circle cx="55" cy="55" r="46" fill="#fde047" stroke="#0f1c38" stroke-width="4" stroke-dasharray="14 10"/>
+            </g>
+            <circle cx="55" cy="55" r="36" fill="#ffd93d" stroke="#0f1c38" stroke-width="4"/>
+            <circle cx="42" cy="48" r="4.5" fill="#0f1c38"/>
+            <circle cx="68" cy="48" r="4.5" fill="#0f1c38"/>
+            <circle cx="34" cy="58" r="5" fill="#ff9ebb" opacity="0.75"/>
+            <circle cx="76" cy="58" r="5" fill="#ff9ebb" opacity="0.75"/>
+            <path d="M40 62c6 12 24 12 30 0" fill="none" stroke="#0f1c38" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="ll-hero-copy">
+          <span class="ll-hero-pill">Ages 2–5</span>
+          <h1 class="ll-hero-title">Little Learners</h1>
+          <p class="ll-hero-sub">Tap, listen, and play!</p>
+        </div>
+        <div class="ll-hero-mascot" aria-hidden="true">
+          <span class="ll-bounce-emoji e1">🍎</span>
+          <span class="ll-bounce-emoji e2">🦁</span>
+          <span class="ll-bounce-emoji e3">🚗</span>
+        </div>
+      </section>
+
+      <!-- Age Filter Pills -->
+      <div class="ll-age-filter" role="tablist" aria-label="Filter by age group">
+        <button type="button" class="ll-age-tab active" data-age-filter="all" role="tab" aria-selected="true">🌈 All (Ages 2–5)</button>
+        <button type="button" class="ll-age-tab" data-age-filter="2-3" role="tab" aria-selected="false">🧸 Little Tots (2–3)</button>
+        <button type="button" class="ll-age-tab" data-age-filter="4-5" role="tab" aria-selected="false">🚀 Pre-K Stars (4–5)</button>
+      </div>
+
+      <!-- Learning Categories -->
+      <section class="ll-section" aria-labelledby="llLearnHeading">
+        <h2 id="llLearnHeading" class="ll-section-title">
+          <span aria-hidden="true">📚</span> Let's Learn!
+        </h2>
+        <div id="llCategoryGrid" class="ll-hub-grid"></div>
+      </section>
+
+      <!-- Interactive Mini-Games -->
+      <section class="ll-section" aria-labelledby="llGamesHeading">
+        <h2 id="llGamesHeading" class="ll-section-title">
+          <span aria-hidden="true">🎮</span> Fun Mini-Games!
+        </h2>
+        <div id="llMiniGameGrid" class="ll-hub-grid ll-games-grid"></div>
+      </section>
+    </main>
+
+    <!-- ══════════════ LEARNING CATEGORY VIEW ══════════════ -->
+    <section id="llScreenLearn" class="ll-screen" aria-live="polite">
+      <div class="ll-stage-head">
+        <div class="ll-stage-title-wrap">
+          <span id="llLearnIcon" class="ll-stage-icon" aria-hidden="true"></span>
+          <h2 id="llLearnTitle" class="ll-stage-title"></h2>
+        </div>
+        <div id="llLearnActions" class="ll-stage-actions"></div>
+      </div>
+
+      <div id="llLearnBody" class="ll-learn-body"></div>
+    </section>
+
+    <!-- ══════════════ MINI-GAME VIEW ══════════════ -->
+    <section id="llScreenGame" class="ll-screen" aria-live="polite">
+      <div class="ll-stage-head">
+        <div class="ll-stage-title-wrap">
+          <span id="llGameIcon" class="ll-stage-icon" aria-hidden="true"></span>
+          <h2 id="llGameTitle" class="ll-stage-title"></h2>
+        </div>
+        <div class="ll-stage-actions">
+          <div class="ll-mini-stars" aria-label="Round stars">
+            <span id="llRoundStars"></span>
+          </div>
+          <button type="button" id="llGameSwitchBtn" class="ll-pill-btn ll-pill-sky">
+            <span aria-hidden="true">🔄</span> New
+          </button>
+        </div>
+      </div>
+
+      <div id="llGameBody" class="ll-game-body"></div>
+    </section>
+    <footer style="text-align:center;padding:16px 12px 8px;font-size:0.84rem;font-weight:600;color:#334155;">
+      <strong>KiddoPlay – Play. Learn. Grow.</strong> &bull; © {% now "Y" %} KiddoPlay.in. All rights reserved.
+    </footer>
+  </div>
+
+  <!-- ══════════════ PRAISE TOAST ══════════════ -->
+  <div id="llPraiseToast" class="ll-praise-toast" role="status" aria-live="assertive" hidden>
+    <span id="llPraiseEmoji" class="ll-praise-emoji" aria-hidden="true">🌟</span>
+    <span id="llPraiseText" class="ll-praise-text">Great Job!</span>
+  </div>
+
+  <!-- ══════════════ CELEBRATION MODAL (Gentle Sticker Parade) ══════════════ -->
+  <div id="llCelebrateModal" class="ll-modal-overlay" hidden>
+    <div class="ll-modal-card ll-celebrate-card" role="dialog" aria-modal="true" aria-labelledby="llCelebrateTitle">
+      <div class="ll-celebrate-stars" aria-hidden="true">🎉 ⭐ 🎈</div>
+      <h2 id="llCelebrateTitle" class="ll-celebrate-title">Hooray!</h2>
+      <p id="llCelebrateSub" class="ll-celebrate-sub">You earned a shiny sticker!</p>
+      <div id="llCelebrateSticker" class="ll-celebrate-sticker" aria-hidden="true">🦄</div>
+      <div class="ll-modal-btns">
+        <button type="button" id="llCelebratePlayBtn" class="ll-big-btn ll-btn-green">Play Again!</button>
+        <button type="button" id="llCelebrateHomeBtn" class="ll-big-btn ll-btn-yellow">All Games</button>
+      </div>
+      <p style="margin-top:12px;font-size:0.82rem;font-weight:700;color:#475569;">KiddoPlay – Play. Learn. Grow. &bull; KiddoPlay.in</p>
+    </div>
+  </div>
+
+  <!-- ══════════════ GROWN-UPS GATE MODAL ══════════════ -->
+  <div id="llParentGateModal" class="ll-modal-overlay" hidden>
+    <div class="ll-modal-card ll-parent-card" role="dialog" aria-modal="true" aria-labelledby="llGateTitle">
+      <button type="button" id="llGateCloseBtn" class="ll-modal-close" aria-label="Close">✕</button>
+      <h2 id="llGateTitle" class="ll-parent-title">For Grown-Ups</h2>
+      <p class="ll-parent-sub">Please solve this quick sum to open parent controls:</p>
+      <div id="llGateQuestion" class="ll-gate-q">3 × 4 = ?</div>
+      <div id="llGateOptions" class="ll-gate-opts"></div>
+      <div id="llGateMsg" class="ll-gate-msg" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ PARENT CONTROLS MODAL ══════════════ -->
+  <div id="llParentModal" class="ll-modal-overlay" hidden>
+    <div class="ll-modal-card ll-parent-card" role="dialog" aria-modal="true" aria-labelledby="llParentTitle">
+      <button type="button" id="llParentCloseBtn" class="ll-modal-close" aria-label="Close">✕</button>
+      <h2 id="llParentTitle" class="ll-parent-title">Parent Controls</h2>
+
+      <div class="ll-setting-row">
+        <div>
+          <strong>Voice Pronunciation</strong>
+          <p class="ll-setting-desc">Reads letters, words, and encouragement aloud.</p>
+        </div>
+        <button type="button" id="llOptVoice" class="ll-toggle-btn" aria-pressed="true">On</button>
+      </div>
+
+      <div class="ll-setting-row">
+        <div>
+          <strong>Sound Effects</strong>
+          <p class="ll-setting-desc">Animal sounds, vehicle horns, and happy chimes.</p>
+        </div>
+        <button type="button" id="llOptSfx" class="ll-toggle-btn" aria-pressed="true">On</button>
+      </div>
+
+      <div class="ll-setting-row">
+        <div>
+          <strong>Speaking Speed</strong>
+          <p class="ll-setting-desc">Gentle is slower and easier for toddlers.</p>
+        </div>
+        <select id="llOptRate" class="ll-parent-select" aria-label="Speaking speed">
+          <option value="0.78">Gentle</option>
+          <option value="0.92" selected>Normal</option>
+        </select>
+      </div>
+
+      <div class="ll-safety-box">
+        <strong>Child Safety &amp; Privacy</strong>
+        <ul>
+          <li>No external links inside child activities.</li>
+          <li>No ads, chat, or third-party tracking.</li>
+          <li>No personal information is collected.</li>
+          <li>Sticker progress stays only on this device.</li>
+        </ul>
+      </div>
+
+      <div class="ll-parent-footer">
+        <button type="button" id="llResetStickersBtn" class="ll-reset-btn">Reset Stickers</button>
+        <button type="button" id="llParentDoneBtn" class="ll-big-btn ll-btn-blue">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (local only, zero third-party requests) -->
+  <script src="{% static 'js/little_learners_data.js' %}?v=20261227_3"></script>
+  <script src="{% static 'js/little_learners_audio_map.js' %}?v=20261227_3"></script>
+  <script src="{% static 'js/little_learners_audio.js' %}?v=20261227_3"></script>
+  <script src="{% static 'js/little_learners.js' %}?v=20261227_3"></script>
+{% include "game/partials/game_seo_section.html" %}
+</body>
+</html>

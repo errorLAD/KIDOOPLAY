@@ -1,0 +1,336 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Animal Habitat Adventure – KiddoPlay | Nature Game for Kids{% endblock %}
+{% block meta_description %}Help 50+ cute animals find their natural habitats on KiddoPlay. Fun science and nature learning game for kids aged 2–12 at KiddoPlay.in.{% endblock %}
+{% block meta_keywords %}Animal Habitat Adventure, KiddoPlay, science games for kids, nature learning game, educational games, KiddoPlay.in{% endblock %}
+{% block og_title %}Animal Habitat Adventure – KiddoPlay{% endblock %}
+{% block og_description %}Help 50+ cute animals find their natural homes in this fun KiddoPlay science game.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/animal_habitat.css' %}?v=20261108_2">
+{% endblock %}
+
+{% block content %}
+<div class="aha-container">
+  <!-- Top Navigation Bar -->
+  <header class="aha-navbar">
+    <div class="aha-brand">
+      <span class="aha-brand-icon">🐾</span>
+      <div>
+        <h1 class="aha-brand-title">Animal Habitat Adventure</h1>
+        <p class="aha-brand-sub">Help 50+ cute animals find their natural homes!</p>
+      </div>
+    </div>
+
+    <!-- Mode Switcher Pills -->
+    <nav class="aha-nav-modes">
+      <button class="aha-mode-btn active" data-mode="sorting">
+        <span>🧩 Sorting Challenge</span>
+      </button>
+      <button class="aha-mode-btn" data-mode="explore">
+        <span>📖 Explore &amp; Learn</span>
+      </button>
+      <button class="aha-mode-btn" data-mode="timed">
+        <span>⏱️ Timed Sprint</span>
+      </button>
+      <button class="aha-mode-btn" data-mode="memory">
+        <span>🧠 Memory Match</span>
+      </button>
+      <button class="aha-mode-btn" data-mode="team">
+        <span>⚔️ Red vs Blue</span>
+      </button>
+    </nav>
+
+    <!-- Right Controls -->
+    <div class="aha-nav-actions">
+      <button onclick="toggleAhaSound()" id="ahaSoundBtn" class="aha-ctrl-btn" title="Toggle Sound">
+        🔊 Sound: ON
+      </button>
+      <button onclick="toggleAhaFullscreen()" class="aha-ctrl-btn" title="Toggle Fullscreen">
+        ⛶ Fullscreen
+      </button>
+      <a href="{% url 'game:coloring_studio' %}" class="aha-ctrl-btn" style="color: #ec4899; border-color: #fbcfe8;">
+        🎨 Coloring
+      </a>
+      <a href="{% url 'game:robot_maze' %}" class="aha-ctrl-btn" style="color: #7c3aed; border-color: #c4b5fd;">
+        🤖 Robot Maze
+      </a>
+      <a href="{% url 'game:missing_letters' %}" class="aha-ctrl-btn" style="color: #ea580c; border-color: #fed7aa;">
+        🐇 Spelling Race
+      </a>
+      <a href="{% url 'game:treasure_hunt' %}" class="aha-ctrl-btn" style="color: #d97706; border-color: #fde68a;">
+        🏴‍☠️ Treasure Hunt
+      </a>
+      <a href="{% url 'game:index' %}" class="aha-ctrl-btn" style="color: #0284c7; border-color: #bae6fd;">
+        🏠 KiddoPlay
+      </a>
+      <a href="{% url 'game:index' %}" class="aha-ctrl-btn">
+        🏠 Home
+      </a>
+    </div>
+  </header>
+
+  <!-- Stats & Habitat Completion Strip -->
+  <div class="aha-stats-strip">
+    <div class="aha-stat-item">
+      <span>⭐ Stars:</span>
+      <span class="aha-stat-badge" id="ahaStarsDisplay">0</span>
+    </div>
+    <div class="aha-stat-item">
+      <span>🏆 Score:</span>
+      <span id="ahaScoreDisplay" style="color: #0284c7; font-weight: 900;">0</span>
+    </div>
+    <div class="aha-stat-item">
+      <span>🐾 Animals Placed:</span>
+      <span id="ahaCollectedCount" style="color: #16a34a; font-weight: 900;">0/54</span>
+    </div>
+
+    <!-- Habitat Completion Badges -->
+    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+      <span style="font-size: 0.8rem; font-weight: 700; color: #64748b;">Biomes:</span>
+      <span class="aha-stat-badge" style="background:#dcfce7; color:#15803d;">🌴 Jungle <span id="ahaPct_jungle">0%</span></span>
+      <span class="aha-stat-badge" style="background:#e0f2fe; color:#0369a1;">🌊 Ocean <span id="ahaPct_ocean">0%</span></span>
+      <span class="aha-stat-badge" style="background:#fef3c7; color:#92400e;">🏜️ Desert <span id="ahaPct_desert">0%</span></span>
+      <span class="aha-stat-badge" style="background:#d1fae5; color:#065f46;">🌲 Forest <span id="ahaPct_forest">0%</span></span>
+      <span class="aha-stat-badge" style="background:#ffedd5; color:#c2410c;">🚜 Farm <span id="ahaPct_farm">0%</span></span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- VIEW 1: SORTING CHALLENGE (Core Drag & Drop / Tap)               -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <main class="aha-view active" id="ahaView_sorting">
+    <div class="aha-sort-layout">
+      <!-- Active Animal Stage -->
+      <div class="aha-animal-stage" id="ahaAnimalStage">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- 5 Habitat Destinations Grid -->
+      <div class="aha-habitats-grid">
+        <!-- 1. Jungle -->
+        <div class="aha-habitat-dropzone" data-habitat="jungle">
+          <div class="aha-habitat-icon">🌴</div>
+          <div class="aha-habitat-title">Jungle</div>
+          <div class="aha-habitat-desc">Tropical rainforest, vines, waterfalls</div>
+          <div class="aha-habitat-counter">🌿 Rainforest Home</div>
+          <div class="aha-habitat-residents" id="ahaResidents_jungle"></div>
+        </div>
+
+        <!-- 2. Ocean -->
+        <div class="aha-habitat-dropzone" data-habitat="ocean">
+          <div class="aha-habitat-icon">🌊</div>
+          <div class="aha-habitat-title">Ocean</div>
+          <div class="aha-habitat-desc">Deep blue sea, waves, coral reefs</div>
+          <div class="aha-habitat-counter">🐠 Deep Saltwater</div>
+          <div class="aha-habitat-residents" id="ahaResidents_ocean"></div>
+        </div>
+
+        <!-- 3. Desert -->
+        <div class="aha-habitat-dropzone" data-habitat="desert">
+          <div class="aha-habitat-icon">🏜️</div>
+          <div class="aha-habitat-title">Desert</div>
+          <div class="aha-habitat-desc">Sunny golden sands, cacti, dunes</div>
+          <div class="aha-habitat-counter">☀️ Sunny Dunes</div>
+          <div class="aha-habitat-residents" id="ahaResidents_desert"></div>
+        </div>
+
+        <!-- 4. Forest -->
+        <div class="aha-habitat-dropzone" data-habitat="forest">
+          <div class="aha-habitat-icon">🌲</div>
+          <div class="aha-habitat-title">Forest</div>
+          <div class="aha-habitat-desc">Tall pine trees, moss, fallen leaves</div>
+          <div class="aha-habitat-counter">🍃 Woodland Haven</div>
+          <div class="aha-habitat-residents" id="ahaResidents_forest"></div>
+        </div>
+
+        <!-- 5. Farm -->
+        <div class="aha-habitat-dropzone" data-habitat="farm">
+          <div class="aha-habitat-icon">🚜</div>
+          <div class="aha-habitat-title">Farm</div>
+          <div class="aha-habitat-desc">Red barn, green pastures, fences</div>
+          <div class="aha-habitat-counter">🌾 Countryside Home</div>
+          <div class="aha-habitat-residents" id="ahaResidents_farm"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- VIEW 2: EXPLORE & LEARN (Encyclopedia & Sounds)                 -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <main class="aha-view" id="ahaView_explore">
+    <div class="aha-explore-header">
+      <h2 style="font-size: 1.8rem; font-weight: 900; margin-bottom: 6px;">🐾 Animal Encyclopedia &amp; Soundboard</h2>
+      <p style="color: #64748b; margin: 0 0 16px 0;">Tap any animal card to hear its unique call and learn fascinating nature facts!</p>
+
+      <div class="aha-explore-filter-tabs">
+        <button class="aha-tab-btn active" data-filter="all">🌟 All (54)</button>
+        <button class="aha-tab-btn" data-filter="jungle">🌴 Jungle</button>
+        <button class="aha-tab-btn" data-filter="ocean">🌊 Ocean</button>
+        <button class="aha-tab-btn" data-filter="desert">🏜️ Desert</button>
+        <button class="aha-tab-btn" data-filter="forest">🌲 Forest</button>
+        <button class="aha-tab-btn" data-filter="farm">🚜 Farm</button>
+      </div>
+    </div>
+
+    <div class="aha-explore-grid" id="ahaExploreGrid">
+      <!-- Rendered dynamically -->
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- VIEW 3: TIMED SPRINT                                            -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <main class="aha-view" id="ahaView_timed">
+    <div class="aha-timer-banner">
+      <div class="aha-time-left-pill">
+        <span>⏱️</span>
+        <span id="ahaTimedClock">60s</span>
+      </div>
+      <div class="aha-timed-score">
+        ⚡ Correct Placements: <span id="ahaTimedScore" style="color: #facc15; font-weight: 900;">0</span>
+      </div>
+      <button class="aha-ctrl-btn" onclick="animalUI.startTimedChallenge()" style="background:#0284c7; color:#fff; border-color:#0284c7;">
+        🔄 Restart Sprint
+      </button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+      <div id="ahaTimedStage"></div>
+
+      <!-- Quick Habitat Target Buttons -->
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: 100%;">
+        <button class="aha-mode-btn" onclick="animalUI.handlePlacement('jungle')" style="font-size: 1.1rem; padding: 12px 24px; background: #dcfce7; border-color: #86efac; color: #15803d;">
+          🌴 Jungle
+        </button>
+        <button class="aha-mode-btn" onclick="animalUI.handlePlacement('ocean')" style="font-size: 1.1rem; padding: 12px 24px; background: #e0f2fe; border-color: #7dd3fc; color: #0369a1;">
+          🌊 Ocean
+        </button>
+        <button class="aha-mode-btn" onclick="animalUI.handlePlacement('desert')" style="font-size: 1.1rem; padding: 12px 24px; background: #fef3c7; border-color: #fde68a; color: #92400e;">
+          🏜️ Desert
+        </button>
+        <button class="aha-mode-btn" onclick="animalUI.handlePlacement('forest')" style="font-size: 1.1rem; padding: 12px 24px; background: #d1fae5; border-color: #a7f3d0; color: #065f46;">
+          🌲 Forest
+        </button>
+        <button class="aha-mode-btn" onclick="animalUI.handlePlacement('farm')" style="font-size: 1.1rem; padding: 12px 24px; background: #ffedd5; border-color: #fed7aa; color: #c2410c;">
+          🚜 Farm
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- VIEW 4: MEMORY MATCH                                            -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <main class="aha-view" id="ahaView_memory">
+    <div style="text-align: center; margin-bottom: 16px;">
+      <h2 style="font-size: 1.6rem; font-weight: 900; margin-bottom: 4px;">🧠 Animal &amp; Habitat Memory Match</h2>
+      <p style="color: #64748b; margin: 0 0 16px 0;">Flip cards to pair animals with their correct habitat icons!</p>
+      <button class="aha-ctrl-btn" onclick="animalUI.initMemoryGrid()" style="background:#10b981; color:#fff; border-color:#10b981;">
+        🔄 Shuffle New Deck
+      </button>
+    </div>
+
+    <div class="aha-memory-grid" id="ahaMemoryGrid">
+      <!-- Rendered dynamically -->
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- VIEW 5: RED VS BLUE TEAM COMPETITION                            -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <main class="aha-view" id="ahaView_team">
+    <div class="aha-teams-arena">
+      <!-- Red Team Box -->
+      <div class="aha-team-box red" id="ahaRedBox">
+        <div class="aha-team-header">
+          <div class="aha-team-title red">🔴 Red Team Explorers</div>
+          <span class="aha-turn-badge">YOUR TURN!</span>
+          <div style="font-weight: 900; font-size: 1.1rem;">Score: <span id="ahaRedScore">0</span></div>
+        </div>
+      </div>
+
+      <!-- Blue Team Box -->
+      <div class="aha-team-box blue" id="ahaBlueBox">
+        <div class="aha-team-header">
+          <div class="aha-team-title blue">🔵 Blue Team Rangers</div>
+          <span class="aha-turn-badge">YOUR TURN!</span>
+          <div style="font-weight: 900; font-size: 1.1rem;">Score: <span id="ahaBlueScore">0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Team Animal Stage & Buttons -->
+    <div style="margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 14px;">
+      <div id="ahaTeamStage"></div>
+
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+        <button class="aha-mode-btn" onclick="animalUI.handleTeamPlacement('jungle')" style="padding: 10px 20px; font-size: 1rem; background: #dcfce7; border-color: #86efac; color: #15803d;">
+          🌴 Jungle
+        </button>
+        <button class="aha-mode-btn" onclick="animalUI.handleTeamPlacement('ocean')" style="padding: 10px 20px; font-size: 1rem; background: #e0f2fe; border-color: #7dd3fc; color: #0369a1;">
+          🌊 Ocean
+        </button>
+        <button class="aha-mode-btn" onclick="animalUI.handleTeamPlacement('desert')" style="padding: 10px 20px; font-size: 1rem; background: #fef3c7; border-color: #fde68a; color: #92400e;">
+          🏜️ Desert
+        </button>
+        <button class="aha-mode-btn" onclick="animalUI.handleTeamPlacement('forest')" style="padding: 10px 20px; font-size: 1rem; background: #d1fae5; border-color: #a7f3d0; color: #065f46;">
+          🌲 Forest
+        </button>
+        <button class="aha-mode-btn" onclick="animalUI.handleTeamPlacement('farm')" style="padding: 10px 20px; font-size: 1rem; background: #ffedd5; border-color: #fed7aa; color: #c2410c;">
+          🚜 Farm
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- EDUCATIONAL FACT MODAL DIALOG                                   -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div class="aha-fact-modal" id="ahaFactModal">
+    <div class="aha-fact-dialog" id="ahaFactDialog">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/animal_habitat.js' %}?v=20261108_2"></script>
+<script>
+  const habitatsData = {{ habitats_json|safe }};
+  const animalsData = {{ animals_json|safe }};
+  const initialMode = "{{ selected_mode }}";
+  const initialDifficulty = "{{ selected_difficulty }}";
+
+  animalGame = new AnimalHabitatGame({
+    habitats: habitatsData,
+    animals: animalsData,
+    mode: initialMode,
+    difficulty: initialDifficulty,
+  });
+
+  animalUI = new AnimalHabitatUI(animalGame);
+  animalUI.init();
+
+  function toggleAhaSound() {
+    animalGame.soundEnabled = !animalGame.soundEnabled;
+    const btn = document.getElementById('ahaSoundBtn');
+    if (btn) {
+      btn.textContent = animalGame.soundEnabled ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+    }
+  }
+
+  function toggleAhaFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(err => {
+        console.log(`Fullscreen error: ${err.message}`);
+      });
+    } else {
+      if (document.exitFullscreen) document.exitFullscreen();
+    }
+  }
+</script>
+{% endblock %}

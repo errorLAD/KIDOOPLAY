@@ -1,0 +1,918 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}KiddoPlay – Free Educational Games for Kids Ages 2–12{% endblock %}
+{% block meta_description %}Discover fun educational games for kids aged 2–12 on KiddoPlay. Learn maths, English, science, general knowledge, memory and problem-solving through interactive games.{% endblock %}
+{% block meta_keywords %}KiddoPlay, kids games, educational games, learning games, maths games, brain games, free kids games, online learning games.{% endblock %}
+{% block canonical_url %}{{ SITE_URL }}/{% endblock %}
+{% block og_title %}KiddoPlay – Free Educational Games for Kids Ages 2–12{% endblock %}
+{% block og_description %}Discover fun educational games for kids aged 2–12 on KiddoPlay. Learn maths, English, science, general knowledge, memory and problem-solving through interactive games.{% endblock %}
+{% block og_url %}{{ SITE_URL }}/{% endblock %}
+{% block twitter_title %}KiddoPlay – Free Educational Games for Kids Ages 2–12{% endblock %}
+{% block twitter_description %}Discover fun educational games for kids aged 2–12 on KiddoPlay. Learn maths, English, science, general knowledge, memory and problem-solving through interactive games.{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">{{ website_ld|safe }}</script>
+<script type="application/ld+json">{{ org_ld|safe }}</script>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/landing.css' %}?v=20261228_5">
+<link rel="stylesheet" href="{% static 'css/site_footer.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
+{% endblock %}
+
+{% block content %}
+<div class="lc-page">
+  <!-- Clean Top Header -->
+  <header class="lc-header" id="top">
+    <a href="{% url 'game:index' %}" class="lc-brand" aria-label="KiddoPlay – Play. Learn. Grow. Home">
+      <img src="{% static 'images/kiddoplay-logo.svg' %}?v=20261228_1" alt="KiddoPlay" class="lc-logo-img" width="210" height="48">
+    </a>
+
+    <button type="button" class="kp-nav-toggle" data-kp-nav-toggle aria-expanded="false" aria-controls="kpMainNav" aria-label="Toggle navigation menu">
+      <span class="kp-hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+
+    <nav class="lc-nav" id="kpMainNav" aria-label="Primary navigation">
+      <a href="#more-games" class="lc-nav-link">Games</a>
+      <a href="{% url 'game:table_world' %}" class="lc-nav-link">Table World</a>
+      <a href="{% url 'game:parents' %}" class="lc-nav-link">Parents &amp; Teachers</a>
+      <a href="{% url 'game:faq' %}" class="lc-nav-link">FAQs</a>
+      <a href="{% url 'game:about' %}" class="lc-nav-link">About</a>
+      <a href="{% url 'game:teacher' %}" class="lc-nav-link">Teacher panel</a>
+      <button type="button" id="soundToggleBtn" class="lc-nav-link">Sound on</button>
+    </nav>
+  </header>
+
+  <!-- Sky-Blue Illustrated Hero Banner -->
+  <section class="lc-hero-wrap" aria-label="KiddoPlay hero">
+    <!-- Decorative flat SVG sky elements -->
+    <div class="lc-hero-decor" aria-hidden="true">
+      <!-- Clouds -->
+      <svg class="lc-cloud lc-cloud-left" viewBox="0 0 120 60" fill="none">
+        <path d="M22 48h74c12 0 20-7 20-17 0-9-7-16-16-17-3-11-14-18-27-16-8-1-16 3-21 9-4-1-8-1-12 0-9 3-15 11-14 20-6 2-10 7-10 13 0 5 6 8 6 8z" fill="#ffffff"/>
+      </svg>
+      <svg class="lc-cloud lc-cloud-mid" viewBox="0 0 120 60" fill="none">
+        <path d="M24 48h72c12 0 20-7 20-17 0-9-7-16-16-17-3-11-14-18-27-16-8-1-16 3-21 9-4-1-8-1-12 0-9 3-15 11-14 20-6 2-10 7-10 13 0 5 6 8 6 8z" fill="#ffffff"/>
+      </svg>
+
+      <!-- Twinkling Stars -->
+      <svg class="lc-star lc-star-1" viewBox="0 0 32 32" fill="#fbc42f">
+        <path d="M16 2l4.2 8.7 9.6 1.3-7 6.7 1.7 9.5-8.5-4.6-8.5 4.6 1.7-9.5-7-6.7 9.6-1.3z"/>
+      </svg>
+      <svg class="lc-star lc-star-2" viewBox="0 0 32 32" fill="#f472b6">
+        <path d="M16 2l4.2 8.7 9.6 1.3-7 6.7 1.7 9.5-8.5-4.6-8.5 4.6 1.7-9.5-7-6.7 9.6-1.3z"/>
+      </svg>
+      <svg class="lc-star lc-star-3" viewBox="0 0 32 32" fill="#fbc42f">
+        <path d="M16 2l4.2 8.7 9.6 1.3-7 6.7 1.7 9.5-8.5-4.6-8.5 4.6 1.7-9.5-7-6.7 9.6-1.3z"/>
+      </svg>
+      <svg class="lc-star lc-star-4" viewBox="0 0 32 32" fill="#f472b6">
+        <path d="M16 2l4.2 8.7 9.6 1.3-7 6.7 1.7 9.5-8.5-4.6-8.5 4.6 1.7-9.5-7-6.7 9.6-1.3z"/>
+      </svg>
+      <svg class="lc-star lc-star-5" viewBox="0 0 32 32" fill="#8b5cf6">
+        <path d="M16 2l4.2 8.7 9.6 1.3-7 6.7 1.7 9.5-8.5-4.6-8.5 4.6 1.7-9.5-7-6.7 9.6-1.3z"/>
+      </svg>
+
+      <!-- Happy Yellow Sun -->
+      <svg class="lc-sun" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="36" fill="#ffd93d"/>
+        <circle cx="28" cy="34" r="4" fill="#0f1c38"/>
+        <circle cx="52" cy="34" r="4" fill="#0f1c38"/>
+        <path d="M25 46c4 10 26 10 30 0" stroke="#0f1c38" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Floating Balloons -->
+      <svg class="lc-balloons" viewBox="0 0 80 124" fill="none">
+        <path d="M22 52c-5 16 7 28 2 44s-2 20-2 24" stroke="#0f1c38" stroke-width="2" stroke-linecap="round"/>
+        <path d="M55 56c5 16-5 26 0 42s0 18-1 22" stroke="#0f1c38" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="22" cy="30" rx="18" ry="22" fill="#ff6b6b"/>
+        <ellipse cx="55" cy="34" rx="20" ry="24" fill="#9359ea"/>
+      </svg>
+    </div>
+
+    <div class="lc-hero-inner">
+      <div class="lc-hero-top">
+        <div class="lc-hero-copy">
+          <h1 class="lc-hero-title">Solve it and pull the rope!</h1>
+          <p class="lc-hero-subtitle">Play. Learn. Grow. Free educational games for kids aged 2–12 on KiddoPlay.</p>
+          <div class="lc-hero-ctas">
+            <a href="{% url 'game:little_learners' %}" class="lc-hero-ll-btn" id="heroLittleLearnersBtn" aria-label="Little Learners – Fun Learning for Ages 2–5">
+              <span class="lc-hero-ll-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="5.5" fill="#fffdf5" stroke="#0f1c38" stroke-width="2"/>
+                  <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="10.2" cy="11.3" r="0.9" fill="#0f1c38"/>
+                  <circle cx="13.8" cy="11.3" r="0.9" fill="#0f1c38"/>
+                  <path d="M10 13.7c.9 1.1 3.1 1.1 4 0" stroke="#0f1c38" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="lc-hero-ll-text">Little Learners</span>
+              <span class="lc-hero-ll-pill">Ages 2–5</span>
+              <span class="lc-hero-ll-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="{% url 'game:junior_learners' %}" class="lc-hero-ll-btn lc-hero-jl-btn" id="heroJuniorLearnersBtn" aria-label="Junior Learners – Think, Learn & Play – Ages 6–9">
+              <span class="lc-hero-ll-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2.5L15 8.6L21.7 9.5L16.8 14.2L18 20.8L12 17.6L6 20.8L7.2 14.2L2.3 9.5L9 8.6L12 2.5Z" fill="#fde047" stroke="#0f1c38" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="10" cy="11.6" r="0.9" fill="#0f1c38"/>
+                  <circle cx="14" cy="11.6" r="0.9" fill="#0f1c38"/>
+                  <path d="M10.2 13.8c.7.9 2.9.9 3.6 0" stroke="#0f1c38" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="lc-hero-ll-text">Junior Learners</span>
+              <span class="lc-hero-ll-pill is-jl">Ages 6–9</span>
+              <span class="lc-hero-ll-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="{% url 'game:smart_learners' %}" class="lc-hero-ll-btn lc-hero-sl-btn" id="heroSmartLearnersBtn" aria-label="Smart Learners – Think Bigger. Solve Smarter. Learn More.">
+              <span class="lc-hero-ll-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-5.04Z"/>
+                  <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-5.04Z"/>
+                </svg>
+              </span>
+              <span class="lc-hero-ll-text">Smart Learners</span>
+              <span class="lc-hero-ll-pill is-sl">Ages 9–12</span>
+              <span class="lc-hero-ll-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="{% url 'game:table_world' %}" class="lc-hero-ll-btn lc-hero-tw-btn" id="heroTableWorldBtn" aria-label="Table World – Play, Sing and Remember Maths Tables – Ages 5–12">
+              <span class="lc-hero-ll-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <circle cx="12" cy="12" r="9.5" stroke-width="2"/>
+                </svg>
+              </span>
+              <span class="lc-hero-ll-text">Table World</span>
+              <span class="lc-hero-ll-pill is-tw">Ages 5–12</span>
+              <span class="lc-hero-ll-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lc-join-card">
+          <label for="joinRoomCode" class="lc-join-label">Student? Enter your 6-digit code</label>
+          <div class="lc-join-row">
+            <input
+              type="text"
+              id="joinRoomCode"
+              class="lc-code-input"
+              placeholder="123456"
+              maxlength="6"
+              autocomplete="off"
+              inputmode="text"
+              aria-describedby="joinError"
+            >
+            <button type="button" id="joinTeamBtn" class="lc-btn-gold">Join team</button>
+          </div>
+          <div id="joinError" class="lc-join-error" role="alert"></div>
+        </div>
+      </div>
+
+      <!-- Tug-of-War Rope Illustration -->
+      <div class="lc-rope-stage" aria-hidden="true">
+        <svg class="lc-rope-svg" viewBox="0 0 1100 96" fill="none">
+          <defs>
+            <pattern id="ropeStripes" width="22" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+              <rect width="22" height="12" fill="#e2a856"/>
+              <rect width="10" height="12" fill="#b97b2c"/>
+            </pattern>
+          </defs>
+          <g class="lc-rope-sway">
+            <!-- Rope line -->
+            <rect x="78" y="42" width="944" height="12" rx="6" fill="url(#ropeStripes)"/>
+            <!-- Center Gold Flag Marker -->
+            <rect x="543" y="18" width="14" height="60" rx="4" fill="#fbc42f"/>
+            <!-- Left Coral-Red Smiley -->
+            <g transform="translate(50,48)">
+              <circle cx="0" cy="0" r="38" fill="#ff6b6b"/>
+              <circle cx="-13" cy="-8" r="5" fill="#0f1c38"/>
+              <circle cx="13" cy="-8" r="5" fill="#0f1c38"/>
+              <path d="M-16 8c5 11 27 11 32 0" stroke="#0f1c38" stroke-width="4.5" stroke-linecap="round"/>
+            </g>
+            <!-- Right Sky-Blue Smiley -->
+            <g transform="translate(1050,48)">
+              <circle cx="0" cy="0" r="38" fill="#4a95f7"/>
+              <circle cx="-13" cy="-8" r="5" fill="#0f1c38"/>
+              <circle cx="13" cy="-8" r="5" fill="#0f1c38"/>
+              <path d="M-16 8c5 11 27 11 32 0" stroke="#0f1c38" stroke-width="4.5" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Curved Green Grass Hill -->
+    <div class="lc-grass-curve" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <rect x="0" y="0" width="1440" height="44" fill="#b6e4fe"/>
+        <path d="M0 10 Q 720 34 1440 10 L 1440 44 L 0 44 Z" fill="#fffdf5"/>
+        <path d="M0 0 Q 720 34 1440 0 L 1440 16 Q 720 50 0 16 Z" fill="#70dc67"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Main Interactive Sections -->
+  <main class="lc-main">
+    <!-- Games Section (Upper) -->
+    <section id="more-games" class="lc-games-section" aria-labelledby="more-games-heading">
+      <h2 id="more-games-heading" class="lc-section-title">Games</h2>
+
+      <!-- Responsive Search & Category Filter Bar -->
+      <div class="kp-filter-bar" role="search" aria-label="Filter games">
+        <div class="kp-search-wrap">
+          <span class="kp-search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="kpGameSearch" class="kp-search-input" placeholder="Search games (maths, spelling, quiz...)" aria-label="Search games">
+        </div>
+        <div class="kp-cat-chips" role="group" aria-label="Game categories">
+          <button type="button" class="kp-cat-chip is-active" data-kp-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="kp-cat-chip" data-kp-cat="maths" aria-pressed="false">Maths</button>
+          <button type="button" class="kp-cat-chip" data-kp-cat="english" aria-pressed="false">English</button>
+          <button type="button" class="kp-cat-chip" data-kp-cat="brain" aria-pressed="false">Brain &amp; Creative</button>
+          <button type="button" class="kp-cat-chip" data-kp-cat="team" aria-pressed="false">Team Games</button>
+          <button type="button" class="kp-cat-chip" data-kp-cat="ages" aria-pressed="false">Age Hubs</button>
+        </div>
+      </div>
+
+      <!-- Classroom battle (promoted above grid) -->
+      <button type="button" class="lc-mode-card is-classroom selected kp-cb-feature" data-mode="classroom_battle" data-game-cat="maths team" id="card_classroom_battle" aria-pressed="true">
+        <span class="lc-selected-badge" aria-hidden="true">Opening...</span>
+        <div class="lc-mode-icon red" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </div>
+        <div class="lc-mode-body">
+          <h3 class="lc-mode-title">Classroom battle</h3>
+          <p class="lc-mode-desc">Two teams, one smartboard, two keypads. Click to jump straight into a match!</p>
+        </div>
+      </button>
+
+      <div class="lc-modes-grid lc-games-grid-8">
+        <!-- Featured Table World Card -->
+        <div class="kp-tw-feature" id="card_table_world" role="region" aria-labelledby="twFeatureTitle">
+          <div class="kp-tw-feature-left">
+            <div class="kp-tw-emblem" aria-hidden="true">🧮</div>
+            <div class="kp-tw-copy">
+              <div class="kp-tw-badges">
+                <span class="kp-tw-pill">NEW</span>
+                <span class="kp-tw-pill is-age">Ages 5–12</span>
+                <span class="kp-tw-pill is-world">20 Magical Worlds</span>
+              </div>
+              <h3 id="twFeatureTitle" class="kp-tw-title">Table World</h3>
+              <p class="kp-tw-tagline">Don’t Just Memorize. Play, Sing and Remember!</p>
+              <p class="kp-tw-desc">
+                Explore 20 colourful multiplication table worlds with animated tables, English &amp; Hindi sing-along beats, Table Staircase, Magical Train, Memory Magic, Build Your Table, Boss Challenge &amp; Learning Passport!
+              </p>
+            </div>
+          </div>
+          <div class="kp-tw-actions">
+            <a href="{% url 'game:table_world' %}?mode=learn" class="kp-tw-btn is-learn">📖 Learn Tables</a>
+            <a href="{% url 'game:table_world' %}?mode=sing" class="kp-tw-btn is-sing">🎵 Sing Along</a>
+            <a href="{% url 'game:table_world' %}?mode=practice" class="kp-tw-btn is-practice">🎮 Play &amp; Practice</a>
+          </div>
+        </div>
+
+        <!-- Practice and learn -->
+        <a href="{% url 'game:practice' %}" class="lc-mode-card is-practice" data-game-cat="maths">
+          <div class="lc-mode-icon blue" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff">
+              <path d="M12 3l2.6 5.4 6 .8-4.3 4.2 1 5.9L12 16.5l-5.3 2.8 1-5.9-4.3-4.2 6-.8z"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Practice and learn</h3>
+            <p class="lc-mode-desc">No pressure, step-by-step explanations.</p>
+          </div>
+        </a>
+
+        <!-- Spelling race -->
+        <a href="{% url 'game:missing_letters' %}" class="lc-mode-card is-spelling" data-game-cat="english team" title="Missing Letters Spelling Race">
+          <div class="lc-mode-icon peach-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19h16"/>
+              <path d="M6.5 15L12 4l5.5 11"/>
+              <line x1="8.3" y1="11.5" x2="15.7" y2="11.5"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Spelling race</h3>
+            <p class="lc-mode-desc">Rabbit vs tortoise spelling sprint.</p>
+          </div>
+        </a>
+
+        <!-- Coloring studio -->
+        <a href="{% url 'game:coloring_studio' %}" class="lc-mode-card is-coloring" data-game-cat="brain" title="Magic Coloring Studio" aria-label="Magic Coloring Studio">
+          <div class="lc-mode-icon pink-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22a1 1 0 0 1-1-1v-3a2 2 0 0 0-2-2H6a4 4 0 0 1 0-8h2a4 4 0 0 1 4-4 8 8 0 0 1 8 8 4 4 0 0 1-4 4h-1a2 2 0 0 0-2 2v3a1 1 0 0 1-1 1z"/>
+              <circle cx="8.5" cy="12" r="1.2" fill="#ffffff" stroke="none"/>
+              <circle cx="12" cy="9.5" r="1.2" fill="#ffffff" stroke="none"/>
+              <circle cx="15.5" cy="11.5" r="1.2" fill="#ffffff" stroke="none"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Coloring studio</h3>
+            <p class="lc-mode-desc">Draw, paint, and fill fun pages.</p>
+          </div>
+        </a>
+
+        <!-- Memory match -->
+        <a href="{% url 'game:memory_match' %}" class="lc-mode-card is-memory" data-game-cat="brain" title="Memory Match" aria-label="Memory Match">
+          <div class="lc-mode-icon indigo-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="7" height="9" rx="2"/>
+              <rect x="13" y="11" width="7" height="9" rx="2"/>
+              <path d="M15 4l1.2 2.4 2.6.4-1.9 1.8.4 2.6"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Memory match</h3>
+            <p class="lc-mode-desc">Flip, remember, match and win!</p>
+          </div>
+        </a>
+
+        <!-- Higher or lower -->
+        <a href="{% url 'game:higher_or_lower' %}" class="lc-mode-card is-hilow" data-game-cat="maths brain" title="Higher or Lower" aria-label="Higher or Lower">
+          <div class="lc-mode-icon emerald-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 17V7"/>
+              <polyline points="4.5 10.5 8 7 11.5 10.5"/>
+              <path d="M16 7v10"/>
+              <polyline points="12.5 13.5 16 17 19.5 13.5"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Higher or lower</h3>
+            <p class="lc-mode-desc">Predict the next number &amp; build streaks!</p>
+          </div>
+        </a>
+
+        <!-- Whack-a-number -->
+        <a href="{% url 'game:whack_a_number' %}" class="lc-mode-card is-whack" data-game-cat="maths brain" title="Whack-a-Number" aria-label="Whack-a-Number">
+          <div class="lc-mode-icon amber-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 4l6 6-3 3-6-6 3-3z"/>
+              <path d="M11 7L4 14l3 3 7-7"/>
+              <line x1="4" y1="20" x2="20" y2="20"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Whack-a-number</h3>
+            <p class="lc-mode-desc">Spot it, tap it, smash your high score!</p>
+          </div>
+        </a>
+
+        <!-- Word scramble -->
+        <a href="{% url 'game:word_scramble' %}" class="lc-mode-card is-scramble" data-game-cat="english brain" title="Word Scramble" aria-label="Word Scramble">
+          <div class="lc-mode-icon fuchsia-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="8" height="8" rx="2"/>
+              <rect x="13" y="12" width="8" height="8" rx="2"/>
+              <path d="M14 6h5v5"/>
+              <path d="M10 18H5v-5"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Word scramble</h3>
+            <p class="lc-mode-desc">Unscramble your brain, discover the word!</p>
+          </div>
+        </a>
+
+        <!-- Coin collector -->
+        <a href="{% url 'game:coin_collector' %}" class="lc-mode-card is-coins" data-game-cat="maths" title="Coin Collector" aria-label="Coin Collector">
+          <div class="lc-mode-icon gold-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8"/>
+              <path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.6.8-2.6 2s.9 1.6 2.6 2c1.7.4 2.7.9 2.7 2.1s-1.2 2-2.8 2c-1.3 0-2.2-.5-2.7-1.3"/>
+              <line x1="12" y1="6.5" x2="12" y2="17.5"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Coin collector</h3>
+            <p class="lc-mode-desc">Tap coins, match the exact target &amp; unlock skins!</p>
+          </div>
+        </a>
+
+        <!-- Pizza fractions -->
+        <a href="{% url 'game:pizza_fractions' %}" class="lc-mode-card is-pizza" data-game-cat="maths" title="Pizza Fractions" aria-label="Pizza Fractions">
+          <div class="lc-mode-icon tomato-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3L4 19a15 15 0 0 0 16 0L12 3z"/>
+              <circle cx="11" cy="12" r="1.2" fill="#ffffff" stroke="none"/>
+              <circle cx="14" cy="15" r="1.2" fill="#ffffff" stroke="none"/>
+              <path d="M5.5 16.5a12 12 0 0 0 13 0"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Pizza fractions</h3>
+            <p class="lc-mode-desc">Slice, tap &amp; serve yummy fraction orders!</p>
+          </div>
+        </a>
+
+        <!-- Number catcher -->
+        <a href="{% url 'game:number_catcher' %}" class="lc-mode-card is-catcher" data-game-cat="maths brain" title="Number Catcher" aria-label="Number Catcher">
+          <div class="lc-mode-icon sky-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9.5" cy="14" r="5.5"/>
+              <circle cx="17" cy="7.5" r="3.5"/>
+              <path d="M7.5 12a2.5 2.5 0 0 1 2.2-1.2" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Number catcher</h3>
+            <p class="lc-mode-desc">Pop falling bubbles to hit the target number!</p>
+          </div>
+        </a>
+
+        <!-- Little Learners (Ages 2–5) -->
+        <a href="{% url 'game:little_learners' %}" class="lc-mode-card is-little-learners" data-game-cat="ages english maths" id="card_little_learners" title="Little Learners (Ages 2–5)" aria-label="Little Learners – Fun Learning for Ages 2–5">
+          <span class="lc-age-pill" aria-hidden="true">Ages 2–5</span>
+          <div class="lc-mode-icon sunshine-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="5.5" fill="#fffdf5" stroke="#0f1c38" stroke-width="2"/>
+              <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"/>
+              <circle cx="10.2" cy="11.3" r="0.9" fill="#0f1c38"/>
+              <circle cx="13.8" cy="11.3" r="0.9" fill="#0f1c38"/>
+              <path d="M10 13.7c.9 1.1 3.1 1.1 4 0" stroke="#0f1c38" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Little Learners</h3>
+            <p class="lc-mode-desc">Fun Learning for Ages 2–5</p>
+          </div>
+        </a>
+
+        <!-- Junior Learners (Ages 6–9) -->
+        <a href="{% url 'game:junior_learners' %}" class="lc-mode-card is-junior-learners" data-game-cat="ages maths english brain" id="card_junior_learners" title="Junior Learners – Ages 6–9" aria-label="Junior Learners – Think, Learn & Play – Ages 6–9">
+          <span class="lc-age-pill is-jl" aria-hidden="true">Ages 6–9</span>
+          <div class="lc-mode-icon rocket-icon" aria-hidden="true">
+            <svg width="27" height="27" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5L15 8.6L21.7 9.5L16.8 14.2L18 20.8L12 17.6L6 20.8L7.2 14.2L2.3 9.5L9 8.6L12 2.5Z" fill="#fde047" stroke="#0f1c38" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="10" cy="11.6" r="0.9" fill="#0f1c38"/>
+              <circle cx="14" cy="11.6" r="0.9" fill="#0f1c38"/>
+              <path d="M10.2 13.8c.7.9 2.9.9 3.6 0" stroke="#0f1c38" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Junior Learners</h3>
+            <p class="lc-mode-desc">Think, Learn &amp; Play – Ages 6–9</p>
+          </div>
+        </a>
+
+        <!-- Smart Learners (Ages 9–12) -->
+        <a href="{% url 'game:smart_learners' %}" class="lc-mode-card is-smart-learners" data-game-cat="ages maths english brain" id="card_smart_learners" title="Smart Learners – Ages 9–12" aria-label="Smart Learners – Think Bigger. Solve Smarter. Learn More.">
+          <span class="lc-age-pill is-sl" aria-hidden="true">Ages 9–12</span>
+          <div class="lc-mode-icon smart-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l2.4 5 5.6.8-4 3.9 1 5.6L12 14.6 7 17.3l1-5.6-4-3.9 5.6-.8z"/>
+              <path d="M5 21h14" stroke-width="2.4"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Smart Learners</h3>
+            <p class="lc-mode-desc">Think Bigger. Solve Smarter. Learn More.</p>
+          </div>
+        </a>
+
+        <!-- GK Team Battle (Ages 2–12) -->
+        <a href="{% url 'game:gk_team_battle' %}" class="lc-mode-card is-gk-battle" data-game-cat="team brain" id="card_gk_team_battle" title="GK Team Battle – Two-Team General Knowledge Challenge" aria-label="GK Team Battle – Two-Team Quiz for Ages 2–12">
+          <span class="lc-age-pill is-gk" aria-hidden="true">2 Teams</span>
+          <div class="lc-mode-icon gk-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18"/>
+              <path d="M12 3a13 13 0 0 1 0 18"/>
+              <path d="M12 3a13 13 0 0 0 0 18"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">GK Team Battle</h3>
+            <p class="lc-mode-desc">Red vs Blue quiz battle for ages 2–12!</p>
+          </div>
+        </a>
+        <p id="kpNoGamesMsg" class="kp-no-games" hidden>No games matched your search. Try another word or tap “All”!</p>
+      </div>
+    </section>
+
+    <!-- Pick a Way to Play -->
+    <section class="lc-more-section" aria-labelledby="pick-mode-heading">
+      <h2 id="pick-mode-heading" class="lc-section-title">Pick a way to play</h2>
+
+      <div class="lc-modes-grid">
+        <!-- Team relay -->
+        <button type="button" class="lc-mode-card is-relay" data-mode="team_relay" id="card_team_relay" aria-pressed="false">
+          <span class="lc-selected-badge" aria-hidden="true">Opening...</span>
+          <div class="lc-mode-icon green" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 9h14l-3.5-3.5"/>
+              <path d="M20 15H6l3.5 3.5"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Team relay</h3>
+            <p class="lc-mode-desc">Students take turns. Tracks each player.</p>
+          </div>
+        </button>
+
+        <!-- Team vs computer -->
+        <button type="button" class="lc-mode-card is-computer" data-mode="vs_computer" id="card_vs_computer" aria-pressed="false">
+          <span class="lc-selected-badge" aria-hidden="true">Opening...</span>
+          <div class="lc-mode-icon purple" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="4" x2="12" y2="7"/>
+              <circle cx="12" cy="3.5" r="1" fill="#ffffff"/>
+              <rect x="5" y="7" width="14" height="11" rx="3" fill="#ffffff" stroke="none"/>
+              <circle cx="9.5" cy="12.5" r="1.6" fill="#7b4fe8" stroke="none"/>
+              <circle cx="14.5" cy="12.5" r="1.6" fill="#7b4fe8" stroke="none"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Team vs computer</h3>
+            <p class="lc-mode-desc">The class takes on a math bot, 4 levels.</p>
+          </div>
+        </button>
+
+        <!-- Individual challenge -->
+        <button type="button" class="lc-mode-card is-individual" data-mode="individual" id="card_individual" aria-pressed="false">
+          <span class="lc-selected-badge" aria-hidden="true">Opening...</span>
+          <div class="lc-mode-icon orange" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="9" y1="3" x2="15" y2="3"/>
+              <line x1="12" y1="3" x2="12" y2="6"/>
+              <circle cx="12" cy="13.5" r="7"/>
+              <polyline points="12 10 12 13.5 14.5 15"/>
+            </svg>
+          </div>
+          <div class="lc-mode-body">
+            <h3 class="lc-mode-title">Individual challenge</h3>
+            <p class="lc-mode-desc">One player against the clock.</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Match Configuration Bar -->
+      <div class="lc-config-bar" id="quickConfigBox">
+        <div class="lc-field">
+          <label for="configCategory" class="lc-field-label">Math topic</label>
+          <select id="configCategory" class="lc-select">
+            {% for cat_id, cat_name, icon in categories %}
+              <option value="{{ cat_id }}">
+                {% if cat_id == 'addition' %}Addition
+                {% elif cat_id == 'subtraction' %}Subtraction
+                {% elif cat_id == 'multiplication' %}Multiplication
+                {% elif cat_id == 'division' %}Division
+                {% elif cat_id == 'mixed' %}Mixed operations
+                {% elif cat_id == 'algebra' %}Basic algebra
+                {% elif cat_id == 'percentages' %}Percentages
+                {% else %}{{ cat_name }}{% endif %}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="lc-field lc-field-level">
+          <label for="configDifficulty" class="lc-field-label">Level</label>
+          <select id="configDifficulty" class="lc-select">
+            {% for diff_id, diff_name in difficulties %}
+              <option value="{{ diff_id }}" {% if diff_id == 'easy' %}selected{% endif %}>
+                {% if diff_id == 'beginner' %}Grade 1, single digits (1–9)
+                {% elif diff_id == 'easy' %}Grade 2, numbers up to 20
+                {% elif diff_id == 'medium' %}Grade 3, up to 35 &amp; 2–5× tables
+                {% elif diff_id == 'hard' %}Grade 4–5, up to 60 &amp; full tables
+                {% elif diff_id == 'advanced' %}Grade 6+, advanced challenge
+                {% else %}{{ diff_name }}{% endif %}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="lc-field">
+          <label for="configDuration" class="lc-field-label">Match length</label>
+          <select id="configDuration" class="lc-select">
+            <option value="60">60 seconds</option>
+            <option value="90" selected>90 seconds</option>
+            <option value="120">2 minutes</option>
+            <option value="180">3 minutes</option>
+            <option value="0">Unlimited</option>
+          </select>
+        </div>
+
+        <div class="lc-field" id="aiDiffGroup">
+          <label for="configAiDiff" class="lc-field-label">Bot level</label>
+          <select id="configAiDiff" class="lc-select">
+            <option value="easy">Gentle bot</option>
+            <option value="medium" selected>Classmate bot</option>
+            <option value="hard">Champion bot</option>
+            <option value="beast">Supercomputer bot</option>
+          </select>
+        </div>
+
+        <div class="lc-config-action">
+          <button type="button" id="startMatchBtn" class="lc-btn-gold lc-start-btn">Start match</button>
+        </div>
+        <div id="startError" class="lc-join-error lc-start-error" role="alert"></div>
+        <p id="kpNoGamesMsg" class="kp-no-games" hidden>No games matched your search. Try another word or tap “All”!</p>
+      </div>
+    </section>
+  </main>
+
+  {% include "game/partials/site_footer.html" with show_info_modal_triggers=True %}
+
+  <!-- Footer Info Modal (About Us / Child Safety / How to Play) -->
+  <div id="lcInfoModal" class="lc-info-modal" hidden>
+    <div class="lc-info-dialog" role="dialog" aria-modal="true" aria-labelledby="lcInfoTitle">
+      <button type="button" id="lcInfoClose" class="lc-info-close" aria-label="Close">✕</button>
+      <h2 id="lcInfoTitle" class="lc-info-title">About Us</h2>
+      <div id="lcInfoBody" class="lc-info-body"></div>
+      <div class="lc-info-actions">
+        <button type="button" id="lcInfoOk" class="lc-btn-gold">Got it!</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/responsive_nav.js' %}?v=20261228_1" defer></script>
+<script>
+  let selectedMode = 'classroom_battle';
+  let isStartingMatch = false;
+
+  const modeLabels = {
+    classroom_battle: 'Classroom battle',
+    team_relay: 'Team relay',
+    vs_computer: 'Team vs computer',
+    individual: 'Individual challenge',
+  };
+
+  const topicPreviews = {
+    addition: ['2 + 3 = ?', '6 + 4 = ?', '7 + 5 = ?'],
+    subtraction: ['9 − 4 = ?', '12 − 5 = ?', '8 − 3 = ?'],
+    multiplication: ['3 × 4 = ?', '5 × 2 = ?', '6 × 3 = ?'],
+    division: ['12 ÷ 3 = ?', '8 ÷ 2 = ?', '15 ÷ 5 = ?'],
+    mixed: ['4 + 2 × 3 = ?', '10 − 3 + 2 = ?', '6 + 6 ÷ 2 = ?'],
+    fractions: ['1/2 + 1/2 = ?', '3/4 − 1/4 = ?', '1/3 + 1/3 = ?'],
+    decimals: ['0.5 + 0.5 = ?', '1.2 + 0.8 = ?', '2.5 − 0.5 = ?'],
+    percentages: ['50% of 10 = ?', '10% of 30 = ?', '25% of 8 = ?'],
+    algebra: ['x + 3 = 7', 'x − 2 = 5', '2x = 8'],
+    mental_math: ['9 + 9 = ?', '15 − 6 = ?', '4 × 5 = ?'],
+  };
+  let previewIndex = 0;
+
+  function playTapFeedback() {
+    try {
+      if (window.soundEngine && window.soundEngine.enabled) {
+        window.soundEngine.playKeyTap();
+      }
+    } catch (e) {}
+  }
+
+  function selectMode(mode, shouldPulse = false) {
+    selectedMode = mode;
+    document.querySelectorAll('.lc-mode-card[data-mode]').forEach(c => {
+      const isActive = c.dataset.mode === mode;
+      c.classList.toggle('selected', isActive);
+      c.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
+    const startBtn = document.getElementById('startMatchBtn');
+    if (startBtn) {
+      const label = modeLabels[mode] || 'match';
+      startBtn.setAttribute('aria-label', `Start ${label}`);
+    }
+
+    const configBox = document.getElementById('quickConfigBox');
+    if (shouldPulse && configBox) {
+      configBox.classList.remove('lc-config-pulse');
+      void configBox.offsetWidth;
+      configBox.classList.add('lc-config-pulse');
+    }
+  }
+
+  function updatePreviewForTopic() {
+    previewIndex = 0;
+    const eqEl = document.getElementById('previewEquation');
+    if (!eqEl) return;
+    const cat = document.getElementById('configCategory').value;
+    const samples = topicPreviews[cat] || topicPreviews.addition;
+    eqEl.textContent = samples[0];
+  }
+
+  function cyclePreviewEquation() {
+    const eqEl = document.getElementById('previewEquation');
+    if (!eqEl) return;
+    const cat = document.getElementById('configCategory').value;
+    const samples = topicPreviews[cat] || topicPreviews.addition;
+    previewIndex = (previewIndex + 1) % samples.length;
+    eqEl.textContent = samples[previewIndex];
+    playTapFeedback();
+  }
+
+  function syncSoundLabel() {
+    const btn = document.getElementById('soundToggleBtn');
+    if (!btn || !window.soundEngine) return;
+    btn.textContent = window.soundEngine.enabled ? 'Sound on' : 'Sound off';
+    btn.setAttribute('aria-pressed', window.soundEngine.enabled ? 'true' : 'false');
+  }
+
+  function toggleAudio() {
+    if (!window.soundEngine) return;
+    window.soundEngine.toggle();
+    syncSoundLabel();
+    if (window.soundEngine.enabled) {
+      playTapFeedback();
+    }
+  }
+
+  function joinByCode() {
+    const input = document.getElementById('joinRoomCode');
+    const err = document.getElementById('joinError');
+    const code = input.value.trim().toUpperCase();
+
+    if (code.length < 4) {
+      err.textContent = 'Please enter a valid room code (e.g. KP8420).';
+      err.classList.add('visible');
+      input.focus();
+      return;
+    }
+
+    err.classList.remove('visible');
+    window.location.href = `/join/${encodeURIComponent(code)}/`;
+  }
+
+  function quickLaunchGame() {
+    startConfiguredMatch();
+  }
+
+  async function startConfiguredMatch(modeOverride) {
+    if (isStartingMatch) return;
+    isStartingMatch = true;
+
+    const modeToStart = (typeof modeOverride === 'string' && modeOverride) ? modeOverride : selectedMode;
+    selectMode(modeToStart, false);
+
+    const btn = document.getElementById('startMatchBtn');
+    const err = document.getElementById('startError');
+    const activeCard = document.getElementById(`card_${modeToStart}`);
+    const modeCards = document.querySelectorAll('.lc-mode-card[data-mode]');
+    const category = document.getElementById('configCategory').value;
+    const difficulty = document.getElementById('configDifficulty').value;
+    const duration = document.getElementById('configDuration').value;
+    const aiDiff = document.getElementById('configAiDiff').value;
+
+    if (err) {
+      err.textContent = '';
+      err.classList.remove('visible');
+    }
+
+    const originalText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Starting...';
+    modeCards.forEach(c => { c.disabled = true; });
+    if (activeCard) activeCard.classList.add('is-launching');
+    playTapFeedback();
+
+    try {
+      const qs = new URLSearchParams({
+        mode: modeToStart,
+        category: category,
+        difficulty: difficulty,
+        duration: duration,
+        ai_difficulty: aiDiff,
+        blue: 'Blue Titans',
+        red: modeToStart === 'vs_computer' ? 'AI Robot 🤖' : 'Red Dragons',
+      });
+      // On static hosting (e.g. Vercel), launch client-side arena immediately with zero API errors
+      if (window.location.hostname !== '127.0.0.1' && window.location.hostname !== 'localhost') {
+        window.location.href = `/smartboard/?${qs.toString()}`;
+        return;
+      }
+      const res = await fetch('/api/rooms/create/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: modeToStart,
+          category: category,
+          difficulty: difficulty,
+          duration: duration,
+          ai_difficulty: aiDiff,
+          blue_team_name: 'Blue Titans',
+          red_team_name: modeToStart === 'vs_computer' ? 'AI Robot 🤖' : 'Red Dragons',
+        })
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      if (data.success && data.redirect_url) {
+        window.location.href = data.redirect_url;
+        return;
+      }
+      throw new Error('Invalid response');
+    } catch (e) {
+      const qs = new URLSearchParams({
+        mode: modeToStart,
+        category: category,
+        difficulty: difficulty,
+        duration: duration,
+        ai_difficulty: aiDiff,
+        blue: 'Blue Titans',
+        red: modeToStart === 'vs_computer' ? 'AI Robot 🤖' : 'Red Dragons',
+      });
+      window.location.href = `/smartboard/?${qs.toString()}`;
+      return;
+    }
+  }
+
+  // Expose handlers globally for compatibility
+  window.selectMode = selectMode;
+  window.updatePreviewForTopic = updatePreviewForTopic;
+  window.cyclePreviewEquation = cyclePreviewEquation;
+  window.toggleAudio = toggleAudio;
+  window.joinByCode = joinByCode;
+  window.quickLaunchGame = quickLaunchGame;
+  window.startConfiguredMatch = startConfiguredMatch;
+
+  // Bind all landing page interactions via event listeners
+  function initLandingPage() {
+    syncSoundLabel();
+    updatePreviewForTopic();
+    selectMode(selectedMode, false);
+
+    const soundBtn = document.getElementById('soundToggleBtn');
+    if (soundBtn) soundBtn.addEventListener('click', toggleAudio);
+
+    const joinBtn = document.getElementById('joinTeamBtn');
+    if (joinBtn) joinBtn.addEventListener('click', joinByCode);
+
+    const joinInput = document.getElementById('joinRoomCode');
+    if (joinInput) {
+      joinInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') joinByCode();
+      });
+      joinInput.addEventListener('input', function () {
+        document.getElementById('joinError').classList.remove('visible');
+      });
+    }
+
+    document.querySelectorAll('.lc-mode-card[data-mode]').forEach(card => {
+      card.addEventListener('click', function () {
+        startConfiguredMatch(card.dataset.mode);
+      });
+    });
+
+    const previewBtn = document.getElementById('previewCardBtn');
+    if (previewBtn) previewBtn.addEventListener('click', cyclePreviewEquation);
+
+    const catSelect = document.getElementById('configCategory');
+    if (catSelect) catSelect.addEventListener('change', updatePreviewForTopic);
+
+    const startBtn = document.getElementById('startMatchBtn');
+    if (startBtn) startBtn.addEventListener('click', startConfiguredMatch);
+
+    // Footer info modal content
+    const infoContent = {
+      about: {
+        title: 'About KiddoPlay',
+        html: '<p><strong>KiddoPlay – Play. Learn. Grow.</strong> We build colourful, interactive, and safe learning games for children aged <strong>2 to 12</strong> at <strong>KiddoPlay.in</strong>. Whether on a classroom smartboard, tablet, or family computer, every activity is designed to turn practice into playful discovery.</p><ul><li><strong>Little Learners (2–5):</strong> ABCs, 123s, phonics, animals, shapes, colours, and gentle toddler mini-games with natural voice clips.</li><li><strong>Junior Learners (6–9):</strong> Maths, English, Science, GK, Logic &amp; Computer games across 3 difficulty levels.</li><li><strong>Smart Learners (9–12):</strong> Algebra, Sudoku, Code Breaker, Binary Lab, Algorithms &amp; Brain Battles.</li><li><strong>Team Battles:</strong> Classroom Battle, Spelling Race &amp; GK Team Battle for friendly classroom fun!</li></ul>'
+      },
+      safety: {
+        title: 'Child Safety & Privacy',
+        html: '<p>Your child&rsquo;s safety comes first across every age section and game:</p><ul><li><strong>No ads or tracking:</strong> Zero behavioural advertising or third-party ad trackers.</li><li><strong>No public chat:</strong> No open messaging, forums, or social feeds.</li><li><strong>No personal data collection:</strong> Kids never need to enter emails, phone numbers, or accounts.</li><li><strong>Local-only progress:</strong> Stars, badges, and sound settings are stored only inside your browser&rsquo;s localStorage.</li><li><strong>Parent-gated controls:</strong> Sound, hints, and progress resets sit behind a grown-up check in the learning hubs.</li></ul>'
+      },
+      howto: {
+        title: 'How to Play',
+        html: '<ul><li><strong>Pick an age hub:</strong> Choose Little (2–5), Junior (6–9), or Smart Learners (9–12) right from the top banner or Games grid.</li><li><strong>Play solo games:</strong> Click any game like Coloring Studio, Memory Match, Pizza Fractions, or Number Catcher to start immediately.</li><li><strong>Play in teams:</strong> Launch Classroom Battle, Spelling Race, or GK Team Battle for fun Red vs Blue competitions.</li><li><strong>Sound controls:</strong> Use the <em>Sound on/off</em> button in the top navigation bar at any time.</li></ul>'
+      }
+    };
+    const infoModal = document.getElementById('lcInfoModal');
+    const infoTitle = document.getElementById('lcInfoTitle');
+    const infoBody = document.getElementById('lcInfoBody');
+    const closeInfo = () => { if (infoModal) infoModal.hidden = true; };
+    document.querySelectorAll('[data-info-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const entry = infoContent[btn.getAttribute('data-info-modal')];
+        if (!entry || !infoModal) return;
+        infoTitle.textContent = entry.title;
+        infoBody.innerHTML = entry.html;
+        infoModal.hidden = false;
+        playTapFeedback();
+      });
+    });
+    const closeBtn = document.getElementById('lcInfoClose');
+    const okBtn = document.getElementById('lcInfoOk');
+    if (closeBtn) closeBtn.addEventListener('click', closeInfo);
+    if (okBtn) okBtn.addEventListener('click', closeInfo);
+    if (infoModal) infoModal.addEventListener('click', (e) => { if (e.target === infoModal) closeInfo(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeInfo(); });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLandingPage);
+  } else {
+    initLandingPage();
+  }
+</script>
+{% endblock %}

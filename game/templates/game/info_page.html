@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block meta_description %}{{ meta_description }}{% endblock %}
+{% block meta_keywords %}{{ meta_keywords }}{% endblock %}
+{% block canonical_url %}{{ canonical_url }}{% endblock %}
+{% block og_title %}{{ page_title }}{% endblock %}
+{% block og_description %}{{ meta_description }}{% endblock %}
+{% block og_url %}{{ canonical_url }}{% endblock %}
+{% block twitter_title %}{{ page_title }}{% endblock %}
+{% block twitter_description %}{{ meta_description }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/landing.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/site_footer.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/info_pages.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
+{% endblock %}
+
+{% block content %}
+<div class="lc-page kp-info-page">
+  <header class="lc-header" id="top">
+    <a href="{% url 'game:index' %}" class="lc-brand" aria-label="KiddoPlay – Play. Learn. Grow. Home">
+      <img src="{% static 'images/kiddoplay-logo.svg' %}?v=20261228_1" alt="KiddoPlay" class="lc-logo-img" width="210" height="48">
+    </a>
+
+    <button type="button" class="kp-nav-toggle" data-kp-nav-toggle aria-expanded="false" aria-controls="kpInfoNav" aria-label="Toggle navigation menu">
+      <span class="kp-hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+
+    <nav class="lc-nav" id="kpInfoNav" aria-label="Primary navigation">
+      <a href="{% url 'game:index' %}" class="lc-nav-link">Home</a>
+      <a href="{% url 'game:index' %}#more-games" class="lc-nav-link">Games</a>
+      <a href="{% url 'game:table_world' %}" class="lc-nav-link">Table World</a>
+      <a href="{% url 'game:parents' %}" class="lc-nav-link"{% if page_slug == "parents" %} aria-current="page"{% endif %}>Parents &amp; Teachers</a>
+      <a href="{% url 'game:faq' %}" class="lc-nav-link"{% if page_slug == "faq" %} aria-current="page"{% endif %}>FAQs</a>
+      <a href="{% url 'game:about' %}" class="lc-nav-link"{% if page_slug == "about" %} aria-current="page"{% endif %}>About</a>
+      <a href="{% url 'game:teacher' %}" class="lc-nav-link">Teacher panel</a>
+    </nav>
+  </header>
+
+  <section class="kp-info-hero" aria-labelledby="page-heading">
+    <!-- Subtle decorative educational illustrations -->
+    <div class="kp-hero-decor" aria-hidden="true">
+      <svg class="kp-decor-item kp-decor-book" viewBox="0 0 64 64" fill="none">
+        <path d="M10 14c8-3 16-2 22 3 6-5 14-6 22-3v34c-8-3-16-2-22 3-6-5-14-6-22-3V14z" fill="#fffdf5" stroke="#0f1c38" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M32 17v34" stroke="#0f1c38" stroke-width="3" stroke-linecap="round"/>
+        <path d="M17 24h9M17 31h9M38 24h9M38 31h9" stroke="#4a95f7" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <svg class="kp-decor-item kp-decor-star-1" viewBox="0 0 32 32" fill="#fbc42f">
+        <path d="M16 2l4.2 8.7 9.6 1.3-7 6.7 1.7 9.5-8.5-4.6-8.5 4.6 1.7-9.5-7-6.7 9.6-1.3z"/>
+      </svg>
+      <svg class="kp-decor-item kp-decor-bulb" viewBox="0 0 64 64" fill="none">
+        <path d="M32 10c-10 0-18 8-18 18 0 6.8 3.6 12.1 8.6 15.6 1.4 1 2.4 2.6 2.6 4.4h13.6c.2-1.8 1.2-3.4 2.6-4.4 5-3.5 8.6-8.8 8.6-15.6 0-10-8-18-18-18z" fill="#ffe066" stroke="#0f1c38" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="24" y="48" width="16" height="6" rx="3" fill="#cbd5e1" stroke="#0f1c38" stroke-width="2.6"/>
+        <path d="M27 30l4 4 7-8" stroke="#b81d62" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <svg class="kp-decor-item kp-decor-star-2" viewBox="0 0 32 32" fill="#f472b6">
+        <path d="M16 2l4.2 8.7 9.6 1.3-7 6.7 1.7 9.5-8.5-4.6-8.5 4.6 1.7-9.5-7-6.7 9.6-1.3z"/>
+      </svg>
+      <svg class="kp-decor-item kp-decor-pencil" viewBox="0 0 64 64" fill="none">
+        <path d="M14 50l4-16L42 10l12 12-24 24-16 4z" fill="#ff9f43" stroke="#0f1c38" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M37 15l12 12" stroke="#0f1c38" stroke-width="3"/>
+        <path d="M18 34l12 12" stroke="#0f1c38" stroke-width="3"/>
+        <path d="M14 50l8-2-6-6-2 8z" fill="#fffdf5" stroke="#0f1c38" stroke-width="2.4" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="kp-hero-content">
+      {% if hero_eyebrow %}
+        <span class="kp-hero-eyebrow">{{ hero_eyebrow }}</span>
+      {% endif %}
+      <h1 id="page-heading" class="kp-info-hero-title">{{ hero_title }}</h1>
+      <p class="kp-info-hero-sub">{{ hero_subtitle }}</p>
+      {% if last_updated %}
+        <p class="kp-info-meta">Last updated: {{ last_updated }} &bull; Official site: <a href="{{ SITE_URL }}">{{ SITE_DOMAIN }}</a></p>
+      {% endif %}
+    </div>
+
+    <div class="lc-grass-curve" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <rect x="0" y="0" width="1440" height="44" fill="#b6e4fe"/>
+        <path d="M0 10 Q 720 34 1440 10 L 1440 44 L 0 44 Z" fill="#fffdf5"/>
+        <path d="M0 0 Q 720 34 1440 0 L 1440 16 Q 720 50 0 16 Z" fill="#70dc67"/>
+      </svg>
+    </div>
+  </section>
+
+  <main class="kp-info-main">
+    <nav class="kp-breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'game:index' %}">Home</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">{{ hero_title }}</span>
+    </nav>
+
+    <article class="kp-info-card">
+      {% include page_template %}
+
+      <div class="kp-info-actions">
+        <a href="{% url 'game:index' %}" class="kp-info-btn">🏠 Back to KiddoPlay Home</a>
+        <a href="{% url 'game:index' %}#more-games" class="kp-info-btn secondary">🎮 Explore All Games</a>
+      </div>
+    </article>
+  </main>
+
+  {% include "game/partials/site_footer.html" %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/responsive_nav.js' %}?v=20261228_1" defer></script>
+{% if page_slug == "faq" %}
+<script>
+  (function () {
+    const items = document.querySelectorAll('.kp-faq-trigger');
+    items.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        const panelId = btn.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (!panel) return;
+
+        btn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+        panel.hidden = isExpanded;
+        const item = btn.closest('.kp-faq-item');
+        if (item) item.classList.toggle('is-open', !isExpanded);
+      });
+    });
+
+    const expandAllBtn = document.getElementById('faqExpandAll');
+    const collapseAllBtn = document.getElementById('faqCollapseAll');
+    const setAll = (open) => {
+      items.forEach((btn) => {
+        const panelId = btn.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (panel) panel.hidden = !open;
+        const item = btn.closest('.kp-faq-item');
+        if (item) item.classList.toggle('is-open', open);
+      });
+    };
+    if (expandAllBtn) expandAllBtn.addEventListener('click', () => setAll(true));
+    if (collapseAllBtn) collapseAllBtn.addEventListener('click', () => setAll(false));
+  })();
+</script>
+{% endif %}
+{% endblock %}

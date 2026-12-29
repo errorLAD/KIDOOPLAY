@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Magic Coloring Studio – KiddoPlay | Kids Painting &amp; Coloring Book{% endblock %}
+{% block meta_description %}Draw, paint, sparkle, and fill 20+ fun colouring pages in Magic Coloring Studio on KiddoPlay. Free creative game for kids aged 2–12 at KiddoPlay.in.{% endblock %}
+{% block meta_keywords %}Magic Coloring Studio, kids coloring game, painting game for kids, KiddoPlay, free kids games, KiddoPlay.in{% endblock %}
+{% block og_title %}Magic Coloring Studio – KiddoPlay{% endblock %}
+{% block og_description %}Draw, paint, and fill fun colouring pages for kids on KiddoPlay.in.{% endblock %}
+
+{% block extra_head %}
+  {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
+  {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
+  {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/coloring_studio.css' %}?v=20261228_2">
+{% endblock %}
+
+{% block content %}
+<div class="cs-app-container">
+  <!-- ═════════════════════════════════════════════════════════════ -->
+  <!-- TOP NAVIGATION & STUDIO TOOLBAR                              -->
+  <!-- ═════════════════════════════════════════════════════════════ -->
+  <header class="cs-topbar">
+    <div class="cs-brand">
+      <span class="cs-brand-icon">🎨</span>
+      <div>
+        <h1 class="cs-brand-title">Magic Coloring Studio</h1>
+        <p class="cs-brand-sub">Paint, sparkle &amp; bring drawings to life!</p>
+      </div>
+    </div>
+
+    <!-- Center Navigation: Picture Chooser & Learning Mode -->
+    <div class="cs-nav-center">
+      <button type="button" class="cs-pill-btn primary" id="csChoosePicBtn">
+        <span>🖼️ Choose Picture (20+)</span>
+      </button>
+
+      <button type="button" class="cs-pill-btn active" id="csGuideToggleBtn" title="Toggle guided coloring hints">
+        <span>💡 Hints: ON</span>
+      </button>
+
+      <button type="button" class="cs-pill-btn" id="csGalleryBtn">
+        <span>🖼️ My Gallery</span>
+      </button>
+
+      <button type="button" class="cs-pill-btn" id="csDownloadBtn" style="color: #0284c7; border-color: #bae6fd;">
+        <span>📥 Save PNG</span>
+      </button>
+
+      <button type="button" class="cs-pill-btn primary" id="csFinishBtn" style="background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);">
+        <span>🎉 I'm Finished!</span>
+      </button>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="cs-nav-right">
+      <a href="{% url 'game:index' %}" class="cs-pill-btn" title="Back to KiddoPlay Home" style="gap:6px;">
+        <img src="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1" alt="" width="20" height="20" style="display:block;border-radius:5px;">
+        <span>KiddoPlay</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ═════════════════════════════════════════════════════════════ -->
+  <!-- MAIN WORKSPACE: TABLET COLORING STUDIO                        -->
+  <!-- ═════════════════════════════════════════════════════════════ -->
+  <main class="cs-studio-viewport">
+    <!-- 1. LEFT TOOLS PANEL -->
+    <aside class="cs-tools-panel">
+      <!-- Brush Tool -->
+      <button type="button" class="cs-tool-btn" data-tool="brush" title="Paintbrush – Smooth drawing">
+        <span>🖌️</span>
+      </button>
+
+      <!-- Paint Bucket (Tap to Fill) -->
+      <button type="button" class="cs-tool-btn active" data-tool="bucket" title="Paint Bucket – Tap to fill closed regions">
+        <span>🪣</span>
+      </button>
+
+      <!-- Marker / Crayon -->
+      <button type="button" class="cs-tool-btn" data-tool="marker" title="Crayon / Marker – Rich textured strokes">
+        <span>🖍️</span>
+      </button>
+
+      <!-- Glitter Sparkle Brush -->
+      <button type="button" class="cs-tool-btn" data-tool="glitter" title="Glitter Brush – Paint with sparkling stars">
+        <span>✨</span>
+      </button>
+
+      <!-- Rainbow Brush -->
+      <button type="button" class="cs-tool-btn" data-tool="rainbow" title="Rainbow Brush – Cycling magical rainbow colors">
+        <span>🌈</span>
+      </button>
+
+      <!-- Eraser Tool -->
+      <button type="button" class="cs-tool-btn" data-tool="eraser" title="Eraser – Remove paint without erasing outlines">
+        <span>🧹</span>
+      </button>
+
+      <div class="cs-tool-separator"></div>
+
+      <!-- Undo -->
+      <button type="button" class="cs-tool-btn" id="csUndoBtn" title="Undo last action">
+        <span>↩️</span>
+      </button>
+
+      <!-- Redo -->
+      <button type="button" class="cs-tool-btn" id="csRedoBtn" title="Redo action">
+        <span>↪️</span>
+      </button>
+
+      <!-- Reset Canvas -->
+      <button type="button" class="cs-tool-btn" id="csClearBtn" title="Clear canvas and start fresh" style="color: #ef4444;">
+        <span>🔄</span>
+      </button>
+    </aside>
+
+    <!-- 2. VERTICAL COLOR PALETTE STRIP -->
+    <aside class="cs-palette-panel" id="csPaletteBar">
+      <div class="cs-color-swatch active" data-color="#ef4444" style="background:#ef4444;" title="Ruby Red"></div>
+      <div class="cs-color-swatch" data-color="#f97316" style="background:#f97316;" title="Bright Orange"></div>
+      <div class="cs-color-swatch" data-color="#facc15" style="background:#facc15;" title="Sunshine Yellow"></div>
+      <div class="cs-color-swatch" data-color="#84cc16" style="background:#84cc16;" title="Lime Green"></div>
+      <div class="cs-color-swatch" data-color="#10b981" style="background:#10b981;" title="Emerald Green"></div>
+      <div class="cs-color-swatch" data-color="#06b6d4" style="background:#06b6d4;" title="Ocean Cyan"></div>
+      <div class="cs-color-swatch" data-color="#3b82f6" style="background:#3b82f6;" title="Royal Blue"></div>
+      <div class="cs-color-swatch" data-color="#8b5cf6" style="background:#8b5cf6;" title="Purple Violet"></div>
+      <div class="cs-color-swatch" data-color="#ec4899" style="background:#ec4899;" title="Bubblegum Pink"></div>
+      <div class="cs-color-swatch" data-color="#fbcfe8" style="background:#fbcfe8;" title="Baby Pink"></div>
+      <div class="cs-color-swatch" data-color="#fed7aa" style="background:#fed7aa;" title="Soft Peach"></div>
+      <div class="cs-color-swatch" data-color="#92400e" style="background:#92400e;" title="Warm Brown"></div>
+      <div class="cs-color-swatch" data-color="#94a3b8" style="background:#94a3b8;" title="Slate Gray"></div>
+      <div class="cs-color-swatch" data-color="#ffffff" style="background:#ffffff;" title="Snow White"></div>
+      <div class="cs-color-swatch" data-color="#0f172a" style="background:#0f172a;" title="Midnight Black"></div>
+
+      <!-- Custom Color Wheel Picker -->
+      <div class="cs-color-picker-btn" title="Pick any custom color!">
+        <input type="color" class="cs-color-picker-input" id="csCustomColorPicker" value="#ef4444">
+      </div>
+    </aside>
+
+    <!-- 3. CENTER LARGE CANVAS VIEWPORT -->
+    <section class="cs-canvas-viewport">
+      <!-- Top Guided Hints Strip -->
+      <div class="cs-guide-banner" id="csGuideBanner">
+        <div class="cs-guide-left">
+          <span style="font-size: 1.25rem;">💡</span>
+          <span id="csGuideText">Can you color this sweet baby elephant soft gray or blue, with lovely pink inner ears?</span>
+        </div>
+        <div style="font-size: 0.85rem; font-weight: 900; color: #ec4899;" id="csCurrentTitle">
+          🐘 Cute Baby Elephant
+        </div>
+      </div>
+
+      <!-- Layered Painting Stage -->
+      <div class="cs-canvas-stage" id="csCanvasStage">
+        <div class="cs-canvas-layers-wrapper" id="csCanvasLayersWrapper">
+          <!-- Layer 1: Base SVG (handles tap-to-fill regions) -->
+          <svg class="cs-svg-base" id="csSvgBase" preserveAspectRatio="xMidYMid meet"></svg>
+
+          <!-- Layer 2: Transparent Paint Canvas (receives brush strokes, glitter, rainbows) -->
+          <canvas id="csPaintCanvas"></canvas>
+
+          <!-- Layer 3: Clean Black Outlines on Top (lines are never covered) -->
+          <svg class="cs-svg-outline" id="csSvgOutline" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+
+        <!-- Floating Brush Size Control (Bottom Left) -->
+        <div class="cs-brush-size-bar">
+          <span>Brush Size:</span>
+          <div class="cs-size-dot" data-size="4" style="width: 8px; height: 8px;" title="Fine line"></div>
+          <div class="cs-size-dot active" data-size="12" style="width: 14px; height: 14px;" title="Medium"></div>
+          <div class="cs-size-dot" data-size="24" style="width: 20px; height: 20px;" title="Bold"></div>
+          <div class="cs-size-dot" data-size="40" style="width: 26px; height: 26px;" title="Giant marker"></div>
+        </div>
+
+        <!-- Floating Zoom & Fit Control (Bottom Right) -->
+        <div class="cs-canvas-floating-controls">
+          <button type="button" class="cs-float-btn" id="csZoomOutBtn" title="Zoom Out">🔍−</button>
+          <span style="font-size: 0.82rem; font-weight: 800; align-self: center;" id="csZoomLabel">100%</span>
+          <button type="button" class="cs-float-btn" id="csZoomInBtn" title="Zoom In">🔍+</button>
+          <button type="button" class="cs-float-btn" id="csZoomResetBtn" title="Fit to Screen">🎯 Reset</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════════ -->
+<!-- MODAL 1: PICTURE SELECTOR (CATEGORIES & THUMBNAILS)          -->
+<!-- ═════════════════════════════════════════════════════════════ -->
+<div class="cs-modal-overlay" id="csPictureModal">
+  <div class="cs-dialog">
+    <div class="cs-dialog-header">
+      <h3 class="cs-dialog-title">🎨 Choose a Picture to Color</h3>
+      <button type="button" class="cs-pill-btn" id="csClosePicModal" style="padding: 4px 10px;">✕ Close</button>
+    </div>
+    <div class="cs-dialog-body">
+      <!-- Category Tabs -->
+      <div class="cs-cat-tabs">
+        <button type="button" class="cs-cat-tab-btn active" data-category="animals">🦁 Animals</button>
+        <button type="button" class="cs-cat-tab-btn" data-category="birds">🦜 Birds</button>
+        <button type="button" class="cs-cat-tab-btn" data-category="fruits">🍎 Fruits</button>
+        <button type="button" class="cs-cat-tab-btn" data-category="vehicles">🚗 Vehicles</button>
+        <button type="button" class="cs-cat-tab-btn" data-category="nature">🌸 Nature</button>
+        <button type="button" class="cs-cat-tab-btn" data-category="cartoons">🤖 Cartoons</button>
+        <button type="button" class="cs-cat-tab-btn" data-category="underwater">🐬 Ocean</button>
+        <button type="button" class="cs-cat-tab-btn" data-category="fantasy">🦄 Fantasy</button>
+        <button type="button" class="cs-cat-tab-btn" data-category="all">✨ All Pictures</button>
+      </div>
+
+      <!-- Drawings Grid -->
+      <div class="cs-drawing-grid" id="csDrawingGrid">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════════ -->
+<!-- MODAL 2: MY ARTWORK GALLERY                                  -->
+<!-- ═════════════════════════════════════════════════════════════ -->
+<div class="cs-modal-overlay" id="csGalleryModal">
+  <div class="cs-dialog">
+    <div class="cs-dialog-header">
+      <h3 class="cs-dialog-title">🖼️ My Personal Artwork Exhibition</h3>
+      <button type="button" class="cs-pill-btn" id="csCloseGalleryModal" style="padding: 4px 10px;">✕ Close</button>
+    </div>
+    <div class="cs-dialog-body" id="csGalleryList">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════════ -->
+<!-- MODAL 3: CELEBRATION & COMPLETION                            -->
+<!-- ═════════════════════════════════════════════════════════════ -->
+<div class="cs-modal-overlay" id="csCelebrateModal">
+  <div class="cs-dialog cs-celebrate-dialog">
+    <div style="font-size: 3rem;">🎉🎨⚡</div>
+    <h2 style="font-size: 1.8rem; font-weight: 900; margin: 4px 0; color: #0f172a;">Masterpiece Completed!</h2>
+    <div class="cs-celebrate-stars">⭐⭐⭐</div>
+    <p style="color: #475569; font-size: 1.05rem; margin: 0 0 20px 0;">
+      You're a brilliant young artist! Your colorful artwork has been saved to your gallery.
+    </p>
+
+    <div style="display: flex; gap: 10px; justify-content: center;">
+      <button type="button" class="cs-pill-btn" onclick="coloringStudio.closeCelebrateModal()" style="padding: 10px 18px; font-size: 0.95rem;">
+        Keep Coloring 🖌️
+      </button>
+      <button type="button" class="cs-pill-btn primary" onclick="coloringStudio.closeCelebrateModal(); coloringStudio.openPictureModal();" style="padding: 10px 18px; font-size: 0.95rem;">
+        Next Picture ➡️
+      </button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/coloring_studio.js' %}?v=20261109_1"></script>
+<script>
+  const drawingsData = {{ drawings_json|safe }};
+  const categoriesData = {{ categories_json|safe }};
+  const palettesData = {{ palettes_json|safe }};
+  const toolsData = {{ tools_json|safe }};
+  const initialDrawingId = "{{ initial_drawing_id }}";
+  const initialCategoryId = "{{ initial_category_id }}";
+
+  coloringStudio = new MagicColoringStudio({
+    drawings: drawingsData,
+    categories: categoriesData,
+    palettes: palettesData,
+    tools: toolsData,
+    initialDrawingId: initialDrawingId,
+    initialCategory: initialCategoryId,
+  });
+
+  coloringStudio.init();
+</script>
+{% endblock %}

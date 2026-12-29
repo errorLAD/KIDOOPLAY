@@ -1,0 +1,225 @@
+/* KiddoPlay – Shared Four-Column Professional Footer */
+
+.kp-footer {
+  margin-top: auto;
+  width: 100%;
+  color: #e2e8f0;
+  position: relative;
+  font-family: 'Fredoka', 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+.kp-footer-wave {
+  width: 100%;
+  line-height: 0;
+  background: transparent;
+}
+
+.kp-footer-wave svg {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+.kp-footer-inner {
+  background: #0f1c38;
+  padding: 36px 24px 28px;
+}
+
+.kp-footer-grid {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(250px, 1.45fr) repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.kp-footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.kp-footer-logo-link {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 10px;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+.kp-footer-logo-link:focus-visible,
+.kp-footer-list a:focus-visible,
+.kp-footer-domain a:focus-visible,
+.kp-footer-top-btn:focus-visible {
+  outline: 3px solid #fbc42f;
+  outline-offset: 3px;
+}
+
+.kp-footer-logo-img {
+  height: 46px;
+  width: auto;
+  display: block;
+}
+
+.kp-footer-tagline {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #ffd93d;
+  letter-spacing: 0.25px;
+}
+
+.kp-footer-about {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #e2e8f0;
+  margin: 0 0 10px;
+  max-width: 340px;
+}
+
+.kp-footer-domain {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.kp-footer-domain a {
+  color: #7dd3fc;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(125, 211, 252, 0.45);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.kp-footer-domain a:hover {
+  color: #fbc42f;
+  border-color: #fbc42f;
+}
+
+.kp-footer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kp-footer-badge {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  color: #f8fafc;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15px;
+}
+
+.kp-footer-heading {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0 0 14px;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.kp-footer-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 34px;
+  height: 3px;
+  border-radius: 999px;
+  background: #fbc42f;
+}
+
+.kp-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kp-footer-list a {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #dbeafe;
+  text-decoration: none;
+  line-height: 1.35;
+  display: inline-block;
+  border-radius: 4px;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.kp-footer-list a:hover {
+  color: #ffd93d;
+  transform: translateX(3px);
+}
+
+.kp-footer-bottom {
+  max-width: 1140px;
+  margin: 30px auto 0;
+  padding-top: 20px;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.kp-footer-legal {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.kp-footer-heart {
+  color: #cbd5e1;
+  font-size: 0.88rem;
+}
+
+.kp-footer-top-btn {
+  color: #0f1c38;
+  background: #fbc42f;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.kp-footer-top-btn:hover {
+  background: #ffd93d;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+  .kp-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .kp-footer-inner {
+    padding: 28px 18px 24px;
+  }
+
+  .kp-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .kp-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

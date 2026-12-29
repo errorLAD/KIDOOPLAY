@@ -1,0 +1,331 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Number Catcher – KiddoPlay | Fun Arcade Maths Game for Kids</title>
+  <meta name="description" content="Pop falling number bubbles to hit the target sum in Number Catcher on KiddoPlay. Fun arcade maths game for kids aged 2–12 at KiddoPlay.in.">
+  <meta name="keywords" content="Number Catcher, falling bubbles maths game, kids maths games, KiddoPlay, educational games, KiddoPlay.in">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://kiddoplay.in/games/number-catcher/">
+  <meta property="og:site_name" content="KiddoPlay">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Number Catcher – KiddoPlay">
+  <meta property="og:description" content="Pop falling bubbles to hit the target number on KiddoPlay.in.">
+  <meta property="og:url" content="https://kiddoplay.in/games/number-catcher/">
+  <meta property="og:image" content="https://kiddoplay.in/static/images/kiddoplay-og.png">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32.png' %}?v=20261228_1">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}?v=20261228_1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/number_catcher.css' %}?v=20261225_1">
+  {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
+  {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
+  {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
+</head>
+<body class="bg-ocean bubble-soap">
+  <div class="ambient-layer" aria-hidden="true">
+    <span class="amb a1"></span>
+    <span class="amb a2"></span>
+    <span class="amb a3"></span>
+    <span class="amb a4"></span>
+    <span class="amb a5"></span>
+    <span class="amb a6"></span>
+  </div>
+
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <header class="topbar">
+      <button type="button" id="brandBtn" class="brand-btn" aria-label="Number Catcher Home">
+        <span class="brand-bubble" aria-hidden="true">8</span>
+        <span class="brand-text">Number Catcher</span>
+      </button>
+      <a href="{% url 'game:index' %}" style="display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-weight:700;font-size:0.85rem;color:#0f1c38;background:#fffdf5;border:2px solid #0f1c38;border-radius:999px;padding:4px 10px;box-shadow:0 2px 0 #0f1c38;white-space:nowrap;" aria-label="Back to KiddoPlay Home">
+        <img src="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1" alt="" width="18" height="18" style="display:block;border-radius:4px;">
+        <span>KiddoPlay</span>
+      </a>
+
+      <div class="topbar-right">
+        <div class="hud-chip chip-coin" title="Coins earned">
+          <span aria-hidden="true">🪙</span>
+          <span id="headerCoins">0</span>
+        </div>
+        <div class="hud-chip chip-star" title="Total stars">
+          <span class="star-icon" aria-hidden="true">★</span>
+          <span id="headerStars">0</span>
+        </div>
+        <button type="button" id="shopBtn" class="icon-btn" title="Bubble Designs & Backgrounds" aria-label="Open Shop">
+          <span aria-hidden="true">🛍️</span>
+          <span class="lbl">Shop</span>
+        </button>
+        <button type="button" id="soundBtn" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound" aria-pressed="true">
+          <span id="soundIcon" aria-hidden="true">🔊</span>
+        </button>
+        <a href="{% url 'game:index' %}" class="icon-btn" title="All Games" aria-label="Back to All Games">
+          <span aria-hidden="true">🏠</span>
+          <span class="lbl">Games</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ══════════════ SCREEN 1: HOME HUB ══════════════ -->
+    <main id="screenHome" class="screen active">
+      <section class="home-card">
+        <div class="hero-bubbles" aria-hidden="true">
+          <span class="hb hb1">5</span>
+          <span class="hb hb2">12</span>
+          <span class="hb hb3">7</span>
+          <span class="hb hb4">−3</span>
+          <div class="hero-mascot">🎯</div>
+        </div>
+
+        <h1 class="home-title">Catch the Right Bubbles!</h1>
+        <p class="home-sub">Pop falling number bubbles to hit the exact target! Play <strong>50 arcade levels</strong>, earn coins, and unlock awesome bubble styles.</p>
+
+        <div class="mode-grid">
+          <button type="button" class="mode-card m-add" data-mode="addition">
+            <span class="mode-ico" aria-hidden="true">➕</span>
+            <div class="mode-copy">
+              <strong>Addition Mode</strong>
+              <span>Add falling bubbles to hit the target!</span>
+              <em id="metaAdd">0 / 50 levels</em>
+            </div>
+          </button>
+
+          <button type="button" class="mode-card m-sub" data-mode="subtraction">
+            <span class="mode-ico" aria-hidden="true">➖</span>
+            <div class="mode-copy">
+              <strong>Subtraction Mode</strong>
+              <span>Catch minus bubbles to count down!</span>
+              <em id="metaSub">0 / 50 levels</em>
+            </div>
+          </button>
+
+          <button type="button" class="mode-card m-mix" data-mode="mixed">
+            <span class="mode-ico" aria-hidden="true">🔀</span>
+            <div class="mode-copy">
+              <strong>Mixed Maths</strong>
+              <span>Plus &amp; minus bubbles fall together!</span>
+              <em id="metaMix">0 / 50 levels</em>
+            </div>
+          </button>
+
+          <button type="button" class="mode-card m-time" data-mode="time">
+            <span class="mode-ico" aria-hidden="true">⚡</span>
+            <div class="mode-copy">
+              <strong>60s Time Attack</strong>
+              <span>Fast arcade rush with combo bonuses!</span>
+              <em id="metaTime">Best: 0 pts</em>
+            </div>
+          </button>
+        </div>
+
+        <div class="home-links">
+          <button type="button" id="helpBtn" class="link-btn">How to play</button>
+          <span aria-hidden="true">•</span>
+          <button type="button" id="homeShopBtn" class="link-btn">Unlock bubbles &amp; backgrounds</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ══════════════ SCREEN 2: LEVEL SELECT (50 LEVELS) ══════════════ -->
+    <main id="screenLevels" class="screen">
+      <div class="bar-card">
+        <button type="button" id="levelsBackBtn" class="pill-btn">← Back</button>
+        <div class="bar-mid">
+          <h2 id="levelsTitle" class="bar-title">Addition Mode</h2>
+          <p id="levelsSub" class="bar-sub">Choose a level and start popping!</p>
+        </div>
+        <button type="button" id="playNextBtn" class="pill-btn pill-gold">Play Next ▶</button>
+      </div>
+
+      <div id="worldTabs" class="world-tabs" role="tablist" aria-label="Worlds"></div>
+
+      <section class="levels-card">
+        <div class="world-head">
+          <span id="worldEmoji" class="w-emoji" aria-hidden="true">🫧</span>
+          <div>
+            <h3 id="worldName" class="w-name">Bubble Pond</h3>
+            <p id="worldDesc" class="w-desc">Levels 1–10 • Gentle falling bubbles</p>
+          </div>
+          <span id="worldStars" class="w-stars">0 / 30 ★</span>
+        </div>
+        <div id="levelsGrid" class="levels-grid"></div>
+      </section>
+    </main>
+
+    <!-- ══════════════ SCREEN 3: ACTIVE ARCADE ARENA ══════════════ -->
+    <main id="screenGame" class="screen game-screen">
+      <section class="target-hud">
+        <div class="hud-top-row">
+          <button type="button" id="gameBackBtn" class="pill-btn pill-sm">← Exit</button>
+
+          <div class="hud-tags">
+            <span id="hudBadge" class="hud-tag">ADD • LVL 1</span>
+            <span id="hudTimer" class="hud-tag tag-timer" hidden>⏱ <span id="hudTimerVal">60s</span></span>
+            <span id="hudCombo" class="hud-tag tag-combo">🔥 <span id="hudComboVal">0</span></span>
+            <span id="hudSolved" class="hud-tag tag-solved" hidden>✓ <span id="hudSolvedVal">0</span></span>
+          </div>
+
+          <button type="button" id="pauseBtn" class="pill-btn pill-sm" aria-label="Pause Game">⏸</button>
+        </div>
+
+        <div class="target-main">
+          <div class="target-box">
+            <span class="t-lbl" id="targetLabel">TARGET</span>
+            <strong id="targetVal" class="t-val">15</strong>
+          </div>
+
+          <div class="progress-info">
+            <div class="stats-inline">
+              <div class="stat-mini">
+                <span class="sm-lbl">Total</span>
+                <strong id="currentTotal" class="sm-val">0</strong>
+              </div>
+              <div class="stat-mini highlight">
+                <span class="sm-lbl" id="remainLabel">Need</span>
+                <strong id="remainVal" class="sm-val">15</strong>
+              </div>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <div id="meterFill" class="meter-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="caught-row">
+          <div id="caughtList" class="caught-list">
+            <span class="caught-empty" id="caughtEmpty">Tap falling bubbles below to catch them!</span>
+          </div>
+          <button type="button" id="undoBtn" class="pill-btn pill-sm" disabled title="Release last caught bubble">↩ Undo</button>
+        </div>
+      </section>
+
+      <section class="arena-wrap" id="arenaWrap" aria-label="Falling number bubbles arena">
+        <div id="arena" class="arena"></div>
+        <div id="arenaMsg" class="arena-msg" role="status" aria-live="polite"></div>
+
+        <div id="pauseOverlay" class="pause-overlay" hidden>
+          <div class="pause-card">
+            <div class="pause-ico" aria-hidden="true">⏸️</div>
+            <h3>Game Paused</h3>
+            <div class="modal-actions">
+              <button type="button" id="resumeBtn" class="act-btn act-go">▶ Resume</button>
+              <button type="button" id="restartBtn" class="act-btn act-soft">↻ Restart</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ══════════════ MODAL: LEVEL COMPLETE ══════════════ -->
+  <div id="modalWin" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="winTitle" hidden>
+    <div class="modal-card">
+      <div id="winEmoji" class="modal-ico" aria-hidden="true">🎉</div>
+      <h2 id="winTitle" class="modal-title">Target Matched!</h2>
+      <p id="winSub" class="modal-sub">Awesome bubble catching!</p>
+
+      <div id="winStars" class="win-stars">
+        <span class="w-star" data-idx="1">★</span>
+        <span class="w-star" data-idx="2">★</span>
+        <span class="w-star" data-idx="3">★</span>
+      </div>
+
+      <div id="winEquation" class="win-eq">8 + 7 = 15</div>
+      <div class="win-rewards">
+        <span id="winCoins" class="rew-pill">🪙 +20</span>
+        <span id="winScore" class="rew-pill">⭐ +150 pts</span>
+      </div>
+      <div id="winUnlock" class="unlock-note" hidden></div>
+
+      <div class="modal-actions">
+        <button type="button" id="winReplayBtn" class="act-btn act-soft">↻ Replay</button>
+        <button type="button" id="winNextBtn" class="act-btn act-go">Next Level ▶</button>
+      </div>
+      <button type="button" id="winLevelsBtn" class="link-btn modal-link">Back to Levels</button>
+    </div>
+  </div>
+
+  <!-- ══════════════ MODAL: TIME ATTACK SUMMARY ══════════════ -->
+  <div id="modalTimeEnd" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="timeTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-ico" aria-hidden="true">⚡</div>
+      <h2 id="timeTitle" class="modal-title">Time's Up!</h2>
+      <p class="modal-sub">Super fast arcade maths!</p>
+
+      <div class="sum-grid">
+        <div class="sum-box"><span>Cleared</span><strong id="sumCleared">0</strong></div>
+        <div class="sum-box"><span>Score</span><strong id="sumScore">0</strong></div>
+        <div class="sum-box"><span>Coins</span><strong id="sumCoins">0</strong></div>
+        <div class="sum-box"><span>Best Score</span><strong id="sumBest">0</strong></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="timeHomeBtn" class="act-btn act-soft">Home</button>
+        <button type="button" id="timeAgainBtn" class="act-btn act-go">Play Again ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MODAL: SHOP (BUBBLES & BACKGROUNDS) ══════════════ -->
+  <div id="modalShop" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="shopTitle" hidden>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h2 id="shopTitle" class="modal-title">Bubble Shop &amp; Themes</h2>
+        <button type="button" class="close-btn" data-close="modalShop" aria-label="Close">✕</button>
+      </div>
+      <p class="shop-bal">
+        🪙 <strong id="shopCoins">0</strong> coins &nbsp;•&nbsp; ★ <strong id="shopStars">0</strong> stars
+      </p>
+
+      <div class="shop-tabs">
+        <button type="button" class="shop-tab active" data-tab="bubbles">Bubble Designs</button>
+        <button type="button" class="shop-tab" data-tab="bgs">Backgrounds</button>
+      </div>
+
+      <div id="shopGrid" class="shop-grid"></div>
+
+      <div class="shop-footer">
+        <button type="button" id="resetStartBtn" class="link-btn danger-link">Reset saved progress</button>
+        <div id="resetConfirm" class="reset-confirm" hidden>
+          <span>Erase all coins, stars &amp; unlocks?</span>
+          <button type="button" id="resetKeepBtn" class="pill-btn pill-sm">Keep</button>
+          <button type="button" id="resetYesBtn" class="pill-btn pill-sm pill-danger">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ MODAL: HOW TO PLAY ══════════════ -->
+  <div id="modalHelp" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle" class="modal-title">How to Play</h2>
+        <button type="button" class="close-btn" data-close="modalHelp" aria-label="Close">✕</button>
+      </div>
+      <ul class="help-list">
+        <li><span aria-hidden="true">🎯</span> Look at the big <strong>Target</strong> number at the top.</li>
+        <li><span aria-hidden="true">🫧</span> Tap falling number bubbles to catch them!</li>
+        <li><span aria-hidden="true">➕</span> <strong>Addition</strong>: Start at 0 and add up to the target.</li>
+        <li><span aria-hidden="true">➖</span> <strong>Subtraction</strong>: Start high and catch minus bubbles down to the target.</li>
+        <li><span aria-hidden="true">🔀</span> <strong>Mixed Maths</strong>: Watch for <strong>+</strong> and <strong>−</strong> signs together!</li>
+        <li><span aria-hidden="true">🛡️</span> Bubbles that go past the target gently bounce back with a friendly tip!</li>
+      </ul>
+      <div class="modal-actions">
+        <button type="button" class="act-btn act-go" data-close="modalHelp">Let's Pop Bubbles! 🫧</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="{% static 'js/number_catcher.js' %}?v=20261225_1"></script>
+{% include "game/partials/game_seo_section.html" %}
+</body>
+</html>

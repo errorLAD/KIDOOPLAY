@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Multiplication Tables 1 to 20 – Learn Maths Tables Online | KiddoPlay{% endblock %}
+{% block meta_description %}Master multiplication tables 1 to 20 with KiddoPlay! Browse interactive maths tables for kids with English &amp; Hindi audio, visual examples, memory tricks, printable charts, and Table World games.{% endblock %}
+{% block meta_keywords %}multiplication tables 1 to 20, maths tables for kids, learn multiplication tables online, multiplication table practice, interactive maths tables, multiplication table games, KiddoPlay{% endblock %}
+{% block canonical_url %}{{ canonical_url }}{% endblock %}
+{% block og_title %}Multiplication Tables 1 to 20 – Learn Maths Tables Online | KiddoPlay{% endblock %}
+{% block og_description %}Interactive multiplication tables 1 to 20 for kids with audio, visual tips, printable charts, and Table World games.{% endblock %}
+{% block og_url %}{{ canonical_url }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/landing.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/site_footer.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/info_pages.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/seo_pages.css' %}?v=20261228_1">
+<link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
+{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+<script type="application/ld+json">{{ item_list_ld|safe }}</script>
+<script type="application/ld+json">{{ faq_ld|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<div class="lc-page kp-info-page">
+  <header class="lc-header" id="top">
+    <a href="{% url 'game:index' %}" class="lc-brand" aria-label="KiddoPlay – Home">
+      <img src="{% static 'images/kiddoplay-logo.svg' %}?v=20261228_1" alt="KiddoPlay" class="lc-logo-img" width="210" height="48">
+    </a>
+    <button type="button" class="kp-nav-toggle" data-kp-nav-toggle aria-expanded="false" aria-controls="kpSeoNav" aria-label="Toggle navigation menu">
+      <span class="kp-hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="lc-nav" id="kpSeoNav" aria-label="Primary navigation">
+      <a href="{% url 'game:index' %}" class="lc-nav-link">Home</a>
+      <a href="{% url 'game:cat_educational' %}" class="lc-nav-link">All Games</a>
+      <a href="{% url 'game:table_world' %}" class="lc-nav-link">Table World</a>
+      <a href="{% url 'game:math_tables_hub' %}" class="lc-nav-link" aria-current="page">Math Tables</a>
+      <a href="{% url 'game:cat_math' %}" class="lc-nav-link">Maths Games</a>
+      <a href="{% url 'game:parents' %}" class="lc-nav-link">Parents &amp; Teachers</a>
+    </nav>
+  </header>
+
+  <section class="kp-info-hero">
+    <div class="kp-hero-content">
+      <span class="kp-hero-eyebrow">Maths Tables Hub &bull; Ages 5–12</span>
+      <h1 class="kp-info-hero-title">Multiplication Tables 1 to 20</h1>
+      <p class="kp-info-hero-sub">Don’t just memorize — explore every table with audio reading, visual skip-counting, easy tricks, printable charts, and Table World games.</p>
+      <div class="kp-seo-hero-ctas">
+        <a href="{% url 'game:table_world' %}" class="kp-info-btn">🧮 Launch Table World (20 Worlds)</a>
+        <a href="{% url 'game:table_world' %}?mode=sing" class="kp-info-btn secondary">🎵 Sing Along Tables (EN / HI)</a>
+      </div>
+    </div>
+    <div class="lc-grass-curve" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <rect x="0" y="0" width="1440" height="44" fill="#b6e4fe"/>
+        <path d="M0 10 Q 720 34 1440 10 L 1440 44 L 0 44 Z" fill="#fffdf5"/>
+        <path d="M0 0 Q 720 34 1440 0 L 1440 16 Q 720 50 0 16 Z" fill="#70dc67"/>
+      </svg>
+    </div>
+  </section>
+
+  <main class="kp-info-main kp-seo-main">
+    <nav class="kp-breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'game:index' %}">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="{% url 'game:cat_math' %}">Maths Games</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">Math Tables 1–20</span>
+    </nav>
+
+    <section class="kp-info-card">
+      <h2>Choose a Multiplication Table (1–20)</h2>
+      <p>Tap any table below to view the full chart, listen aloud, practise with a mini-quiz, print it for study, or jump straight into its themed Table World adventure.</p>
+
+      <div class="kp-tables-grid">
+        {% for t in tables %}
+        <a href="{% url 'game:math_table_detail' t.num %}" class="kp-table-tile">
+          <span class="kp-tt-emoji" aria-hidden="true">{{ t.emoji }}</span>
+          <strong class="kp-tt-title">Table of {{ t.num }}</strong>
+          <span class="kp-tt-world">{{ t.world }}</span>
+          <span class="kp-tt-seq">{{ t.preview }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="kp-info-card kp-mt">
+      <h2>How to Memorize Multiplication Tables Faster</h2>
+      <div class="kp-grid-3">
+        <div class="kp-soft-card is-yellow">
+          <h3>1. Start with Easy Patterns</h3>
+          <p>Begin with Tables of 1, 2, 5, and 10. Notice how ×2 doubles every number and ×5 always ends in 5 or 0.</p>
+        </div>
+        <div class="kp-soft-card is-blue">
+          <h3>2. Sing &amp; Hear Aloud</h3>
+          <p>Rhythm unlocks memory. Use <a href="{% url 'game:table_world' %}?mode=sing">Sing Along Tables</a> with English or Hindi beats for joyful daily chants.</p>
+        </div>
+        <div class="kp-soft-card is-mint">
+          <h3>3. Practise in Short Bursts</h3>
+          <p>Spend 5–10 minutes a day on Magical Table Train, Memory Magic, and the <a href="{% url 'game:practice' %}">Practice Arena</a> instead of cramming.</p>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      {% for q, a in faqs %}
+      <div class="kp-seo-faq-item">
+        <h3>{{ q }}</h3>
+        <p>{{ a }}</p>
+      </div>
+      {% endfor %}
+
+      <h2>Explore Related Maths Pages</h2>
+      <div class="kp-link-chips">
+        <a href="{% url 'game:table_world' %}">Table World</a>
+        <a href="{% url 'game:cat_math' %}">All Maths Games</a>
+        <a href="{% url 'game:pizza_fractions' %}">Pizza Fractions</a>
+        <a href="{% url 'game:number_catcher' %}">Number Catcher</a>
+        <a href="{% url 'game:coin_collector' %}">Coin Collector</a>
+        <a href="{% url 'game:practice' %}">Practice &amp; Learn Arena</a>
+      </div>
+    </section>
+  </main>
+
+  {% include "game/partials/site_footer.html" %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/responsive_nav.js' %}?v=20261228_1" defer></script>
+{% endblock %}

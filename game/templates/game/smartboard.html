@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Classroom Battle Arena – KiddoPlay | Play. Learn. Grow.{% endblock %}
+{% block meta_description %}Play live two-team classroom maths tug-of-war battles on smartboards, tablets, and phones with KiddoPlay (KiddoPlay.in).{% endblock %}
+{% block meta_keywords %}KiddoPlay classroom battle, maths tug of war, smartboard maths game, kids educational games, KiddoPlay.in{% endblock %}
+{% block og_title %}Classroom Battle Arena – KiddoPlay{% endblock %}
+{% block og_description %}Live two-team classroom maths tug-of-war on KiddoPlay.in.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/smartboard.css' %}?v=20261224_2">
+<link rel="stylesheet" href="{% static 'css/victory_punch.css' %}?v=20261227_2">
+{% endblock %}
+
+{% block content %}
+<div class="sb-shell">
+  <!-- Turn Pass Banner -->
+  <div id="turnAnnouncer" class="turn-announcer-banner">⏱️ Time's up! Turn switches!</div>
+
+  <!-- Top Header -->
+  <header class="sb-header">
+    <div class="sb-brand" style="display:flex;align-items:center;gap:10px;">
+      <a href="{% url 'game:index' %}" aria-label="KiddoPlay Home" style="display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0;">
+        <img src="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1" alt="KiddoPlay" width="32" height="32" style="display:block;border-radius:8px;">
+      </a>
+      <div>
+        <div class="sb-mode-title">
+          {% if room.mode == 'team_relay' %}Team Relay
+          {% elif room.mode == 'vs_computer' %}Team vs Computer
+          {% elif room.mode == 'individual' %}Individual Challenge
+          {% else %}Classroom Battle{% endif %}
+        </div>
+        <div class="sb-room-code">KiddoPlay • Room <strong>{{ room.room_code }}</strong></div>
+      </div>
+    </div>
+
+    <div class="sb-timer-pill" id="timerDisplay">01:30</div>
+
+    <div class="sb-controls">
+      <select id="liveDifficultySelect" onchange="window.game.changeDifficultyLive(this.value)" class="sb-pill-select" aria-label="Grade level">
+        <option value="beginner" {% if room.difficulty == 'beginner' %}selected{% endif %}>Grade 1, 1–9</option>
+        <option value="easy" {% if room.difficulty == 'easy' %}selected{% endif %}>Grade 2, up to 20</option>
+        <option value="medium" {% if room.difficulty == 'medium' %}selected{% endif %}>Grade 3, up to 35</option>
+        <option value="hard" {% if room.difficulty == 'hard' %}selected{% endif %}>Grade 4–5</option>
+      </select>
+
+      <select id="liveQTimerSelect" onchange="window.game.setQuestionTimerLimit(parseInt(this.value))" class="sb-pill-select" aria-label="Seconds per question">
+        <option value="5">5 s per question</option>
+        <option value="8" selected>8 s per question</option>
+        <option value="10">10 s per question</option>
+        <option value="15">15 s per question</option>
+      </select>
+
+      <button type="button" onclick="window.game.togglePause()" id="pauseBtn" class="sb-pill-btn">Pause</button>
+      <button type="button" onclick="toggleAudio()" id="soundToggleBtn" class="sb-pill-btn">Sound on</button>
+      <button type="button" onclick="toggleFullscreen()" class="sb-pill-btn">Full screen</button>
+      <a href="{% url 'game:index' %}" class="sb-pill-btn sb-exit">Exit</a>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Arena -->
+  <div class="sb-arena">
+    <!-- LEFT PANEL: BLUE TITANS -->
+    <section class="sb-team-panel blue active-turn" id="blueTeamPanel">
+      <div class="sb-panel-top">
+        <h2 class="sb-team-name">Blue Titans</h2>
+        <div class="sb-score" id="blueScoreDisplay">{{ room.blue_score }}</div>
+        <span class="sb-legacy-badge" id="blueTurnBadge">Your turn</span>
+      </div>
+
+      <!-- Solid Blue Question Box -->
+      <div class="sb-question-box" id="blueQuestionBox">
+        <div class="sb-q-meta" id="blueQuestionLabel">
+          <span>Your turn ·</span>
+          <span id="blueSecondsLeft">8s</span>
+          <span>left</span>
+        </div>
+        <div class="sb-question-text" id="blueQuestionText">
+          {{ room.current_blue_question.prompt|default:"11 + 2" }}
+        </div>
+
+        <div id="blueLockedCard" class="sb-locked-card" style="display: none;">
+          <div class="sb-locked-sub">Red is answering</div>
+          <div class="sb-locked-title">Get ready</div>
+        </div>
+      </div>
+
+      <!-- Amber Countdown Progress Bar -->
+      <div class="sb-progress-track">
+        <div id="blueTimerBar" class="sb-progress-fill" style="width: 100%;"></div>
+      </div>
+
+      <!-- Dashed Answer Display -->
+      <div class="sb-answer-box" id="blueAnswerDisplay">
+        <span class="answer-placeholder">Tap keypad...</span>
+      </div>
+
+      <!-- Numeric Keypad -->
+      <div class="sb-keypad" id="blueKeypadGrid">
+        <button type="button" class="sb-key" data-team="blue" data-key="7">7</button>
+        <button type="button" class="sb-key" data-team="blue" data-key="8">8</button>
+        <button type="button" class="sb-key" data-team="blue" data-key="9">9</button>
+
+        <button type="button" class="sb-key" data-team="blue" data-key="4">4</button>
+        <button type="button" class="sb-key" data-team="blue" data-key="5">5</button>
+        <button type="button" class="sb-key" data-team="blue" data-key="6">6</button>
+
+        <button type="button" class="sb-key" data-team="blue" data-key="1">1</button>
+        <button type="button" class="sb-key" data-team="blue" data-key="2">2</button>
+        <button type="button" class="sb-key" data-team="blue" data-key="3">3</button>
+
+        <button type="button" class="sb-key" data-team="blue" data-key="del" aria-label="Backspace">
+          <svg viewBox="0 0 28 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 4h15a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-7-8 7-8z"/>
+            <line x1="13" y1="8.5" x2="20" y2="15.5"/>
+            <line x1="20" y1="8.5" x2="13" y2="15.5"/>
+          </svg>
+        </button>
+        <button type="button" class="sb-key" data-team="blue" data-key="0">0</button>
+        <button type="button" class="sb-key sb-key-ok" data-team="blue" data-key="enter">OK</button>
+      </div>
+    </section>
+
+    <!-- CENTER ARENA: ANIMATED MOVING PLAYGROUND & TUG-OF-WAR CANVAS -->
+    <main class="sb-center-card">
+      <div class="sb-goal-bar">
+        <span class="sb-goal-blue">← Blue goal</span>
+        <span class="sb-goal-red">Red goal →</span>
+      </div>
+      <div class="sb-canvas-wrap">
+        <canvas id="tugCanvas"></canvas>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL: RED DRAGONS -->
+    <section class="sb-team-panel red inactive" id="redTeamPanel">
+      <div class="sb-panel-top">
+        <h2 class="sb-team-name">Red Dragons</h2>
+        <div class="sb-score" id="redScoreDisplay">{{ room.red_score }}</div>
+        <span class="sb-legacy-badge" id="redTurnBadge">Waiting</span>
+      </div>
+
+      <!-- Solid Red Question Box -->
+      <div class="sb-question-box" id="redQuestionBox">
+        <div class="sb-q-meta" id="redQuestionLabel" style="display: none;">
+          <span>Your turn ·</span>
+          <span id="redSecondsLeft">0s</span>
+          <span>left</span>
+        </div>
+        <div class="sb-question-text" id="redQuestionText" style="display: none;">
+          {{ room.current_red_question.prompt|default:"Loading..." }}
+        </div>
+
+        <div id="redLockedCard" class="sb-locked-card">
+          <div class="sb-locked-sub">Blue is answering</div>
+          <div class="sb-locked-title">Get ready</div>
+        </div>
+      </div>
+
+      <!-- Amber Countdown Progress Bar -->
+      <div class="sb-progress-track">
+        <div id="redTimerBar" class="sb-progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <!-- Dashed Answer Display -->
+      <div class="sb-answer-box" id="redAnswerDisplay">
+        <span class="answer-placeholder">Tap keypad...</span>
+      </div>
+
+      <!-- Numeric Keypad -->
+      <div class="sb-keypad" id="redKeypadGrid">
+        <button type="button" class="sb-key" data-team="red" data-key="7">7</button>
+        <button type="button" class="sb-key" data-team="red" data-key="8">8</button>
+        <button type="button" class="sb-key" data-team="red" data-key="9">9</button>
+
+        <button type="button" class="sb-key" data-team="red" data-key="4">4</button>
+        <button type="button" class="sb-key" data-team="red" data-key="5">5</button>
+        <button type="button" class="sb-key" data-team="red" data-key="6">6</button>
+
+        <button type="button" class="sb-key" data-team="red" data-key="1">1</button>
+        <button type="button" class="sb-key" data-team="red" data-key="2">2</button>
+        <button type="button" class="sb-key" data-team="red" data-key="3">3</button>
+
+        <button type="button" class="sb-key" data-team="red" data-key="del" aria-label="Backspace">
+          <svg viewBox="0 0 28 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 4h15a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9l-7-8 7-8z"/>
+            <line x1="13" y1="8.5" x2="20" y2="15.5"/>
+            <line x1="20" y1="8.5" x2="13" y2="15.5"/>
+          </svg>
+        </button>
+        <button type="button" class="sb-key" data-team="red" data-key="0">0</button>
+        <button type="button" class="sb-key sb-key-ok" data-team="red" data-key="enter">OK</button>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/math_engine_local.js' %}?v=20261229_1"></script>
+<script src="{% static 'js/tug_canvas.js' %}?v=20261229_1"></script>
+<script src="{% static 'js/victory_punch.js' %}?v=20261227_1"></script>
+<script src="{% static 'js/smartboard_game.js' %}?v=20261229_1"></script>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const isLocalStatic = {{ local_mode|yesno:"true,false" }};
+    const mode = params.get("mode") || "{{ room.mode }}";
+    const category = params.get("category") || "{{ room.category }}";
+    const difficulty = params.get("difficulty") || "{{ room.difficulty }}";
+    const aiDifficulty = params.get("ai_difficulty") || "{{ room.ai_difficulty }}";
+    const duration = parseInt(params.get("duration") || "{{ room.duration }}", 10);
+    const winningScore = parseInt(params.get("winning_score") || "{{ room.winning_score }}", 10);
+    const pullStrength = parseFloat(params.get("pull_strength") || "{{ room.pull_strength }}");
+    const blueTeamName = params.get("blue") || "Blue Titans";
+    const redTeamName = params.get("red") || (mode === "vs_computer" ? "AI Robot 🤖" : "Red Dragons");
+
+    let blueQ = {{ room.current_blue_question|safe }};
+    let redQ = {{ room.current_red_question|safe }};
+    if (isLocalStatic && window.MathEngineLocal) {
+      blueQ = window.MathEngineLocal.getRandomQuestion(category, difficulty);
+      redQ = window.MathEngineLocal.getRandomQuestion(category, difficulty);
+    }
+
+    const diffSel = document.getElementById('liveDifficultySelect');
+    if (diffSel) diffSel.value = difficulty;
+
+    window.game = new SmartboardGame({
+      roomCode: params.get("room") || "{{ room.room_code }}",
+      localMode: isLocalStatic,
+      mode: mode,
+      category: category,
+      difficulty: difficulty,
+      aiDifficulty: aiDifficulty,
+      duration: duration,
+      timeRemaining: duration,
+      status: "active",
+      activeTurn: "{{ room.active_turn|default:'blue' }}",
+      questionTimerLimit: {{ room.question_timer|default:8 }},
+      winningScore: winningScore,
+      pullStrength: pullStrength,
+      blueTeamName: blueTeamName,
+      redTeamName: redTeamName,
+      blueColor: "#1D55D6",
+      redColor: "#C81E1E",
+      blueScore: {{ room.blue_score }},
+      redScore: {{ room.red_score }},
+      ropePosition: {{ room.rope_position }},
+      currentBlueQuestion: blueQ,
+      currentRedQuestion: redQ,
+    });
+
+    if (window.soundEngine) {
+      document.getElementById('soundToggleBtn').textContent = window.soundEngine.enabled ? "Sound on" : "Sound off";
+    }
+  });
+
+  function toggleAudio() {
+    if (!window.soundEngine) return;
+    const isEnabled = window.soundEngine.toggle();
+    document.getElementById('soundToggleBtn').textContent = isEnabled ? "Sound on" : "Sound off";
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(err => {
+        console.warn("Fullscreen request error:", err);
+      });
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+</script>
+{% endblock %}

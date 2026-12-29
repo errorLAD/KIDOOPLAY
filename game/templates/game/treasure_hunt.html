@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Treasure Hunt – Maths Edition | KiddoPlay{% endblock %}
+{% block meta_description %}Sail across pirate islands and solve fun maths quests in Treasure Hunt on KiddoPlay (KiddoPlay.in). Interactive maths game for kids aged 2–12.{% endblock %}
+{% block meta_keywords %}Treasure Hunt maths game, KiddoPlay, maths games for kids, educational games, KiddoPlay.in{% endblock %}
+{% block og_title %}Treasure Hunt – Maths Edition | KiddoPlay{% endblock %}
+{% block og_description %}Pirate island maths adventure for kids on KiddoPlay.in.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/treasure_hunt.css' %}?v=20261108_2">
+{% endblock %}
+
+{% block content %}
+<div class="th-page">
+  <!-- Top Navigation -->
+  <header class="th-nav">
+    <div class="th-nav-brand">
+      <span class="pirate-icon">🏴‍☠️</span>
+      <div>
+        <h1>Treasure Hunt <span style="font-size:0.85rem; color:#f59e0b;">Maths Edition</span></h1>
+        <p>Pirate Island Adventure &amp; Math Quest</p>
+      </div>
+    </div>
+
+    <div class="th-nav-controls">
+      <select id="thDifficultySelect" class="th-nav-select" onchange="changeDifficulty(this.value)">
+        {% for d_val, d_label in difficulties %}
+        <option value="{{ d_val }}" {% if d_val == selected_difficulty %}selected{% endif %}>{{ d_label }}</option>
+        {% endfor %}
+      </select>
+
+      <button onclick="toggleSound()" id="thSoundBtn" class="th-nav-btn" title="Toggle Sound">
+        🔊 Sound: ON
+      </button>
+
+      <button onclick="toggleFullScreen()" class="th-nav-btn" title="Toggle Fullscreen">
+        ⛶ Fullscreen
+      </button>
+
+      <button onclick="treasureUI && treasureUI.resetGame()" class="th-nav-btn" title="Reset Game / Select Mode">
+        🔄 Mode
+      </button>
+
+      <a href="{% url 'game:coloring_studio' %}" class="th-nav-btn" style="color: #ec4899; border-color: #fbcfe8;">
+        🎨 Coloring
+      </a>
+
+      <a href="{% url 'game:robot_maze' %}" class="th-nav-btn" style="color: #7c3aed; border-color: #c4b5fd;">
+        🤖 Robot Maze
+      </a>
+
+      <a href="{% url 'game:animal_habitat' %}" class="th-nav-btn" style="color: #16a34a; border-color: #86efac;">
+        🐾 Animal Habitat
+      </a>
+
+      <a href="{% url 'game:missing_letters' %}" class="th-nav-btn" style="color: #ea580c; border-color: #fdba74;">
+        🐇 Spelling Race
+      </a>
+
+      <a href="{% url 'game:index' %}" class="th-nav-btn" style="color: #38bdf8; border-color: #7dd3fc;">
+        🏠 KiddoPlay
+      </a>
+
+      <a href="{% url 'game:index' %}" class="th-nav-btn">
+        🏠 Home
+      </a>
+    </div>
+  </header>
+
+  <!-- Mode Selection Screen -->
+  <section class="th-mode-screen" id="thModeScreen">
+    <div style="font-size: 4rem; margin-bottom: 8px; animation: bounce 2s infinite;">🗺️🦜💎</div>
+    <h2 class="th-mode-title">Treasure Hunt: Maths Edition</h2>
+    <p class="th-mode-subtitle">Sail across mystical islands, solve mathematical challenges, and discover legendary pirate gold!</p>
+
+    <div class="th-mode-cards">
+      <!-- Single Player Adventure -->
+      <div class="th-mode-card" data-mode-select="single">
+        <div class="mode-emoji">🧭</div>
+        <h3>Single Player Adventure</h3>
+        <p>Explore 4 unique pirate islands, solve math quests, unlock treasure chests, and conquer the legendary Golden Island!</p>
+        <div style="margin-top: 14px; font-size: 0.9rem; font-weight: 800; color: #d97706;">
+          Start Solo Quest →
+        </div>
+      </div>
+
+      <!-- Red Team vs Blue Team Treasure Race -->
+      <div class="th-mode-card" data-mode-select="team">
+        <div class="mode-emoji">⚔️🚢</div>
+        <h3>Red vs Blue Treasure Race</h3>
+        <p>Two pirate crews race side-by-side! Solve math challenges to sail your ship forward. First ship to the treasure wins!</p>
+        <div style="margin-top: 14px; font-size: 0.9rem; font-weight: 800; color: #2563eb;">
+          Launch Crew Race →
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SINGLE PLAYER MODE CONTAINER                                    -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <main class="th-game-container" id="thSingleGame">
+    <!-- Stats Bar -->
+    <div class="th-stats">
+      <div class="th-stat">
+        <span class="th-stat-icon">🪙</span>
+        <div>
+          <span class="th-stat-value" id="thCoins">0</span>
+          <span class="th-stat-label">Coins</span>
+        </div>
+      </div>
+      <div class="th-stat">
+        <span class="th-stat-icon">💎</span>
+        <div>
+          <span class="th-stat-value" id="thGems">0</span>
+          <span class="th-stat-label">Gems</span>
+        </div>
+      </div>
+      <div class="th-stat">
+        <span class="th-stat-icon">✅</span>
+        <div>
+          <span class="th-stat-value" id="thCorrectCount" style="color: #16a34a;">0</span>
+          <span class="th-stat-label">Solved</span>
+        </div>
+      </div>
+      <div class="th-stat">
+        <span class="th-stat-icon">❌</span>
+        <div>
+          <span class="th-stat-value" id="thWrongCount" style="color: #dc2626;">0</span>
+          <span class="th-stat-label">Mistakes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Treasure Map -->
+    <div class="th-map">
+      <div class="th-map-title">
+        <span>🗺️ ARCHIPELAGO TREASURE MAP 🗺️</span>
+      </div>
+      <div class="th-islands-track" id="thIslandsTrack">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </div>
+
+    <!-- Island Start Card -->
+    <div class="th-island-start" id="thIslandStart">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <!-- Active Question Area -->
+    <div class="th-question-area" id="thQuestionArea">
+      <div id="thQIslandBadge" class="th-q-island-badge">🏖️ Beach Island</div>
+      <div id="thQCounter" class="th-q-counter">Challenge 1 of 5</div>
+
+      <!-- Question Timer -->
+      <div class="th-q-timer">
+        <span style="font-size: 1.1rem;">⏱️</span>
+        <div class="th-q-timer-bar">
+          <div class="th-q-timer-fill" id="thTimerFill" style="width: 100%;"></div>
+        </div>
+        <span class="th-q-timer-text" id="thTimerText">30s</span>
+      </div>
+
+      <div class="th-q-prompt" id="thQPrompt">12 + 8 = ?</div>
+
+      <!-- Answer Input & Virtual Keypad -->
+      <div class="th-answer-section">
+        <input type="text" id="thAnswerInput" class="th-answer-input" placeholder="?" autocomplete="off" inputmode="numeric">
+
+        <div class="th-numpad">
+          <button type="button" class="th-numpad-btn" data-val="1">1</button>
+          <button type="button" class="th-numpad-btn" data-val="2">2</button>
+          <button type="button" class="th-numpad-btn" data-val="3">3</button>
+          <button type="button" class="th-numpad-btn" data-val="4">4</button>
+          <button type="button" class="th-numpad-btn" data-val="5">5</button>
+          <button type="button" class="th-numpad-btn" data-val="6">6</button>
+          <button type="button" class="th-numpad-btn" data-val="7">7</button>
+          <button type="button" class="th-numpad-btn" data-val="8">8</button>
+          <button type="button" class="th-numpad-btn" data-val="9">9</button>
+          <button type="button" class="th-numpad-btn" data-val="0">0</button>
+          <button type="button" class="th-numpad-btn clear" id="thClearBtn" title="Backspace">⌫</button>
+          <button type="button" class="th-numpad-btn hint-btn" id="thHintBtn" title="Hint costs 5 coins">💡 Hint (-5🪙)</button>
+          <button type="button" class="th-numpad-btn submit" id="thSubmitBtn">SUBMIT ➔</button>
+        </div>
+
+        <div class="th-hint-box" id="thHintBox"></div>
+      </div>
+
+      <!-- Feedback Overlay -->
+      <div class="th-feedback" id="thFeedback"></div>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- TEAM RACE MODE CONTAINER                                        -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <main class="th-game-container th-team-race" id="thTeamRace">
+    <!-- Team Timer Bar -->
+    <div style="background: var(--th-card); border-radius: 14px; padding: 10px 20px; box-shadow: var(--th-shadow); margin-bottom: 16px; display: flex; align-items: center; justify-content: center; gap: 14px;">
+      <span style="font-weight: 800; font-size: 0.95rem; color: #1e293b;">⚡ Turn Timer:</span>
+      <div class="th-q-timer-bar" style="width: 280px; height: 10px;">
+        <div class="th-q-timer-fill" id="thTeamTimerFill" style="width: 100%;"></div>
+      </div>
+      <span class="th-q-timer-text" id="thTeamTimerText" style="font-size: 1rem;">15s</span>
+    </div>
+
+    <!-- Race Tracks Grid (Red vs Blue) -->
+    <div class="th-race-tracks">
+      <!-- RED TEAM PANEL -->
+      <div class="th-team-panel red" id="thRedPanel">
+        <div class="th-team-header">
+          <div class="th-team-name red">🔴 Red Pirates Crew</div>
+          <span class="th-team-turn-badge">👉 YOUR TURN!</span>
+          <div class="th-team-score">Progress: <span id="thRedProgress" style="font-weight: 900;">0/8</span> | Score: <span id="thRedScore" style="font-weight: 900;">0</span></div>
+        </div>
+
+        <!-- Red Ship Track -->
+        <div class="th-ship-track red">
+          <div class="track-markers">
+            <span class="track-dot"></span><span class="track-dot"></span><span class="track-dot"></span><span class="track-dot"></span>
+            <span class="track-dot"></span><span class="track-dot"></span><span class="track-dot"></span><span class="track-dot"></span>
+          </div>
+          <div class="th-ship" id="thRedShip">⛵</div>
+          <span class="finish-flag" title="Treasure Island">🏝️</span>
+        </div>
+
+        <!-- Red Question & Input -->
+        <div class="th-team-question">
+          <div class="th-team-q-prompt" id="thRedQPrompt">Waiting...</div>
+          <input type="text" id="thRedInput" class="th-team-input" placeholder="?" autocomplete="off" inputmode="numeric">
+          
+          <div class="th-team-numpad red">
+            <button type="button" class="th-numpad-btn" data-val="1">1</button>
+            <button type="button" class="th-numpad-btn" data-val="2">2</button>
+            <button type="button" class="th-numpad-btn" data-val="3">3</button>
+            <button type="button" class="th-numpad-btn" data-val="4">4</button>
+            <button type="button" class="th-numpad-btn" data-val="5">5</button>
+            <button type="button" class="th-numpad-btn" data-val="6">6</button>
+            <button type="button" class="th-numpad-btn" data-val="7">7</button>
+            <button type="button" class="th-numpad-btn" data-val="8">8</button>
+            <button type="button" class="th-numpad-btn" data-val="9">9</button>
+            <button type="button" class="th-numpad-btn" data-val="0">0</button>
+            <button type="button" class="th-numpad-btn clear" id="thRedClear">⌫</button>
+            <button type="button" class="th-numpad-btn submit" id="thRedSubmit" style="grid-column: span 4;">SUBMIT ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLUE TEAM PANEL -->
+      <div class="th-team-panel blue" id="thBluePanel">
+        <div class="th-team-header">
+          <div class="th-team-name blue">🔵 Blue Buccaneers</div>
+          <span class="th-team-turn-badge">👉 YOUR TURN!</span>
+          <div class="th-team-score">Progress: <span id="thBlueProgress" style="font-weight: 900;">0/8</span> | Score: <span id="thBlueScore" style="font-weight: 900;">0</span></div>
+        </div>
+
+        <!-- Blue Ship Track -->
+        <div class="th-ship-track">
+          <div class="track-markers">
+            <span class="track-dot"></span><span class="track-dot"></span><span class="track-dot"></span><span class="track-dot"></span>
+            <span class="track-dot"></span><span class="track-dot"></span><span class="track-dot"></span><span class="track-dot"></span>
+          </div>
+          <div class="th-ship" id="thBlueShip">🚢</div>
+          <span class="finish-flag" title="Treasure Island">🏝️</span>
+        </div>
+
+        <!-- Blue Question & Input -->
+        <div class="th-team-question">
+          <div class="th-team-q-prompt" id="thBlueQPrompt">Waiting...</div>
+          <input type="text" id="thBlueInput" class="th-team-input" placeholder="?" autocomplete="off" inputmode="numeric">
+
+          <div class="th-team-numpad blue">
+            <button type="button" class="th-numpad-btn" data-val="1">1</button>
+            <button type="button" class="th-numpad-btn" data-val="2">2</button>
+            <button type="button" class="th-numpad-btn" data-val="3">3</button>
+            <button type="button" class="th-numpad-btn" data-val="4">4</button>
+            <button type="button" class="th-numpad-btn" data-val="5">5</button>
+            <button type="button" class="th-numpad-btn" data-val="6">6</button>
+            <button type="button" class="th-numpad-btn" data-val="7">7</button>
+            <button type="button" class="th-numpad-btn" data-val="8">8</button>
+            <button type="button" class="th-numpad-btn" data-val="9">9</button>
+            <button type="button" class="th-numpad-btn" data-val="0">0</button>
+            <button type="button" class="th-numpad-btn clear" id="thBlueClear">⌫</button>
+            <button type="button" class="th-numpad-btn submit" id="thBlueSubmit" style="grid-column: span 4;">SUBMIT ➔</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- VICTORY CELEBRATION MODAL                                       -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <div class="th-victory-overlay" id="thVictoryOverlay">
+    <div class="th-victory-chest">👑🎁🏆</div>
+    <h2 class="th-victory-title" id="thVictoryTitle">Treasure Discovered!</h2>
+    <p class="th-victory-sub" id="thVictorySub">Congratulations! You solved all the math challenges!</p>
+
+    <div class="th-victory-stats">
+      <div class="th-victory-stat">
+        <div class="emoji">🪙</div>
+        <div class="value" id="thVCoins">0</div>
+        <div class="label">Gold Coins</div>
+      </div>
+      <div class="th-victory-stat">
+        <div class="emoji">💎</div>
+        <div class="value" id="thVGems">0</div>
+        <div class="label">Gems Found</div>
+      </div>
+      <div class="th-victory-stat">
+        <div class="emoji">🎯</div>
+        <div class="value" id="thVCorrect">0</div>
+        <div class="label">Correct Challenges</div>
+      </div>
+    </div>
+
+    <div class="th-victory-actions">
+      <button class="th-btn th-btn-gold" onclick="treasureUI && treasureUI.playAgain()">🔄 Play Again</button>
+      <button class="th-btn th-btn-outline" onclick="treasureUI && treasureUI.resetGame()">🧭 Mode Selection</button>
+      <a href="{% url 'game:index' %}" class="th-btn th-btn-green" style="text-decoration:none;">🏠 Platform Home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/treasure_hunt.js' %}?v=20261108_2"></script>
+<script>
+  const islandsData = {{ islands_json|safe }};
+  const initialDifficulty = "{{ selected_difficulty }}";
+  const initialMode = "{{ selected_mode }}";
+
+  // Instantiate Game and UI
+  treasureGame = new TreasureHuntGame({
+    mode: initialMode,
+    difficulty: initialDifficulty,
+    islands: islandsData
+  });
+  treasureUI = new TreasureHuntUI(treasureGame);
+
+  // Auto-launch if mode was passed via URL parameter
+  if (initialMode === 'single' || initialMode === 'team') {
+    treasureUI.selectMode(initialMode);
+  }
+
+  function changeDifficulty(diff) {
+    treasureGame.difficulty = diff;
+    if (treasureGame.mode === 'single' && treasureGame.currentQuestion) {
+      treasureUI.loadNextQuestion();
+    }
+  }
+
+  function toggleSound() {
+    treasureGame.soundEnabled = !treasureGame.soundEnabled;
+    const btn = document.getElementById('thSoundBtn');
+    if (btn) {
+      btn.textContent = treasureGame.soundEnabled ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+    }
+  }
+
+  function toggleFullScreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(err => {
+        console.log(`Fullscreen error: ${err.message}`);
+      });
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    }
+  }
+</script>
+{% endblock %}

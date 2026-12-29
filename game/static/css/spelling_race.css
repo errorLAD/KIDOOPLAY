@@ -1,0 +1,1464 @@
+/* ==========================================================================
+   MISSING LETTERS – SPELLING RACE (Rabbit vs Tortoise)
+   Dedicated Educational Multiplayer Game Styling
+   ========================================================================== */
+
+:root {
+  --red-team: #dc2626;
+  --red-team-light: #fee2e2;
+  --red-team-dark: #991b1b;
+  --red-team-glow: rgba(220, 38, 38, 0.4);
+
+  --blue-team: #2563eb;
+  --blue-team-light: #dbeafe;
+  --blue-team-dark: #1e40af;
+  --blue-team-glow: rgba(37, 99, 235, 0.4);
+
+  --gold: #f59e0b;
+  --gold-glow: rgba(245, 158, 11, 0.5);
+  --grass-green: #22c55e;
+  --dirt-track: #e09854;
+  --water-blue: #38bdf8;
+  --bg-sky: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 45%, #bae6fd 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  font-family: 'Fredoka', 'Outfit', system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #1e293b;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ==========================================================================
+   MAIN RACE ARENA CONTAINER (Compact & 100vh Responsive)
+   ========================================================================== */
+.spelling-race-arena {
+  display: grid;
+  grid-template-rows: 52px 1fr;
+  grid-template-columns: 310px 1fr 310px;
+  height: 100vh;
+  width: 100vw;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   TOP RACE HEADER (Kid-Friendly & Multi-Action Nav)
+   ========================================================================== */
+.race-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: #ffffff;
+  border-bottom: 3px solid #e2e8f0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  z-index: 50;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.race-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.race-title-icon {
+  font-size: 1.5rem;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.12));
+}
+
+.race-title-text {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.race-title-sub {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #64748b;
+}
+
+/* Center controls: Grade, Length, Round Timer */
+.race-center-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.race-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #f8fafc;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #334155;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.race-pill.pill-grade {
+  background: #fefce8;
+  border-color: #fde047;
+  color: #854d0e;
+}
+
+.race-pill.pill-track {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #166534;
+}
+
+.race-pill.pill-time {
+  background: #faf5ff;
+  border-color: #d8b4fe;
+  color: #6b21a8;
+}
+
+.race-pill select {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.race-pill select:focus {
+  border-color: #f59e0b;
+}
+
+/* Round Timer Pill */
+.round-timer-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 2px solid #f59e0b;
+  padding: 3px 12px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.2);
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #92400e;
+  min-width: 75px;
+  justify-content: center;
+}
+
+.round-timer-pill.urgent {
+  animation: pulse-urgent 0.5s infinite alternate;
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #b91c1c;
+}
+
+@keyframes pulse-urgent {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); box-shadow: 0 0 12px rgba(239, 68, 68, 0.5); }
+}
+
+/* Header Action Buttons */
+.race-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ctrl-btn {
+  background: #ffffff;
+  border: 1.8px solid #cbd5e1;
+  border-bottom: 3.5px solid #94a3b8;
+  color: #1e293b;
+  padding: 4px 9px;
+  border-radius: 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ctrl-btn:hover {
+  background: #f8fafc;
+  transform: translateY(-1px);
+}
+
+.ctrl-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 1.5px;
+}
+
+.ctrl-btn.btn-tug {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  border-bottom-color: #3b82f6;
+  color: #1d4ed8;
+}
+
+.ctrl-btn.btn-practice {
+  background: #fdf4ff;
+  border-color: #f5d0fe;
+  border-bottom-color: #c026d3;
+  color: #a21caf;
+}
+
+.ctrl-btn.btn-fullscreen {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  border-bottom-color: #16a34a;
+  color: #15803d;
+}
+
+.ctrl-btn.btn-reset {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  border-bottom-color: #ea580c;
+  color: #c2410c;
+}
+
+.ctrl-btn.btn-home {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  border-bottom-color: #64748b;
+  color: #334155;
+}
+
+/* ==========================================================================
+   TEAM PANELS (RED TEAM LEFT, BLUE TEAM RIGHT) - COMPACT & CHILD-FRIENDLY
+   ========================================================================== */
+.team-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  background: #ffffff;
+  overflow: hidden; /* No vertical scrollbar on standard laptops & smartboards */
+  gap: 6px;
+  z-index: 10;
+  height: 100%;
+  justify-content: flex-start;
+}
+
+.team-panel.red {
+  grid-column: 1;
+  border-right: 3px solid #fecaca;
+  background: linear-gradient(180deg, #fff5f5 0%, #ffffff 35%);
+}
+
+.team-panel.blue {
+  grid-column: 3;
+  border-left: 3px solid #bfdbfe;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 35%);
+}
+
+/* Inactive / Active Turn States */
+.team-panel {
+  transition: opacity 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+.team-panel.inactive {
+  opacity: 0.55;
+  filter: grayscale(0.18);
+  pointer-events: none;
+}
+
+.team-panel.active-turn {
+  opacity: 1;
+  filter: none;
+  pointer-events: auto;
+}
+
+.team-panel.red.active-turn {
+  box-shadow: inset 0 0 16px rgba(239, 68, 68, 0.2);
+}
+
+.team-panel.blue.active-turn {
+  box-shadow: inset 0 0 16px rgba(59, 130, 246, 0.2);
+}
+
+/* Turn Status Badges */
+.team-turn-badge {
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 2px;
+  display: inline-block;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+}
+
+.team-turn-badge.active-turn {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  animation: pulse-turn 1s infinite alternate;
+}
+
+.team-turn-badge.waiting {
+  background: rgba(148, 163, 184, 0.35) !important;
+  color: #f1f5f9 !important;
+}
+
+@keyframes pulse-turn {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+/* Team Turn Timer Bar */
+.team-turn-timer-box {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 3px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.team-turn-timer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.turn-timer-label {
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: #64748b;
+  letter-spacing: 0.03em;
+}
+
+.turn-timer-sec {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #f59e0b;
+}
+
+.turn-timer-track {
+  width: 100%;
+  height: 5px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.turn-timer-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.1s linear;
+}
+
+.turn-timer-fill.red {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+.turn-timer-fill.blue {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+.turn-timer-fill.urgent {
+  background: #dc2626 !important;
+  animation: pulse-timer-fill 0.4s infinite alternate;
+}
+
+@keyframes pulse-timer-fill {
+  from { opacity: 1; }
+  to { opacity: 0.55; }
+}
+
+/* Flash Turn Pass Banner across Center Arena */
+.turn-pass-banner {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-60px);
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: #ffffff;
+  padding: 7px 20px;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 900;
+  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4);
+  border: 2.5px solid #fef08a;
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+}
+
+.turn-pass-banner.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Team Header Card */
+.team-header-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 2px solid transparent;
+}
+
+.team-panel.red .team-header-card {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border-color: #f87171;
+  color: white;
+}
+
+.team-panel.blue .team-header-card {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border-color: #60a5fa;
+  color: white;
+}
+
+.team-avatar-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-avatar-bubble {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  border: 2px solid #ffffff;
+  flex-shrink: 0;
+}
+
+.team-name-title {
+  font-size: 0.95rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.team-animal-sub {
+  font-size: 0.68rem;
+  font-weight: 800;
+  opacity: 0.92;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.team-score-badge {
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(4px);
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+
+/* Progress Step Tracker in Team Panel */
+.team-step-meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+}
+
+.team-panel.red .team-step-meter {
+  border-color: #fca5a5;
+  color: #991b1b;
+  background: #fef2f2;
+}
+
+.team-panel.blue .team-step-meter {
+  border-color: #93c5fd;
+  color: #1e40af;
+  background: #eff6ff;
+}
+
+/* ==========================================================================
+   SPELLING QUESTION BOX (Compact & Child-Friendly)
+   ========================================================================== */
+.question-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  padding: 6px 8px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.team-panel.red .question-card {
+  border-color: #fca5a5;
+}
+
+.team-panel.blue .question-card {
+  border-color: #93c5fd;
+}
+
+.question-badge {
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.team-panel.red .question-badge {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.team-panel.blue .question-badge {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* Compact Spelling Word Tiles */
+.spelling-tiles-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 2px 0;
+  min-height: 48px;
+}
+
+.letter-tile {
+  width: 36px;
+  height: 44px;
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-bottom: 3.5px solid #94a3b8;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: #0f172a;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.letter-tile.missing {
+  background: #fef08a;
+  border-color: #f59e0b;
+  border-bottom: 3.5px solid #d97706;
+  color: #b45309;
+  animation: pulse-missing 1.2s infinite ease-in-out;
+  cursor: pointer;
+}
+
+@keyframes pulse-missing {
+  0%, 100% { transform: translateY(0); box-shadow: 0 3px 6px rgba(245, 158, 11, 0.25); }
+  50% { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(245, 158, 11, 0.45); }
+}
+
+.letter-tile.filled {
+  background: #bbf7d0;
+  border-color: #22c55e;
+  border-bottom: 3.5px solid #16a34a;
+  color: #15803d;
+  animation: bounce-fill 0.4s ease;
+}
+
+@keyframes bounce-fill {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* Word Hint */
+.word-hint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  text-align: center;
+  background: #f8fafc;
+  padding: 3px 8px;
+  border-radius: 6px;
+  width: 100%;
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   INTERACTIVE ANSWER CONTROLS (Compact & Responsive)
+   ========================================================================== */
+.answer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.answer-section-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #64748b;
+  text-align: center;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* 4 Quick-Pick Letter Bubbles */
+.letter-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.option-btn {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-bottom: 4px solid #94a3b8;
+  border-radius: 12px;
+  padding: 8px 4px;
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #0f172a;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.08s ease;
+  position: relative;
+}
+
+.option-btn:hover {
+  transform: translateY(-2px);
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.option-btn:active,
+.option-btn.pressed {
+  transform: translateY(3px);
+  border-bottom-width: 1.5px;
+  background: #f1f5f9;
+}
+
+.option-btn .hotkey-hint {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #94a3b8;
+  letter-spacing: 0.03em;
+}
+
+/* Team-colored Hover/Focus for Options */
+.team-panel.red .option-btn:hover {
+  border-color: #ef4444;
+}
+
+.team-panel.blue .option-btn:hover {
+  border-color: #3b82f6;
+}
+
+/* Correct / Wrong Option States */
+.option-btn.correct {
+  background: #22c55e !important;
+  border-color: #86efac !important;
+  border-bottom-color: #15803d !important;
+  color: #ffffff !important;
+  animation: option-pop 0.4s ease;
+}
+
+.option-btn.wrong {
+  background: #ef4444 !important;
+  border-color: #fca5a5 !important;
+  border-bottom-color: #b91c1c !important;
+  color: #ffffff !important;
+  animation: option-shake 0.4s ease;
+}
+
+@keyframes option-pop {
+  0% { transform: scale(0.9); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes option-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* Round Feedback Toast Bar */
+.round-feedback-bar {
+  padding: 4px 8px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 900;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.round-feedback-bar.idle {
+  background: #f8fafc;
+  color: #64748b;
+  border: 1.5px solid #e2e8f0;
+}
+
+.round-feedback-bar.correct {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1.5px solid #86efac;
+}
+
+.round-feedback-bar.wrong {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1.5px solid #fca5a5;
+}
+
+/* Smartboard Full A-Z Keypad Drawer */
+.full-keyboard-toggle {
+  background: #f1f5f9;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  width: 100%;
+}
+
+.full-keyboard-toggle:hover {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.full-az-keyboard {
+  display: none;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  padding: 4px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1.5px solid #e2e8f0;
+}
+
+.full-az-keyboard.active {
+  display: grid;
+}
+
+.az-key-btn {
+  height: 24px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-bottom: 2px solid #94a3b8;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #1e293b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.08s ease;
+}
+
+.az-key-btn:active,
+.az-key-btn.pressed {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+}
+
+/* ==========================================================================
+   CENTER RACE TRACK ARENA
+   ========================================================================== */
+.race-arena-center {
+  grid-column: 2;
+  background: var(--bg-sky);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Floating Clouds in Sky */
+.sky-cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  filter: blur(0.5px);
+  pointer-events: none;
+  animation: float-clouds linear infinite;
+}
+
+@keyframes float-clouds {
+  from { transform: translateX(-150px); }
+  to { transform: translateX(110vw); }
+}
+
+/* Green Rolling Hills Backdrop */
+.hills-backdrop {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 82%;
+  background: linear-gradient(180deg, #86efac 0%, #4ade80 40%, #22c55e 100%);
+  border-top-left-radius: 50% 12%;
+  border-top-right-radius: 50% 12%;
+  z-index: 1;
+}
+
+/* Center HUD Round Announcer */
+.race-center-hud {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.round-announcer-banner {
+  background: #ffffff;
+  border: 2.5px solid #f59e0b;
+  border-radius: 999px;
+  padding: 4px 16px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #b45309;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   PARALLEL RACING TRACKS (Compact, Child-Friendly & Beautiful)
+   ========================================================================== */
+.tracks-wrapper {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  top: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  z-index: 10;
+  gap: 10px;
+}
+
+/* Track Lane Base */
+.race-lane {
+  position: relative;
+  height: 47%;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  padding: 0 20px 0 65px;
+  overflow: visible;
+}
+
+/* Rabbit Lane (Top Track - Red Team) */
+.race-lane.rabbit-lane {
+  background: linear-gradient(180deg, #fdba74 0%, #f97316 40%, #ea580c 100%);
+  border: 3.5px solid #fed7aa;
+}
+
+.race-lane.rabbit-lane::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background: repeating-linear-gradient(90deg, #22c55e, #22c55e 12px, #16a34a 12px, #16a34a 24px);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+/* Tortoise Lane (Bottom Track - Blue Team) */
+.race-lane.tortoise-lane {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 40%, #0369a1 100%);
+  border: 3.5px solid #bae6fd;
+}
+
+.race-lane.tortoise-lane::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background: repeating-linear-gradient(90deg, #10b981, #10b981 12px, #059669 12px, #059669 24px);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+/* Starting Line Flag */
+.lane-start-flag {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: 10px;
+  padding: 4px 8px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: #0f172a;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  z-index: 5;
+}
+
+/* Finish Line Arch - Kid-Friendly Gold Checkerboard Column */
+.lane-finish-arch {
+  position: absolute;
+  right: 10px;
+  top: -8px;
+  bottom: -8px;
+  width: 44px;
+  background: repeating-conic-gradient(
+    #ffffff 0% 25%,
+    #0f172a 0% 50%
+  ) 50% / 10px 10px;
+  border: 3px solid #facc15;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+  z-index: 15;
+}
+
+.finish-trophy-badge {
+  font-size: 1.4rem;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+  animation: trophy-bounce 1.5s infinite ease-in-out;
+}
+
+@keyframes trophy-bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* Stepping Stone Waypoints */
+.milestones-track {
+  position: absolute;
+  left: 80px;
+  right: 65px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stepping-stone {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2.5px solid #cbd5e1;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #334155;
+  position: relative;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.stepping-stone.passed {
+  background: #fef08a;
+  border-color: #f59e0b;
+  color: #92400e;
+  transform: scale(0.9);
+}
+
+.stepping-stone.active {
+  transform: scale(1.15);
+  border-width: 4px;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.9);
+}
+
+.rabbit-lane .stepping-stone.active {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #dc2626;
+}
+
+.tortoise-lane .stepping-stone.active {
+  background: #dbeafe;
+  border-color: #3b82f6;
+  color: #2563eb;
+}
+
+.stepping-stone.finish {
+  background: #fef08a;
+  border-color: #f59e0b;
+  color: #92400e;
+  font-size: 1.25rem;
+}
+
+/* Dash Trail Line */
+.track-trail-line {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 50%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   ANIMATED RUNNER CHARACTERS (RABBIT & TORTOISE)
+   ========================================================================== */
+.racer-character {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -65%);
+  width: 76px;
+  height: 76px;
+  z-index: 25;
+  transition: left 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+/* Rabbit SVG / Canvas Graphic */
+.rabbit-character svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22));
+}
+
+/* Tortoise SVG / Canvas Graphic */
+.tortoise-character svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.22));
+}
+
+/* Idle Breathing Animations */
+.rabbit-character.idle {
+  animation: rabbit-breathe 1.8s infinite ease-in-out;
+}
+
+@keyframes rabbit-breathe {
+  0%, 100% { transform: translate(-50%, -65%) scale(1); }
+  50% { transform: translate(-50%, -68%) scale(1.03); }
+}
+
+.tortoise-character.idle {
+  animation: tortoise-breathe 2.4s infinite ease-in-out;
+}
+
+@keyframes tortoise-breathe {
+  0%, 100% { transform: translate(-50%, -65%) scale(1); }
+  50% { transform: translate(-50%, -63%) scale(1.02); }
+}
+
+/* Leaping Hop Animation when Rabbit moves 1 step */
+.rabbit-character.hopping {
+  animation: rabbit-leap 0.65s ease-out;
+}
+
+@keyframes rabbit-leap {
+  0% { transform: translate(-50%, -65%) scale(1) rotate(0deg); }
+  35% { transform: translate(-50%, -120%) scale(1.15) rotate(12deg); }
+  70% { transform: translate(-50%, -75%) scale(0.95) rotate(-6deg); }
+  100% { transform: translate(-50%, -65%) scale(1) rotate(0deg); }
+}
+
+/* Scuttle Crawl Animation when Tortoise moves 1 step */
+.tortoise-character.crawling {
+  animation: tortoise-dash 0.65s ease-out;
+}
+
+@keyframes tortoise-dash {
+  0% { transform: translate(-50%, -65%) rotate(0deg); }
+  25% { transform: translate(-50%, -75%) rotate(-8deg); }
+  50% { transform: translate(-50%, -65%) rotate(8deg); }
+  75% { transform: translate(-50%, -72%) rotate(-4deg); }
+  100% { transform: translate(-50%, -65%) rotate(0deg); }
+}
+
+/* Motion Dust Cloud */
+.motion-dust {
+  position: absolute;
+  bottom: 12px;
+  left: 20%;
+  width: 32px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  opacity: 0;
+}
+
+.hopping .motion-dust,
+.crawling .motion-dust {
+  animation: poof-dust 0.5s ease-out forwards;
+}
+
+@keyframes poof-dust {
+  0% { opacity: 0.8; transform: scale(0.5); }
+  100% { opacity: 0; transform: scale(1.8) translateX(-20px); }
+}
+
+/* Racer Nametag & Distance Badge */
+.racer-bubble-tag {
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  border: 1.5px solid #cbd5e1;
+}
+
+.rabbit-lane .racer-bubble-tag {
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+.tortoise-lane .racer-bubble-tag {
+  color: #2563eb;
+  border-color: #93c5fd;
+}
+
+/* ==========================================================================
+   FULL SCREEN VICTORY CELEBRATION MODAL
+   ========================================================================== */
+.victory-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.victory-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.victory-card {
+  background: #ffffff;
+  border-radius: 32px;
+  padding: 36px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  border: 6px solid #f59e0b;
+  max-width: 520px;
+  width: 90%;
+  animation: victory-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+@keyframes victory-pop {
+  0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.victory-trophy-icon {
+  font-size: 4.5rem;
+  filter: drop-shadow(0 6px 12px rgba(245, 158, 11, 0.4));
+  animation: trophy-bounce 1.5s infinite ease-in-out;
+}
+
+.victory-animal-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border: 4px solid #ffffff;
+}
+
+.victory-animal-avatar.rabbit {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  border-color: #ef4444;
+}
+
+.victory-animal-avatar.tortoise {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  border-color: #3b82f6;
+}
+
+.victory-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.victory-subtitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #64748b;
+}
+
+.victory-stats-row {
+  display: flex;
+  gap: 14px;
+  margin: 6px 0;
+}
+
+.victory-stat-pill {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+.victory-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.btn-victory-replay {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  border: none;
+  border-bottom: 5px solid #15803d;
+  color: white;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 900;
+  padding: 12px 28px;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(34, 197, 94, 0.35);
+  transition: all 0.1s ease;
+}
+
+.btn-victory-replay:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(34, 197, 94, 0.45);
+}
+
+.btn-victory-replay:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.btn-victory-exit {
+  background: #f1f5f9;
+  border: 2px solid #cbd5e1;
+  border-bottom: 4px solid #94a3b8;
+  color: #334155;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 800;
+  padding: 12px 22px;
+  border-radius: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  transition: all 0.1s ease;
+}
+
+.btn-victory-exit:hover {
+  background: #ffffff;
+}
+
+.btn-victory-exit:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* Confetti Canvas */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+}
+
+/* ==========================================================================
+   RESPONSIVE LAYOUT (SMARTBOARDS, TABLETS, LAPTOPS)
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .spelling-race-arena {
+    grid-template-columns: 290px 1fr 290px;
+  }
+  .letter-tile {
+    width: 40px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+  .option-btn {
+    padding: 12px 6px;
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 850px) {
+  .spelling-race-arena {
+    grid-template-rows: 56px 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+  .race-arena-center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 280px;
+  }
+  .team-panel.red {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .team-panel.blue {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+/* Unlock body scroll on tablets/phones & stack teams on mobile */
+@media (max-width: 850px) {
+  html, body {
+    height: auto !important;
+    min-height: 100dvh;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+  }
+  .spelling-race-arena {
+    height: auto !important;
+    min-height: 100dvh;
+    overflow-y: visible !important;
+    padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  }
+  .option-btn {
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 639px) {
+  .spelling-race-arena {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto auto auto auto !important;
+    gap: 10px;
+    padding: max(8px, env(safe-area-inset-top, 0px)) 10px max(20px, env(safe-area-inset-bottom, 0px));
+  }
+  .race-arena-center {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    min-height: 220px;
+  }
+  .team-panel.red {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+  }
+  .team-panel.blue {
+    grid-column: 1 !important;
+    grid-row: 4 !important;
+  }
+  .letter-tile {
+    width: clamp(32px, 10vw, 44px);
+    height: clamp(42px, 12vw, 52px);
+    font-size: clamp(1.25rem, 5vw, 1.55rem);
+  }
+  .option-btn {
+    min-height: 54px;
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

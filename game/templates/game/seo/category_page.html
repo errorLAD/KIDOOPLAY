@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ cat.seo_title }}{% endblock %}
+{% block meta_description %}{{ cat.meta_description }}{% endblock %}
+{% block meta_keywords %}{{ cat.h1 }}, free kids games, educational games, KiddoPlay, KiddoPlay.in{% endblock %}
+{% block canonical_url %}{{ canonical_url }}{% endblock %}
+{% block og_title %}{{ cat.seo_title }}{% endblock %}
+{% block og_description %}{{ cat.meta_description }}{% endblock %}
+{% block og_url %}{{ canonical_url }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/landing.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/site_footer.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/info_pages.css' %}?v=20261228_3">
+<link rel="stylesheet" href="{% static 'css/seo_pages.css' %}?v=20261228_1">
+<link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
+{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>
+<script type="application/ld+json">{{ item_list_ld|safe }}</script>
+<script type="application/ld+json">{{ faq_ld|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<div class="lc-page kp-info-page">
+  <header class="lc-header" id="top">
+    <a href="{% url 'game:index' %}" class="lc-brand" aria-label="KiddoPlay – Home">
+      <img src="{% static 'images/kiddoplay-logo.svg' %}?v=20261228_1" alt="KiddoPlay" class="lc-logo-img" width="210" height="48">
+    </a>
+    <button type="button" class="kp-nav-toggle" data-kp-nav-toggle aria-expanded="false" aria-controls="kpCatNav" aria-label="Toggle navigation menu">
+      <span class="kp-hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="lc-nav" id="kpCatNav" aria-label="Primary navigation">
+      <a href="{% url 'game:index' %}" class="lc-nav-link">Home</a>
+      <a href="{% url 'game:cat_educational' %}" class="lc-nav-link"{% if cat.slug == "educational-games" %} aria-current="page"{% endif %}>All Games</a>
+      <a href="{% url 'game:math_tables_hub' %}" class="lc-nav-link">Math Tables</a>
+      <a href="{% url 'game:table_world' %}" class="lc-nav-link">Table World</a>
+      <a href="{% url 'game:parents' %}" class="lc-nav-link">Parents &amp; Teachers</a>
+      <a href="{% url 'game:faq' %}" class="lc-nav-link">FAQs</a>
+    </nav>
+  </header>
+
+  <section class="kp-info-hero">
+    <div class="kp-hero-content">
+      <span class="kp-hero-eyebrow">{{ cat.eyebrow }}</span>
+      <h1 class="kp-info-hero-title">{{ cat.h1 }}</h1>
+      <p class="kp-info-hero-sub">{{ cat.intro }}</p>
+    </div>
+    <div class="lc-grass-curve" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+        <rect x="0" y="0" width="1440" height="44" fill="#b6e4fe"/>
+        <path d="M0 10 Q 720 34 1440 10 L 1440 44 L 0 44 Z" fill="#fffdf5"/>
+        <path d="M0 0 Q 720 34 1440 0 L 1440 16 Q 720 50 0 16 Z" fill="#70dc67"/>
+      </svg>
+    </div>
+  </section>
+
+  <main class="kp-info-main kp-seo-main">
+    <nav class="kp-breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'game:index' %}">Home</a>
+      <span aria-hidden="true">›</span>
+      {% if cat.slug != "educational-games" %}
+      <a href="{% url 'game:cat_educational' %}">Educational Games</a>
+      <span aria-hidden="true">›</span>
+      {% endif %}
+      <span aria-current="page">{{ cat.h1 }}</span>
+    </nav>
+
+    {% if cat.age_roadmap %}
+    <section class="kp-info-card kp-mb">
+      <h2>Age-by-Age Learning Roadmap (2–12 Years)</h2>
+      <div class="kp-roadmap-grid">
+        {% for item in cat.age_roadmap %}
+        <div class="kp-soft-card is-blue">
+          <h3>{{ item.stage }}</h3>
+          <p>{{ item.focus }}</p>
+          <a href="{{ item.hub_url }}" class="kp-mini-btn">{{ item.hub_label }} →</a>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="kp-info-card">
+      <div class="kp-tbl-head">
+        <h2>Playable Games ({{ games|length }})</h2>
+        <div class="kp-age-filter" role="group" aria-label="Filter by age">
+          <button type="button" class="kp-mini-btn is-active" data-age-filter="all">All Ages</button>
+          <button type="button" class="kp-mini-btn" data-age-filter="2-5">2–5</button>
+          <button type="button" class="kp-mini-btn" data-age-filter="6-9">6–9</button>
+          <button type="button" class="kp-mini-btn" data-age-filter="9-12">9–12</button>
+        </div>
+      </div>
+
+      <div class="kp-cat-games-grid" id="kpCatGamesGrid">
+        {% for g in games %}
+        <a href="{{ g.url_path }}" class="kp-game-tile" data-min="{{ g.age_min }}" data-max="{{ g.age_max }}">
+          <div class="kp-gt-top">
+            <span class="kp-gt-emoji" aria-hidden="true">{{ g.emoji }}</span>
+            <span class="kp-gt-age">{{ g.age_group }}</span>
+          </div>
+          <h3 class="kp-gt-title">{{ g.name }}</h3>
+          <p class="kp-gt-desc">{{ g.summary }}</p>
+          <span class="kp-gt-cta">Play Free →</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="kp-info-card kp-mt">
+      <h2>Educational Benefits</h2>
+      <ul>
+        {% for b in cat.benefits %}
+        <li>{{ b }}</li>
+        {% endfor %}
+      </ul>
+
+      {% if cat.faqs %}
+      <h2>Frequently Asked Questions</h2>
+      {% for q, a in cat.faqs %}
+      <div class="kp-seo-faq-item">
+        <h3>{{ q }}</h3>
+        <p>{{ a }}</p>
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      <h2>Explore Related Learning Categories</h2>
+      <div class="kp-link-chips">
+        {% for rc in related_cats %}
+        <a href="{{ rc.url_path }}">{{ rc.h1 }}</a>
+        {% endfor %}
+        <a href="{% url 'game:math_tables_hub' %}">Math Tables 1–20</a>
+      </div>
+    </section>
+  </main>
+
+  {% include "game/partials/site_footer.html" %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/responsive_nav.js' %}?v=20261228_1" defer></script>
+<script>
+(function () {
+  const btns = document.querySelectorAll('[data-age-filter]');
+  const tiles = document.querySelectorAll('#kpCatGamesGrid .kp-game-tile');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.ageFilter;
+      btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      tiles.forEach((tile) => {
+        if (f === 'all') { tile.hidden = false; return; }
+        const [fMin, fMax] = f.split('-').map(Number);
+        const gMin = Number(tile.dataset.min);
+        const gMax = Number(tile.dataset.max);
+        tile.hidden = !(gMin <= fMax && gMax >= fMin);
+      });
+    });
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,247 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Junior Learners (Ages 6–9) – KiddoPlay | Think, Learn &amp; Play</title>
+  <meta name="description" content="Explore interactive maths, English, science, general knowledge, logic, and computer games for kids aged 6–9 on KiddoPlay (KiddoPlay.in).">
+  <meta name="keywords" content="Junior Learners, learning games ages 6-9, maths games, English games, science games, KiddoPlay, KiddoPlay.in">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://kiddoplay.in/junior-learners/">
+  <meta property="og:site_name" content="KiddoPlay">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Junior Learners (Ages 6–9) – KiddoPlay">
+  <meta property="og:description" content="Interactive maths, English, science, GK, logic, and computer games for kids aged 6–9 on KiddoPlay.in.">
+  <meta property="og:url" content="https://kiddoplay.in/junior-learners/">
+  <meta property="og:image" content="https://kiddoplay.in/static/images/kiddoplay-og.png">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32.png' %}?v=20261228_1">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}?v=20261228_1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="{% static 'css/junior_learners.css' %}?v=20261227_1">
+  {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
+  {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
+  {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
+</head>
+<body>
+  <canvas id="jlConfetti" class="jl-confetti" aria-hidden="true"></canvas>
+
+  <div class="jl-app">
+    <!-- Top Header Bar -->
+    <header class="jl-topbar">
+      <div class="jl-topbar-left">
+        <button type="button" id="jlBackBtn" class="jl-top-btn jl-btn-back" hidden aria-label="Back to Junior Learners Hub">
+          <span aria-hidden="true">⬅</span>
+          <span class="jl-lbl">Back</span>
+        </button>
+        <a href="{% url 'game:index' %}" id="jlHomeLink" class="jl-top-btn jl-btn-home" aria-label="Back to KiddoPlay Home">
+          <img src="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1" alt="" width="20" height="20" style="display:block;border-radius:5px;">
+          <span class="jl-lbl">KiddoPlay</span>
+        </a>
+        <button type="button" id="jlBrandBtn" class="jl-brand" aria-label="Junior Learners Home">
+          <span class="jl-brand-ico" aria-hidden="true">🚀</span>
+          <span class="jl-brand-text">Junior Learners</span>
+          <span class="jl-brand-age">6–9</span>
+        </button>
+      </div>
+
+      <div class="jl-topbar-right">
+        <div class="jl-stat-chip jl-chip-star" title="Total Stars">
+          <span aria-hidden="true">⭐</span>
+          <span id="jlTotalStars">0</span>
+        </div>
+        <button type="button" id="jlBadgesBtn" class="jl-stat-chip jl-chip-badge" title="View Badges" aria-label="View achievements and badges">
+          <span aria-hidden="true">🏆</span>
+          <span id="jlBadgeCount">0/8</span>
+        </button>
+        <button type="button" id="jlSoundBtn" class="jl-top-btn jl-btn-sound" aria-label="Toggle Sound Effects" aria-pressed="true">
+          <span id="jlSoundIco" aria-hidden="true">🔊</span>
+        </button>
+        <button type="button" id="jlParentsBtn" class="jl-parents-btn" aria-label="Parent settings">
+          <span aria-hidden="true">🔒</span>
+          <span class="jl-lbl">Parents</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ══════════════ HUB SCREEN ══════════════ -->
+    <main id="jlScreenHub" class="jl-screen active">
+      <section class="jl-hero">
+        <div class="jl-hero-copy">
+          <span class="jl-hero-pill">Ages 6–9</span>
+          <h1 class="jl-hero-title">Think, Learn &amp; Play!</h1>
+          <p class="jl-hero-sub">Pick your level, explore 6 subjects, and beat 10 interactive games.</p>
+          <div class="jl-diff-bar" role="radiogroup" aria-label="Difficulty level">
+            <button type="button" class="jl-diff-btn" data-diff="easy" role="radio" aria-checked="false">🌱 Easy <span>Ages 6–7</span></button>
+            <button type="button" class="jl-diff-btn active" data-diff="medium" role="radio" aria-checked="true">⚡ Medium <span>Ages 7–8</span></button>
+            <button type="button" class="jl-diff-btn" data-diff="hard" role="radio" aria-checked="false">🔥 Hard <span>Ages 8–9</span></button>
+          </div>
+        </div>
+        <div class="jl-hero-progress">
+          <div class="jl-hp-row">
+            <span class="jl-hp-label">Your Progress</span>
+            <strong id="jlProgressPct">0%</strong>
+          </div>
+          <div class="jl-progress-track">
+            <div id="jlProgressFill" class="jl-progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="jl-hp-stats">
+            <div><strong id="jlGamesPlayed">0</strong><span>Played</span></div>
+            <div><strong id="jlBestStreak">0</strong><span>Best Streak</span></div>
+            <div><strong id="jlHubBadges">0</strong><span>Badges</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 Featured Interactive Games -->
+      <section class="jl-section" aria-labelledby="jlGamesHeading">
+        <h2 id="jlGamesHeading" class="jl-section-title">
+          <span aria-hidden="true">🎮</span> 10 Playable Games
+        </h2>
+        <div id="jlGamesGrid" class="jl-games-grid"></div>
+      </section>
+
+      <!-- 6 Learning Categories -->
+      <section class="jl-section" aria-labelledby="jlCatsHeading">
+        <h2 id="jlCatsHeading" class="jl-section-title">
+          <span aria-hidden="true">📚</span> 6 Learning Categories
+        </h2>
+        <div id="jlCatsGrid" class="jl-cats-grid"></div>
+      </section>
+    </main>
+
+    <!-- ══════════════ CATEGORY EXPLORER SCREEN ══════════════ -->
+    <section id="jlScreenCat" class="jl-screen" aria-live="polite">
+      <div class="jl-stage-head">
+        <div class="jl-stage-title-wrap">
+          <span id="jlCatIcon" class="jl-stage-icon" aria-hidden="true"></span>
+          <div>
+            <h2 id="jlCatTitle" class="jl-stage-title"></h2>
+            <p id="jlCatSub" class="jl-stage-sub"></p>
+          </div>
+        </div>
+        <div class="jl-stage-actions">
+          <div class="jl-mini-diff" id="jlCatDiffBar"></div>
+        </div>
+      </div>
+
+      <div id="jlCatTabs" class="jl-tabs-row"></div>
+      <div id="jlCatBody" class="jl-stage-panel"></div>
+    </section>
+
+    <!-- ══════════════ GAME ARENA SCREEN ══════════════ -->
+    <section id="jlScreenGame" class="jl-screen" aria-live="polite">
+      <div class="jl-stage-head">
+        <div class="jl-stage-title-wrap">
+          <span id="jlGameIcon" class="jl-stage-icon" aria-hidden="true"></span>
+          <div>
+            <h2 id="jlGameTitle" class="jl-stage-title"></h2>
+            <p id="jlGameSub" class="jl-stage-sub"></p>
+          </div>
+        </div>
+        <div class="jl-stage-actions">
+          <div class="jl-hud-pill" id="jlGameScorePill">Score: <strong id="jlGameScore">0</strong></div>
+          <div class="jl-hud-pill jl-hud-streak" id="jlGameStreakPill">🔥 <strong id="jlGameStreak">0</strong></div>
+          <button type="button" id="jlGameRestartBtn" class="jl-pill-btn jl-pill-sky">🔄 Restart</button>
+        </div>
+      </div>
+
+      <div class="jl-progress-track jl-game-progress">
+        <div id="jlGameProgressFill" class="jl-progress-fill" style="width: 0%"></div>
+      </div>
+
+      <div id="jlGameBody" class="jl-stage-panel jl-game-panel"></div>
+    </section>
+
+    <footer style="text-align:center;padding:16px 12px 8px;font-size:0.84rem;font-weight:600;color:#334155;">
+      <strong>KiddoPlay – Play. Learn. Grow.</strong> &bull; © {% now "Y" %} KiddoPlay.in. All rights reserved.
+    </footer>
+  </div>
+
+  <!-- Feedback Toast -->
+  <div id="jlToast" class="jl-toast" role="status" aria-live="assertive" hidden></div>
+
+  <!-- Round Complete / Results Modal -->
+  <div id="jlResultModal" class="jl-modal-overlay" hidden>
+    <div class="jl-modal-card jl-result-card" role="dialog" aria-modal="true" aria-labelledby="jlResultTitle">
+      <div id="jlResultEmoji" class="jl-result-emoji" aria-hidden="true">🏆</div>
+      <h2 id="jlResultTitle" class="jl-result-title">Awesome Job!</h2>
+      <p id="jlResultMsg" class="jl-result-msg"></p>
+      <div id="jlResultStars" class="jl-result-stars" aria-label="Stars earned">⭐⭐⭐</div>
+      <div class="jl-result-stats">
+        <div><strong id="jlResScore">0</strong><span>Score</span></div>
+        <div><strong id="jlResBest">0</strong><span>Best Streak</span></div>
+      </div>
+      <div id="jlNewBadgeBox" class="jl-new-badge" hidden></div>
+      <div class="jl-modal-btns">
+        <button type="button" id="jlPlayAgainBtn" class="jl-btn jl-btn-green">Play Again</button>
+        <button type="button" id="jlResultHubBtn" class="jl-btn jl-btn-yellow">Back to Hub</button>
+      </div>
+      <p style="margin-top:12px;font-size:0.82rem;font-weight:700;color:#475569;">KiddoPlay – Play. Learn. Grow. &bull; KiddoPlay.in</p>
+    </div>
+  </div>
+
+  <!-- Badges & Achievements Modal -->
+  <div id="jlBadgesModal" class="jl-modal-overlay" hidden>
+    <div class="jl-modal-card jl-wide-card" role="dialog" aria-modal="true" aria-labelledby="jlBadgesTitle">
+      <button type="button" id="jlBadgesCloseBtn" class="jl-modal-close" aria-label="Close">✕</button>
+      <h2 id="jlBadgesTitle" class="jl-modal-title">🏆 Achievements &amp; Badges</h2>
+      <div id="jlBadgesGrid" class="jl-badges-grid"></div>
+    </div>
+  </div>
+
+  <!-- Grown-Ups Gate Modal -->
+  <div id="jlGateModal" class="jl-modal-overlay" hidden>
+    <div class="jl-modal-card" role="dialog" aria-modal="true" aria-labelledby="jlGateTitle">
+      <button type="button" id="jlGateCloseBtn" class="jl-modal-close" aria-label="Close">✕</button>
+      <h2 id="jlGateTitle" class="jl-modal-title">For Grown-Ups</h2>
+      <p class="jl-modal-sub">Solve this quick sum to open parent controls:</p>
+      <div id="jlGateQuestion" class="jl-gate-q">6 × 4 = ?</div>
+      <div id="jlGateOptions" class="jl-gate-opts"></div>
+      <div id="jlGateMsg" class="jl-gate-msg" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- Parent Settings Modal -->
+  <div id="jlParentModal" class="jl-modal-overlay" hidden>
+    <div class="jl-modal-card" role="dialog" aria-modal="true" aria-labelledby="jlParentTitle">
+      <button type="button" id="jlParentCloseBtn" class="jl-modal-close" aria-label="Close">✕</button>
+      <h2 id="jlParentTitle" class="jl-modal-title">Parent Settings</h2>
+      <div class="jl-setting-row">
+        <div>
+          <strong>Sound Effects</strong>
+          <p class="jl-setting-desc">Play cheerful chimes and button sounds.</p>
+        </div>
+        <button type="button" id="jlOptSfx" class="jl-toggle-btn" aria-pressed="true">On</button>
+      </div>
+      <div class="jl-setting-row">
+        <div>
+          <strong>Helpful Hints</strong>
+          <p class="jl-setting-desc">Show hint buttons inside word and logic games.</p>
+        </div>
+        <button type="button" id="jlOptHints" class="jl-toggle-btn" aria-pressed="true">On</button>
+      </div>
+      <div class="jl-safety-box">
+        <strong>Child Safety &amp; Privacy</strong>
+        <ul>
+          <li>No public chat or social features.</li>
+          <li>No external links inside gameplay.</li>
+          <li>No personal information collected.</li>
+          <li>No ads or third-party tracking; progress stays on this device.</li>
+        </ul>
+      </div>
+      <div class="jl-parent-footer">
+        <button type="button" id="jlResetBtn" class="jl-reset-btn">Reset Progress</button>
+        <button type="button" id="jlParentDoneBtn" class="jl-btn jl-btn-blue">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local scripts only (zero external requests) -->
+  <script src="{% static 'js/junior_learners_audio.js' %}?v=20261227_2"></script>
+  <script src="{% static 'js/junior_learners_data.js' %}?v=20261227_2"></script>
+  <script src="{% static 'js/junior_learners.js' %}?v=20261227_2"></script>
+{% include "game/partials/game_seo_section.html" %}
+</body>
+</html>

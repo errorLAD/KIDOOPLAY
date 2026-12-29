@@ -1,0 +1,92 @@
+{% load static %}
+<!-- Official KiddoPlay Four-Column Site Footer (Responsive: 4-col Desktop / 2-col Tablet / Accordion Mobile) -->
+<footer class="kp-footer" role="contentinfo">
+  <div class="kp-footer-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 40" preserveAspectRatio="none">
+      <path d="M0 24 Q 360 0 720 20 T 1440 14 L 1440 40 L 0 40 Z" fill="#0f1c38"/>
+    </svg>
+  </div>
+
+  <div class="kp-footer-inner">
+    <div class="kp-footer-grid">
+      <!-- Column 1 – KiddoPlay -->
+      <div class="kp-footer-brand-col">
+        <a href="{% url 'game:index' %}" class="kp-footer-logo-link" aria-label="KiddoPlay – Play. Learn. Grow. Homepage">
+          <img src="{% static 'images/kiddoplay-logo-light.svg' %}?v=20261228_1" alt="KiddoPlay" class="kp-footer-logo-img" width="210" height="48" loading="lazy">
+        </a>
+        <p class="kp-footer-tagline">Play. Learn. Grow.</p>
+        <p class="kp-footer-about">
+          Making learning fun through interactive educational games for curious young minds.
+        </p>
+        <p class="kp-footer-domain">
+          <a href="{% url 'game:index' %}">KiddoPlay.in</a>
+        </p>
+        <div class="kp-footer-badges" aria-label="Platform highlights">
+          <span class="kp-footer-badge">Ages 2–12</span>
+          <span class="kp-footer-badge">Ad-Free</span>
+          <span class="kp-footer-badge">Classroom Ready</span>
+        </div>
+      </div>
+
+      <!-- Column 2 – Explore Games -->
+      <nav class="kp-footer-col is-open" data-kp-footer-col aria-label="Explore Games">
+        <h3 class="kp-footer-heading kp-footer-heading-desktop">Explore Games</h3>
+        <button type="button" class="kp-footer-toggle" aria-expanded="true" aria-controls="kpFooterGames">
+          <span>Explore Games</span>
+          <span class="kp-footer-caret" aria-hidden="true">−</span>
+        </button>
+        <ul class="kp-footer-list" id="kpFooterGames">
+          <li><a href="{% url 'game:cat_educational' %}">All Games</a></li>
+          <li><a href="{% url 'game:cat_math' %}">Maths Games</a></li>
+          <li><a href="{% url 'game:math_tables_hub' %}">Math Tables (1–20)</a></li>
+          <li><a href="{% url 'game:cat_english' %}">English Games</a></li>
+          <li><a href="{% url 'game:cat_memory' %}">Memory Games</a></li>
+          <li><a href="{% url 'game:cat_brain' %}">Brain Games</a></li>
+          <li><a href="{% url 'game:cat_gk' %}">General Knowledge</a></li>
+          <li><a href="{% url 'game:cat_multiplayer' %}">Multiplayer Games</a></li>
+        </ul>
+      </nav>
+
+      <!-- Column 3 – Learning by Age -->
+      <nav class="kp-footer-col" data-kp-footer-col aria-label="Learning by Age">
+        <h3 class="kp-footer-heading kp-footer-heading-desktop">Learning by Age</h3>
+        <button type="button" class="kp-footer-toggle" aria-expanded="false" aria-controls="kpFooterAges">
+          <span>Learning by Age</span>
+          <span class="kp-footer-caret" aria-hidden="true">+</span>
+        </button>
+        <ul class="kp-footer-list" id="kpFooterAges">
+          <li><a href="{% url 'game:little_learners' %}">Ages 2–5</a></li>
+          <li><a href="{% url 'game:junior_learners' %}">Ages 6–9</a></li>
+          <li><a href="{% url 'game:smart_learners' %}">Ages 9–12</a></li>
+          <li><a href="{% url 'game:parents' %}">Parents &amp; Teachers</a></li>
+        </ul>
+      </nav>
+
+      <!-- Column 4 – Company & Support -->
+      <nav class="kp-footer-col" data-kp-footer-col aria-label="Company and Support">
+        <h3 class="kp-footer-heading kp-footer-heading-desktop">Company &amp; Support</h3>
+        <button type="button" class="kp-footer-toggle" aria-expanded="false" aria-controls="kpFooterSupport">
+          <span>Company &amp; Support</span>
+          <span class="kp-footer-caret" aria-hidden="true">+</span>
+        </button>
+        <ul class="kp-footer-list" id="kpFooterSupport">
+          <li><a href="{% url 'game:about' %}">About Us</a></li>
+          <li><a href="{% url 'game:contact' %}">Contact Us</a></li>
+          <li><a href="{% url 'game:faq' %}">FAQs</a></li>
+          <li><a href="{% url 'game:child_safety' %}">Child Safety</a></li>
+          <li><a href="{% url 'game:privacy' %}">Privacy Policy</a></li>
+          <li><a href="{% url 'game:terms' %}">Terms &amp; Conditions</a></li>
+          <li><a href="{% url 'game:cookies' %}">Cookie Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="kp-footer-bottom">
+      <div class="kp-footer-legal">
+        <span>© {% now "Y" %} KiddoPlay.in. All rights reserved.</span>
+        <span class="kp-footer-heart">Made with <span role="img" aria-label="love">❤️</span> for curious young minds.</span>
+      </div>
+      <a href="#top" class="kp-footer-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Back to top</a>
+    </div>
+  </div>
+</footer>
