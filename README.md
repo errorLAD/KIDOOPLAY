@@ -122,7 +122,7 @@ git push -u origin main
 1. Go to **Vercel Project → Settings → Domains**.
 2. Add `kiddoplay.in` and `www.kiddoplay.in`.
 3. Add the **exact DNS records shown by Vercel** in your domain registrar (do not use guessed DNS values).
-4. `vercel.json` permanently redirects `www.kiddoplay.in` → `https://kiddoplay.in`, applies security headers, caches `/static/` immutably for 30 days, and adds `X-Robots-Tag: noindex, nofollow, noarchive` on `*.vercel.app` preview deployments.
+4. Configure the primary domain redirect (`www.kiddoplay.in` → `kiddoplay.in`) in **Vercel → Settings → Domains** (do not duplicate it in `vercel.json`, which can cause a redirect loop). `vercel.json` applies security headers, caches `/static/` immutably for 30 days, and adds `X-Robots-Tag: noindex, nofollow, noarchive` on `*.vercel.app` preview deployments.
 
 ### Step 4: Post-Deployment SEO Verification
 1. Verify `https://kiddoplay.in` in **Google Search Console** and **Bing Webmaster Tools**.
