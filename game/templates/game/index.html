@@ -17,7 +17,7 @@
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/landing.css' %}?v=20261228_5">
+<link rel="stylesheet" href="{% static 'css/landing.css' %}?v=20261229_1">
 <link rel="stylesheet" href="{% static 'css/site_footer.css' %}?v=20261228_3">
 <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
 {% endblock %}
@@ -150,7 +150,7 @@
           </div>
         </div>
 
-        <div class="lc-join-card">
+        <div class="lc-join-card" hidden>
           <label for="joinRoomCode" class="lc-join-label">Student? Enter your 6-digit code</label>
           <div class="lc-join-row">
             <input
@@ -170,7 +170,7 @@
       </div>
 
       <!-- Tug-of-War Rope Illustration -->
-      <div class="lc-rope-stage" aria-hidden="true">
+      <div class="lc-rope-stage" aria-hidden="true" hidden>
         <svg class="lc-rope-svg" viewBox="0 0 1100 96" fill="none">
           <defs>
             <pattern id="ropeStripes" width="22" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">

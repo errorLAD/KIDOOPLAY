@@ -67,23 +67,31 @@
     }
 
     _initVoices() {
+      if (window.KiddoVoice) {
+        window.KiddoVoice.onReady(() => {
+          this.preferredVoice = window.KiddoVoice.pickVoice("en");
+        });
+        this.preferredVoice = window.KiddoVoice.pickVoice("en");
+        return;
+      }
       if (!("speechSynthesis" in window)) return;
       const pick = () => {
         const voices = window.speechSynthesis.getVoices() || [];
         if (!voices.length) return;
-        // Prefer natural/neural human-sounding English voices for fallback
+        // Prefer natural/neural human-sounding Indian English voices for fallback
         const score = (v) => {
           const lang = (v.lang || "").toLowerCase();
           const name = (v.name || "").toLowerCase();
           if (!lang.startsWith("en")) return -100;
           let s = 1;
+          if (lang.startsWith("en-in")) s += 60;
           if (name.includes("online (natural)") || name.includes("neural")) s += 40;
+          if (name.includes("neerja") || name.includes("ananya") || name.includes("kavya") || name.includes("veena") || name.includes("lekha") || name.includes("heera")) s += 35;
           if (name.includes("emma") || name.includes("ana") || name.includes("jenny") || name.includes("ava")) s += 20;
           if (name.includes("aria") || name.includes("sonia") || name.includes("libby") || name.includes("maisie")) s += 16;
           if (name.includes("google uk english female") || name.includes("google us english")) s += 14;
           if (name.includes("samantha") || name.includes("karen") || name.includes("moira")) s += 12;
-          if (name.includes("david") || name.includes("mark")) s -= 8;
-          if (lang === "en-us" || lang === "en-gb") s += 2;
+          if (name.includes("david") || name.includes("mark") || name.includes("ravi")) s -= 15;
           return s;
         };
         const sorted = voices.slice().sort((a, b) => score(b) - score(a));
@@ -185,16 +193,28 @@
 
     _speakBrowserFallback(text, token) {
       return new Promise((resolve) => {
-        if (token !== this.seqToken || !this.voiceEnabled || !("speechSynthesis" in window)) {
+        if (token !== this.seqToken || !this.voiceEnabled) {
+          resolve(false);
+          return;
+        }
+        if (window.KiddoVoice) {
+          window.KiddoVoice.speak(text, {
+            lang: "en",
+            rate: this.rate < 0.85 ? 0.84 : 0.92,
+            onEnd: () => resolve(true),
+          });
+          return;
+        }
+        if (!("speechSynthesis" in window)) {
           resolve(false);
           return;
         }
         try {
           const u = new SpeechSynthesisUtterance(String(text));
-          u.lang = (this.preferredVoice && this.preferredVoice.lang) || "en-US";
+          u.lang = (this.preferredVoice && this.preferredVoice.lang) || "en-IN";
           if (this.preferredVoice) u.voice = this.preferredVoice;
           // Natural pitch (1.0) avoids robotic/metallic SAPI5 distortion
-          u.rate = this.rate < 0.85 ? 0.84 : 0.94;
+          u.rate = this.rate < 0.85 ? 0.84 : 0.92;
           u.pitch = 1.0;
           u.volume = 1.0;
           u.onend = () => resolve(true);

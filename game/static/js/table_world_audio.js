@@ -29,6 +29,15 @@
     }
 
     initVoices() {
+      if (window.KiddoVoice) {
+        window.KiddoVoice.onReady((list) => {
+          this.voices = list || [];
+          this.hasHindiVoice = window.KiddoVoice.hasHindiVoice();
+        });
+        this.voices = window.KiddoVoice.refreshVoices();
+        this.hasHindiVoice = window.KiddoVoice.hasHindiVoice();
+        return;
+      }
       if (!("speechSynthesis" in window)) return;
       const load = () => {
         try {
@@ -276,6 +285,9 @@
     }
 
     pickVoice(lang) {
+      if (window.KiddoVoice) {
+        return window.KiddoVoice.pickVoice(lang);
+      }
       if (!this.voices || !this.voices.length) return null;
       if (lang === "hi") {
         return this.voices.find((v) => /^hi-IN/i.test(v.lang)) ||
@@ -292,7 +304,21 @@
     speak(text, opts = {}) {
       const lang = opts.lang || this.lang;
       const onEnd = opts.onEnd || null;
-      if (this.muted || !("speechSynthesis" in window)) {
+      if (this.muted) {
+        if (onEnd) setTimeout(onEnd, opts.fallbackMs || 900);
+        return false;
+      }
+      if (window.KiddoVoice) {
+        return window.KiddoVoice.speak(text, {
+          lang,
+          rate: typeof opts.rate === "number" ? opts.rate : this.getSpeechRate(),
+          pitch: typeof opts.pitch === "number" ? opts.pitch : undefined,
+          volume: 0.98,
+          onEnd,
+          fallbackMs: opts.fallbackMs || 2400,
+        });
+      }
+      if (!("speechSynthesis" in window)) {
         if (onEnd) setTimeout(onEnd, opts.fallbackMs || 900);
         return false;
       }
@@ -303,8 +329,8 @@
         const voice = this.pickVoice(lang);
         if (voice) u.voice = voice;
         u.rate = opts.rate || this.getSpeechRate();
-        u.pitch = opts.pitch || 1.06;
-        u.volume = 0.96;
+        u.pitch = opts.pitch || 1.02;
+        u.volume = 0.98;
 
         let finished = false;
         const done = () => {

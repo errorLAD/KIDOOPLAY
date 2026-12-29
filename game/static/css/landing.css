@@ -491,6 +491,19 @@ body {
   border: 2px solid rgba(15, 28, 56, 0.06);
 }
 
+.lc-join-card[hidden],
+.lc-rope-stage[hidden] {
+  display: none !important;
+}
+
+.lc-hero-top:has(.lc-join-card[hidden]) {
+  grid-template-columns: 1fr;
+}
+
+.lc-hero-inner:has(.lc-rope-stage[hidden]) {
+  padding-bottom: 24px;
+}
+
 .lc-join-label {
   display: block;
   font-size: 0.95rem;
