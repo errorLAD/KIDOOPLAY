@@ -369,27 +369,27 @@ body {
 .lc-hero-ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 10px;
+  margin-top: 14px;
 }
 
-/* Hero Little Learners CTA Button */
+/* Hero Age Hub & Table World CTA Buttons */
 .lc-hero-ll-btn {
   position: relative;
   z-index: 4;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 18px 10px 10px;
+  gap: 8px;
+  padding: 7px 14px 7px 7px;
   border-radius: 999px;
-  border: 3px solid var(--lc-ink);
-  box-shadow: 0 5px 0 var(--lc-ink);
+  border: 2.5px solid var(--lc-ink);
+  box-shadow: 0 4px 0 var(--lc-ink);
   background: linear-gradient(135deg, #ff7eb3 0%, #ff9f43 52%, #facc15 100%);
   color: var(--lc-ink);
   text-decoration: none;
   font-weight: 900;
-  font-size: 1.06rem;
-  line-height: 1;
+  font-size: 0.96rem;
+  line-height: 1.05;
   touch-action: manipulation;
   transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
 }
@@ -450,15 +450,20 @@ body {
 }
 
 .lc-hero-ll-icon {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.35);
-  border: 2.5px solid var(--lc-ink);
+  border: 2px solid var(--lc-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.lc-hero-ll-icon svg {
+  width: 19px;
+  height: 19px;
 }
 
 .lc-hero-ll-text {
@@ -468,18 +473,78 @@ body {
 .lc-hero-ll-pill {
   background: var(--lc-berry);
   color: #ffffff;
-  border: 2px solid var(--lc-ink);
+  border: 1.8px solid var(--lc-ink);
   border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 0.78rem;
+  padding: 3px 8px;
+  font-size: 0.72rem;
   font-weight: 800;
   white-space: nowrap;
 }
 
 .lc-hero-ll-arrow {
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 900;
   line-height: 1;
+}
+
+/* Compact 2x2 Grid on Mobile & Small Screens */
+@media (max-width: 680px) {
+  .lc-hero-ctas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .lc-hero-ll-btn {
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 10px 8px 8px;
+    gap: 7px;
+    border-radius: 18px;
+    border-width: 2.5px;
+    box-shadow: 0 3px 0 var(--lc-ink);
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 7px;
+    row-gap: 3px;
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .lc-hero-ll-icon {
+    grid-row: 1 / 3;
+    width: 30px;
+    height: 30px;
+  }
+
+  .lc-hero-ll-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .lc-hero-ll-text {
+    grid-column: 2;
+    font-size: 0.84rem;
+    line-height: 1.08;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .lc-hero-ll-pill {
+    grid-column: 2;
+    padding: 2px 7px;
+    font-size: 0.66rem;
+    line-height: 1.1;
+  }
+
+  .lc-hero-ll-arrow {
+    display: none;
+  }
 }
 
 /* Join Code Card */
@@ -1421,8 +1486,11 @@ body {
   }
 
   .lc-hero-ll-btn {
-    width: 100%;
-    justify-content: space-between;
+    padding: 7px 8px 7px 7px;
+  }
+
+  .lc-hero-ll-text {
+    font-size: 0.76rem;
   }
 
   .lc-join-card {
