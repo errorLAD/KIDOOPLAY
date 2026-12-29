@@ -934,6 +934,7 @@
   </style>
   <link rel="stylesheet" href="{% static 'css/landscape_mode.css' %}?v=20261229_2">
   <link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1">
+  <link rel="stylesheet" href="{% static 'css/toy_rewards.css' %}?v=20261229_1">
   {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
   {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
   {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
@@ -1112,6 +1113,7 @@
   </div>
 
   <script src="{% static 'js/indian_voice.js' %}?v=20261229_2"></script>
+  <script src="{% static 'js/toy_rewards.js' %}?v=20261229_1"></script>
   <script src="{% static 'js/landscape_mode.js' %}?v=20261229_1"></script>
   <script>
     (function () {
@@ -1294,6 +1296,7 @@
       let gameOver = false;
       let pausedByOrientation = false;
       let pendingAdvanceTeam = null;
+      let matchId = '';
 
       // Subtle Web Audio sounds (zero external assets)
       let audioCtx = null;
@@ -1638,6 +1641,18 @@
           winnerModal.classList.add('visible');
           soundVictory();
           spawnConfetti();
+          if (window.KiddoRewards && typeof window.KiddoRewards.recordVictory === 'function') {
+            window.KiddoRewards.recordVictory({
+              matchId,
+              winner: winnerTeam === 'red' ? 'red' : 'blue',
+              blueName: 'Blue Team',
+              redName: 'Red Team',
+              blueScore: steps.blue,
+              redScore: steps.red,
+              gameType: 'spelling',
+              onPlayAgain: resetGame,
+            });
+          }
         };
 
         if (window.victoryPunch && typeof window.victoryPunch.play === 'function') {
@@ -1728,6 +1743,7 @@
 
       function resetGame() {
         stopTimers();
+        matchId = window.KiddoRewards ? window.KiddoRewards.generateMatchId('spelling') : `sp_${Date.now()}`;
         grade = parseInt(gradeSelect.value, 10);
         trackLength = parseInt(trackSelect.value, 10);
         secondsPerTurn = parseInt(timerSelect.value, 10);

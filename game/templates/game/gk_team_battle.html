@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="{% static 'css/victory_punch.css' %}?v=20261227_3">
   <link rel="stylesheet" href="{% static 'css/landscape_mode.css' %}?v=20261229_2">
   <link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1">
+  <link rel="stylesheet" href="{% static 'css/toy_rewards.css' %}?v=20261229_1">
   {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
   {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
   {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
@@ -241,10 +242,11 @@
   <!-- Local scripts only (zero external requests) -->
   <script src="{% static 'js/sound_engine.js' %}?v=20261224_2"></script>
   <script src="{% static 'js/indian_voice.js' %}?v=20261229_2"></script>
+  <script src="{% static 'js/toy_rewards.js' %}?v=20261229_1"></script>
   <script src="{% static 'js/victory_punch.js' %}?v=20261227_3"></script>
   <script src="{% static 'js/landscape_mode.js' %}?v=20261229_1"></script>
   <script src="{% static 'js/gk_team_battle_data.js' %}?v=20261227_1"></script>
-  <script src="{% static 'js/gk_team_battle.js' %}?v=20261229_2"></script>
+  <script src="{% static 'js/gk_team_battle.js' %}?v=20261229_3"></script>
 {% include "game/partials/game_seo_section.html" %}
 </body>
 </html>

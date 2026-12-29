@@ -20,6 +20,8 @@
 <link rel="stylesheet" href="{% static 'css/landing.css' %}?v=20261229_5">
 <link rel="stylesheet" href="{% static 'css/site_footer.css' %}?v=20261228_3">
 <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
+<link rel="stylesheet" href="{% static 'css/toy_rewards.css' %}?v=20261229_1">
+<link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1">
 {% endblock %}
 
 {% block content %}
@@ -36,6 +38,7 @@
 
     <nav class="lc-nav" id="kpMainNav" aria-label="Primary navigation">
       <a href="#more-games" class="lc-nav-link">Games</a>
+      <a href="#my-toy-collection" class="lc-nav-link">Toys</a>
       <a href="{% url 'game:table_world' %}" class="lc-nav-link">Table World</a>
       <a href="{% url 'game:parents' %}" class="lc-nav-link">Parents &amp; Teachers</a>
       <a href="{% url 'game:faq' %}" class="lc-nav-link">FAQs</a>
@@ -673,6 +676,10 @@
         <p id="kpNoGamesMsg" class="kp-no-games" hidden>No games matched your search. Try another word or tap “All”!</p>
       </div>
     </section>
+    <!-- My Toy Collection & Interactive Virtual Garage -->
+    <section id="my-toy-collection" class="kp-tc-section" aria-label="My Toy Collection and Virtual Garage">
+      <div id="kpToyCollectionMount"></div>
+    </section>
   </main>
 
   {% include "game/partials/site_footer.html" with show_info_modal_triggers=True %}
@@ -972,4 +979,6 @@
     initLandingPage();
   }
 </script>
+<script src="{% static 'js/indian_voice.js' %}?v=20261229_2" defer></script>
+<script src="{% static 'js/toy_rewards.js' %}?v=20261229_1" defer></script>
 {% endblock %}

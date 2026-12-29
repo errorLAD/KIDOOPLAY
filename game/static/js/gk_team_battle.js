@@ -38,6 +38,7 @@
     punchRunning: false,
     tieBreaker: false,
     tbAnswers: { red: null, blue: null },
+    matchId: "",
   };
 
   const el = {};
@@ -259,6 +260,7 @@
     state.punchRunning = false;
     state.tieBreaker = false;
     state.tbAnswers = { red: null, blue: null };
+    state.matchId = window.KiddoRewards ? window.KiddoRewards.generateMatchId("gk") : `gk_${Date.now()}`;
 
     buildDeck();
     updateScoreboards();
@@ -520,6 +522,21 @@
         el.tieBreakerBtn.hidden = true;
       }
       showScreen("result");
+      if (window.KiddoRewards && typeof window.KiddoRewards.recordVictory === "function") {
+        window.KiddoRewards.recordVictory({
+          matchId: state.matchId,
+          winner: winner,
+          blueName: state.blueName,
+          redName: state.redName,
+          blueScore: state.scores.blue,
+          redScore: state.scores.red,
+          gameType: "gk",
+          onPlayAgain: () => {
+            if (window.KiddoLandscape) window.KiddoLandscape.startSession();
+            startMatch();
+          },
+        });
+      }
     };
 
     if (window.victoryPunch && typeof window.victoryPunch.play === "function") {

@@ -14,6 +14,7 @@ class SmartboardGame {
         this.duration = parseInt(config.duration) || 90;
         this.timeRemaining = parseInt(config.timeRemaining) || this.duration;
         this.status = "active";
+        this.matchId = `${config.roomCode || "LOCAL"}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
         this.winningScore = parseInt(config.winningScore) || 100;
         this.pullStrength = parseFloat(config.pullStrength) || 10.0;
 
@@ -764,6 +765,19 @@ class SmartboardGame {
             : (winner === "blue" ? `🏆 ${analytics.blue_team_name} WINS! 🏆` : `🏆 ${analytics.red_team_name} WINS! 🏆`);
 
         const revealModal = () => {
+            if (window.KiddoRewards && typeof window.KiddoRewards.recordVictory === "function") {
+                window.KiddoRewards.recordVictory({
+                    matchId: this.matchId,
+                    winner,
+                    blueName: analytics.blue_team_name || "Blue Titans",
+                    redName: analytics.red_team_name || "Red Dragons",
+                    blueScore: analytics.blue_score,
+                    redScore: analytics.red_score,
+                    gameType: "math",
+                    onPlayAgain: () => this.restartMatch(),
+                });
+                return;
+            }
             let modal = document.getElementById("victoryModal");
             if (!modal) {
                 modal = document.createElement("div");
