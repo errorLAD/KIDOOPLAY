@@ -1,0 +1,490 @@
+/* ═══════════════════════════════════════════════════════════════════
+   KiddoPlay – Kid-Friendly & Mobile/Tablet Responsive Hub Polish
+   Applies ONLY inside the 4 learning hubs:
+     • Little Learners (Ages 2–5)   – .ll-app
+     • Junior Learners (Ages 6–9)   – .jl-app
+     • Smart Learners  (Ages 9–12)  – .sl-app
+     • Table World     (Ages 5–12)  – .tw-app
+   Does NOT modify the homepage or landing page buttons.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --kp-hub-safe-t: env(safe-area-inset-top, 0px);
+  --kp-hub-safe-r: env(safe-area-inset-right, 0px);
+  --kp-hub-safe-b: env(safe-area-inset-bottom, 0px);
+  --kp-hub-safe-l: env(safe-area-inset-left, 0px);
+}
+
+/* Global safe-area & overflow guard for all 4 hubs */
+.ll-app,
+.jl-app,
+.sl-app,
+.tw-app {
+  width: 100%;
+  overflow-x: clip;
+  padding-left: max(14px, var(--kp-hub-safe-l));
+  padding-right: max(14px, var(--kp-hub-safe-r));
+  padding-bottom: max(28px, var(--kp-hub-safe-b));
+}
+
+/* Consistent kid-friendly tap comfort everywhere inside the 4 hubs */
+.ll-app button,
+.ll-app a,
+.jl-app button,
+.jl-app a,
+.sl-app button,
+.sl-app a,
+.tw-app button,
+.tw-app a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hide scrollbars cleanly on horizontal chip/tab strips */
+.ll-age-filter,
+.ll-abc-strip,
+.jl-tabs-row,
+.sl-tabs-row,
+.tw-filter-pills,
+.tw-sub-tabs,
+.tw-mode-tabs {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ll-age-filter::-webkit-scrollbar,
+.ll-abc-strip::-webkit-scrollbar,
+.jl-tabs-row::-webkit-scrollbar,
+.sl-tabs-row::-webkit-scrollbar,
+.tw-filter-pills::-webkit-scrollbar,
+.tw-sub-tabs::-webkit-scrollbar,
+.tw-mode-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* Crisp readable choices & answers inside every hub */
+.jl-choices,
+.sl-choices,
+.tw-choices {
+  gap: 12px !important;
+}
+
+.jl-choices button,
+.sl-choices button,
+.tw-choice-btn {
+  min-height: 58px !important;
+  font-size: clamp(1rem, 2.6vw, 1.18rem) !important;
+  font-weight: 800 !important;
+  border-radius: 18px !important;
+  padding: 12px 16px !important;
+}
+
+.tw-eq-row {
+  min-height: 52px;
+  padding: 10px 14px !important;
+  border-radius: 16px !important;
+  font-size: clamp(1.02rem, 2.6vw, 1.2rem) !important;
+}
+
+/* Make modals always fit comfortably on mobile/tablet */
+.ll-modal-card,
+.jl-modal-card,
+.sl-modal-card {
+  width: min(100%, 480px) !important;
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 26px !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   TABLET & MEDIUM SCREENS (≤ 1024px)
+   Spacious, balanced, calm layouts for iPads, Android tablets, foldables
+   ═══════════════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .ll-app,
+  .jl-app,
+  .sl-app,
+  .tw-app {
+    max-width: 100%;
+    padding-top: max(12px, var(--kp-hub-safe-t));
+  }
+
+  /* 3-column crisp hub grids on tablets */
+  .ll-hub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  .jl-games-grid,
+  .jl-cats-grid,
+  .sl-games-grid,
+  .sl-cats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  .tw-worlds-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  /* Stack dense 2-column hero & learn panels cleanly */
+  .jl-hero,
+  .sl-hero,
+  .tw-hero,
+  .tw-learn-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  /* Keep Little Learners alphabet/body stages uncluttered */
+  .ll-body-layout {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  /* Comfortable stage header wrapping */
+  .ll-stage-head,
+  .jl-stage-head,
+  .sl-stage-head,
+  .tw-world-banner {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   MOBILE PHONES & SMALL TABLETS (≤ 680px)
+   Super simple, uncluttered, big touch targets, zero horizontal scroll
+   ═══════════════════════════════════════════════════════════════════ */
+@media (max-width: 680px) {
+  .ll-app,
+  .jl-app,
+  .sl-app,
+  .tw-app {
+    padding: max(8px, var(--kp-hub-safe-t)) max(10px, var(--kp-hub-safe-r)) max(22px, var(--kp-hub-safe-b)) max(10px, var(--kp-hub-safe-l)) !important;
+    gap: 12px !important;
+  }
+
+  /* Clean, compact top bar — big tap buttons, zero squishing */
+  .ll-topbar,
+  .jl-topbar,
+  .sl-topbar,
+  .tw-header {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+
+  .ll-topbar-left,
+  .ll-topbar-right,
+  .jl-topbar-left,
+  .jl-topbar-right,
+  .sl-topbar-left,
+  .sl-topbar-right,
+  .tw-header-left,
+  .tw-header-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .ll-top-btn,
+  .ll-parents-btn,
+  .jl-top-btn,
+  .jl-parents-btn,
+  .sl-top-btn,
+  .sl-parents-btn,
+  .tw-pill-btn {
+    min-height: 44px !important;
+    padding: 6px 11px !important;
+    font-size: 0.86rem !important;
+    border-radius: 14px !important;
+  }
+
+  .ll-brand,
+  .jl-brand,
+  .sl-brand {
+    padding: 6px 12px !important;
+    min-height: 44px !important;
+  }
+
+  .ll-brand-text,
+  .jl-brand-text,
+  .sl-brand-text {
+    font-size: 0.96rem !important;
+  }
+
+  .tw-brand-mini,
+  .jl-brand-age,
+  .sl-brand-age {
+    display: none !important;
+  }
+
+  /* Calm, kid-friendly heroes on phones (hide extra clutter!) */
+  .ll-hero,
+  .jl-hero,
+  .sl-hero,
+  .tw-hero {
+    padding: 16px 14px !important;
+    border-radius: 22px !important;
+    gap: 12px !important;
+  }
+
+  .ll-hero-mascot,
+  .sl-section-meta,
+  .tw-section-sub,
+  .ll-hero-sun {
+    display: none !important;
+  }
+
+  .ll-hero-title,
+  .jl-hero-title,
+  .sl-hero-title,
+  .tw-title {
+    font-size: clamp(1.5rem, 6.2vw, 2rem) !important;
+    line-height: 1.12 !important;
+  }
+
+  .ll-hero-sub,
+  .jl-hero-sub,
+  .sl-hero-sub,
+  .tw-tagline {
+    font-size: 0.92rem !important;
+    line-height: 1.32 !important;
+  }
+
+  /* Easy single-row horizontal strips for age/filter/mode tabs */
+  .ll-age-filter,
+  .jl-tabs-row,
+  .sl-tabs-row,
+  .tw-filter-pills,
+  .tw-sub-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 8px !important;
+    padding-bottom: 4px !important;
+    width: 100% !important;
+  }
+
+  .ll-age-tab,
+  .tw-filter-btn,
+  .tw-sub-btn {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    min-height: 44px !important;
+    padding: 8px 14px !important;
+    font-size: 0.88rem !important;
+  }
+
+  /* Table World quick CTA buttons & mode tabs: big, balanced, easy! */
+  .tw-hero-actions,
+  .tw-mode-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    width: 100% !important;
+  }
+
+  .tw-cta-btn,
+  .tw-tab-btn {
+    min-height: 52px !important;
+    padding: 8px 6px !important;
+    font-size: 0.8rem !important;
+    line-height: 1.15 !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    text-align: center !important;
+    border-radius: 16px !important;
+  }
+
+  /* Difficulty pickers: crisp 3-up horizontal row */
+  .jl-diff-bar,
+  .sl-diff-bar {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  .jl-diff-btn,
+  .sl-diff-btn {
+    min-height: 48px !important;
+    padding: 7px 6px !important;
+    font-size: 0.8rem !important;
+    line-height: 1.15 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .jl-diff-btn span,
+  .sl-diff-btn span {
+    font-size: 0.68rem !important;
+    opacity: 0.85;
+  }
+
+  /* Big, cheerful 2-column card grids (easy for little fingers!) */
+  .ll-hub-grid,
+  .jl-games-grid,
+  .jl-cats-grid,
+  .sl-games-grid,
+  .sl-cats-grid,
+  .tw-worlds-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  /* Clean simplified card typography inside 2-column grids */
+  .ll-hub-emoji {
+    font-size: 2.3rem !important;
+  }
+
+  .ll-hub-label {
+    font-size: 0.96rem !important;
+    line-height: 1.18 !important;
+  }
+
+  .jl-card-ico,
+  .sl-card-ico {
+    font-size: 1.9rem !important;
+  }
+
+  .jl-card-title,
+  .sl-card-title {
+    font-size: 0.96rem !important;
+    line-height: 1.18 !important;
+  }
+
+  /* Hide extra wordy descriptions on small phone cards so kids pick instantly! */
+  .jl-card-desc,
+  .sl-card-desc {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    font-size: 0.78rem !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Bigger section headings */
+  .ll-section-title,
+  .jl-section-title,
+  .sl-section-title,
+  .tw-section-title {
+    font-size: 1.24rem !important;
+  }
+
+  /* Stage/game cards padding */
+  .ll-learn-body,
+  .ll-game-body,
+  .jl-stage-panel,
+  .sl-panel,
+  .tw-card {
+    padding: 14px 12px !important;
+    border-radius: 20px !important;
+  }
+
+  /* Answer buttons stack nicely on narrow phones for big, unmistakable taps */
+  .jl-choices,
+  .sl-choices,
+  .tw-choices {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+
+  .jl-choices button,
+  .sl-choices button,
+  .tw-choice-btn {
+    min-height: 54px !important;
+    font-size: 0.98rem !important;
+    padding: 10px 10px !important;
+  }
+
+  /* Table World buddy bar simplified */
+  .tw-buddy-bar {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+    border-radius: 18px !important;
+  }
+
+  .tw-buddy-avatar {
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 1.6rem !important;
+  }
+
+  .tw-buddy-msg {
+    font-size: 0.88rem !important;
+  }
+
+  .tw-world-banner {
+    padding: 12px !important;
+    border-radius: 20px !important;
+  }
+
+  .tw-world-name {
+    font-size: 1.28rem !important;
+  }
+
+  /* Hide verbose footer text on small screens inside game stage */
+  .ll-app footer,
+  .jl-app footer,
+  .sl-app footer {
+    font-size: 0.75rem !important;
+    padding: 10px 6px 4px !important;
+  }
+
+  /* Keep Little Learners stage action buttons big & easy to hit */
+  .ll-big-btn,
+  .jl-btn,
+  .sl-btn {
+    min-height: 48px !important;
+    font-size: 0.98rem !important;
+    padding: 10px 18px !important;
+  }
+
+  /* Little Learners alphabet letter strip scrollable smoothly */
+  .ll-abc-strip {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    padding: 4px 2px 6px !important;
+  }
+
+  .ll-abc-strip button {
+    flex: 0 0 42px !important;
+    min-height: 42px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   EXTRA-NARROW PHONES (≤ 360px)
+   ═══════════════════════════════════════════════════════════════════ */
+@media (max-width: 360px) {
+  .tw-hero-actions,
+  .tw-mode-tabs {
+    grid-template-columns: 1fr !important;
+  }
+
+  .tw-cta-btn,
+  .tw-tab-btn {
+    flex-direction: row !important;
+    justify-content: center !important;
+    min-height: 46px !important;
+  }
+
+  .jl-choices,
+  .sl-choices,
+  .tw-choices {
+    grid-template-columns: 1fr !important;
+  }
+}
