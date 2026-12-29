@@ -23,6 +23,7 @@
   {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
   {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
   {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
+  {% include "game/partials/gtm_head.html" %}
 </head>
 <body>
   <canvas id="slConfetti" class="sl-confetti" aria-hidden="true"></canvas>
