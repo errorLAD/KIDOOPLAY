@@ -6,8 +6,34 @@ with dynamically masked missing letters, hints, and multiple-choice distractors.
 
 import random
 
-# Curated dictionary of high-frequency words for Grades 1 - 5
+# Curated dictionary of high-frequency words for UKG & Grades 1 - 5
 SPELLING_DICTIONARY = [
+    # UKG (Very Easy 3-Letter CVC Words)
+    {"word": "CAT", "hint": "Says meow! 🐱", "category": "animals", "grade": 0},
+    {"word": "DOG", "hint": "Says bow-wow! 🐶", "category": "animals", "grade": 0},
+    {"word": "SUN", "hint": "Warm yellow sky ball! ☀️", "category": "nature", "grade": 0},
+    {"word": "BAT", "hint": "Flies at night! 🦇", "category": "animals", "grade": 0},
+    {"word": "HAT", "hint": "Wear on your head! 🎩", "category": "everyday", "grade": 0},
+    {"word": "MAT", "hint": "Sits on the floor! 🧺", "category": "everyday", "grade": 0},
+    {"word": "CUP", "hint": "Drink milk or tea! ☕", "category": "everyday", "grade": 0},
+    {"word": "PEN", "hint": "Write with it! 🖊️", "category": "school", "grade": 0},
+    {"word": "BUS", "hint": "Yellow school ride! 🚌", "category": "vehicles", "grade": 0},
+    {"word": "PIG", "hint": "Pink farm animal! 🐷", "category": "animals", "grade": 0},
+    {"word": "COW", "hint": "Gives us milk! 🐮", "category": "animals", "grade": 0},
+    {"word": "HEN", "hint": "Lays eggs! 🐔", "category": "animals", "grade": 0},
+    {"word": "ANT", "hint": "Tiny busy insect! 🐜", "category": "animals", "grade": 0},
+    {"word": "BEE", "hint": "Makes honey! 🐝", "category": "animals", "grade": 0},
+    {"word": "BOX", "hint": "Put toys inside! 📦", "category": "everyday", "grade": 0},
+    {"word": "BED", "hint": "Where you sleep! 🛏️", "category": "everyday", "grade": 0},
+    {"word": "CAR", "hint": "Four-wheel ride! 🚗", "category": "vehicles", "grade": 0},
+    {"word": "VAN", "hint": "Big family car! 🚐", "category": "vehicles", "grade": 0},
+    {"word": "NET", "hint": "Catches fish or ball! 🥅", "category": "toys", "grade": 0},
+    {"word": "PIN", "hint": "Small sharp clip! 📌", "category": "everyday", "grade": 0},
+    {"word": "TOP", "hint": "Spins round and round! 🪀", "category": "toys", "grade": 0},
+    {"word": "POT", "hint": "Cooks yummy soup! 🍲", "category": "everyday", "grade": 0},
+    {"word": "LOG", "hint": "Piece of wood! 🪵", "category": "nature", "grade": 0},
+    {"word": "JAM", "hint": "Sweet fruit spread! 🍓", "category": "food", "grade": 0},
+
     # GRADE 1 (3-4 Letter Phonics & CVC Words)
     {"word": "CAT", "hint": "A playful pet that says meow! 🐱", "category": "animals", "grade": 1},
     {"word": "DOG", "hint": "A loyal pet that loves to bark and fetch! 🐶", "category": "animals", "grade": 1},

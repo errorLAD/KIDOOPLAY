@@ -40,6 +40,7 @@
 
     <div class="sb-controls">
       <select id="liveDifficultySelect" onchange="window.game.changeDifficultyLive(this.value)" class="sb-pill-select" aria-label="Grade level">
+        <option value="ukg" {% if room.difficulty == 'ukg' %}selected{% endif %}>UKG (Very Easy, 1–5)</option>
         <option value="beginner" {% if room.difficulty == 'beginner' %}selected{% endif %}>Grade 1, 1–9</option>
         <option value="easy" {% if room.difficulty == 'easy' %}selected{% endif %}>Grade 2, up to 20</option>
         <option value="medium" {% if room.difficulty == 'medium' %}selected{% endif %}>Grade 3, up to 35</option>
@@ -200,7 +201,7 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/math_engine_local.js' %}?v=20261229_1"></script>
+<script src="{% static 'js/math_engine_local.js' %}?v=20261229_2"></script>
 <script src="{% static 'js/tug_canvas.js' %}?v=20261229_3"></script>
 <script src="{% static 'js/victory_punch.js' %}?v=20261227_1"></script>
 <script src="{% static 'js/indian_voice.js' %}?v=20261229_2"></script>

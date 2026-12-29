@@ -22,6 +22,7 @@ CATEGORIES = [
 ]
 
 DIFFICULTIES = [
+    ("ukg", "UKG (Very Easy: 1-5) 🧸"),
     ("beginner", "Grade 1 (Single Digits: 1-9) 🐣"),
     ("easy", "Grade 2 (Numbers up to 20) ⭐"),
     ("medium", "Grade 3 (Numbers up to 35 & 2-5x Tables) 🚀"),
@@ -51,7 +52,11 @@ class MathQuestion:
 
 
 def generate_addition(diff):
-    if diff == "beginner":
+    if diff == "ukg":
+        # UKG: Very easy single digits 1-5 (e.g. 2 + 1, 3 + 2)
+        a = random.randint(1, 5)
+        b = random.randint(1, 5)
+    elif diff == "beginner":
         # Grade 1: Ultra simple single digits 1-9 (e.g. 3 + 4, 5 + 2)
         a = random.randint(1, 9)
         b = random.randint(1, 9)
@@ -83,7 +88,11 @@ def generate_addition(diff):
 
 
 def generate_subtraction(diff):
-    if diff == "beginner":
+    if diff == "ukg":
+        # UKG: Very easy subtraction 2-6 minus 1-3 (always positive)
+        a = random.randint(2, 6)
+        b = random.randint(1, min(3, a - 1))
+    elif diff == "beginner":
         # Grade 1: Single digits 1-9 (e.g. 7 - 3, 9 - 4, 6 - 2)
         a = random.randint(2, 9)
         b = random.randint(1, a)
@@ -114,7 +123,11 @@ def generate_subtraction(diff):
 
 
 def generate_multiplication(diff):
-    if diff == "beginner":
+    if diff == "ukg":
+        # UKG: Gentle 1x and 2x up to 10
+        a = random.choice([1, 2])
+        b = random.randint(1, 5)
+    elif diff == "beginner":
         # Grade 1-2: 2x, 3x, 5x, 10x single digits (e.g. 2 x 3, 5 x 2, 10 x 2)
         a = random.choice([2, 3, 5, 10])
         b = random.randint(1, 5)

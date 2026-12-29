@@ -144,7 +144,8 @@
               <select id="matchDifficulty" class="tc-select">
                 {% for diff_id, diff_name in difficulties %}
                   <option value="{{ diff_id }}" {% if diff_id == 'easy' %}selected{% endif %}>
-                    {% if diff_id == 'beginner' %}Grade 1, single digits (1–9)
+                    {% if diff_id == 'ukg' %}UKG, very easy (1–5)
+                    {% elif diff_id == 'beginner' %}Grade 1, single digits (1–9)
                     {% elif diff_id == 'easy' %}Grade 2, numbers up to 20
                     {% elif diff_id == 'medium' %}Grade 3, up to 35 &amp; 2–5× tables
                     {% elif diff_id == 'hard' %}Grade 4–5, up to 60 &amp; full tables

@@ -952,6 +952,7 @@
 
       <div class="controls">
         <select id="gradeSelect" class="ctrl-select" aria-label="Grade">
+          <option value="0">UKG (Easy)</option>
           <option value="1">Grade 1</option>
           <option value="2" selected>Grade 2</option>
           <option value="3">Grade 3</option>
@@ -1115,6 +1116,32 @@
   <script>
     (function () {
       const WORDS = {
+        0: [
+          { word: 'CAT', hint: 'Says meow 🐱' },
+          { word: 'DOG', hint: 'Says bow-wow 🐶' },
+          { word: 'SUN', hint: 'Warm yellow sky ball ☀️' },
+          { word: 'BAT', hint: 'Flies at night 🦇' },
+          { word: 'HAT', hint: 'Wear on head 🎩' },
+          { word: 'MAT', hint: 'On the floor 🧺' },
+          { word: 'CUP', hint: 'Drink milk or tea ☕' },
+          { word: 'PEN', hint: 'Write with it 🖊️' },
+          { word: 'BUS', hint: 'Yellow school ride 🚌' },
+          { word: 'PIG', hint: 'Pink farm animal 🐷' },
+          { word: 'COW', hint: 'Gives us milk 🐮' },
+          { word: 'HEN', hint: 'Lays eggs 🐔' },
+          { word: 'ANT', hint: 'Tiny busy insect 🐜' },
+          { word: 'BEE', hint: 'Makes honey 🐝' },
+          { word: 'BOX', hint: 'Put toys inside 📦' },
+          { word: 'BED', hint: 'Where you sleep 🛏️' },
+          { word: 'CAR', hint: 'Four-wheel ride 🚗' },
+          { word: 'VAN', hint: 'Big family car 🚐' },
+          { word: 'NET', hint: 'Catches fish or ball 🥅' },
+          { word: 'PIN', hint: 'Small sharp clip 📌' },
+          { word: 'TOP', hint: 'Spins round and round 🪀' },
+          { word: 'POT', hint: 'Cooks yummy soup 🍲' },
+          { word: 'LOG', hint: 'Piece of wood 🪵' },
+          { word: 'JAM', hint: 'Sweet fruit spread 🍓' },
+        ],
         1: [
           { word: 'CAT', hint: 'Says meow' },
           { word: 'DOG', hint: 'Loves to bark' },
@@ -1340,7 +1367,11 @@
         usedWords.push(entry.word);
 
         const len = entry.word.length;
-        const missingIndex = len <= 3 ? 1 : Math.floor(Math.random() * (len - 1)) + 1;
+        // For UKG (grade 0), always blank the easy middle vowel (e.g., C _ T, D _ G)
+        let missingIndex = 1;
+        if (grade !== 0) {
+          missingIndex = len <= 3 ? 1 : Math.floor(Math.random() * (len - 1)) + 1;
+        }
         const correct = entry.word[missingIndex];
 
         const distractorPool = VOWELS.includes(correct)

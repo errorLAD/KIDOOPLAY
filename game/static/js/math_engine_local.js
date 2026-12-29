@@ -38,13 +38,14 @@
     const diff = difficulty || "easy";
     let cat = category || "addition";
     if (cat === "mixed" || cat === "mental_math") {
-      const pool = diff === "beginner"
+      const pool = (diff === "ukg" || diff === "beginner")
         ? ["addition", "subtraction"]
         : (diff === "easy" ? ["addition", "subtraction", "multiplication"] : ["addition", "subtraction", "multiplication", "division"]);
       cat = pick(pool);
     }
 
     const ranges = {
+      ukg: [1, 5],
       beginner: [1, 9],
       easy: [2, 15],
       medium: [5, 25],
@@ -55,15 +56,25 @@
 
     if (cat === "addition") {
       const a = randInt(lo, hi);
-      const b = randInt(lo, diff === "beginner" ? 9 : hi);
+      const b = randInt(lo, diff === "ukg" ? 5 : (diff === "beginner" ? 9 : hi));
       return { prompt: `${a} + ${b} = ?`, answer: String(a + b), explanation: `Add ${a} and ${b} to get ${a + b}.`, category: "addition", difficulty: diff };
     }
     if (cat === "subtraction") {
+      if (diff === "ukg") {
+        const a = randInt(2, 6);
+        const b = randInt(1, Math.min(3, a - 1));
+        return { prompt: `${a} − ${b} = ?`, answer: String(a - b), explanation: `Start at ${a} and count back ${b} to reach ${a - b}.`, category: "subtraction", difficulty: diff };
+      }
       const a = randInt(lo + 2, hi + 4);
       const b = randInt(1, a - 1);
       return { prompt: `${a} − ${b} = ?`, answer: String(a - b), explanation: `Start at ${a} and count back ${b} to reach ${a - b}.`, category: "subtraction", difficulty: diff };
     }
     if (cat === "multiplication") {
+      if (diff === "ukg") {
+        const a = pick([1, 2]);
+        const b = randInt(1, 5);
+        return { prompt: `${a} × ${b} = ?`, answer: String(a * b), explanation: `${a} group${a > 1 ? "s" : ""} of ${b} equals ${a * b}.`, category: "multiplication", difficulty: diff };
+      }
       const mMax = diff === "beginner" ? 5 : (diff === "easy" ? 6 : (diff === "medium" ? 10 : 12));
       const a = randInt(2, mMax);
       const b = randInt(2, mMax);
