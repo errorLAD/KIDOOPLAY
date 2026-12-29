@@ -1,4 +1,7 @@
-# Local development & persistent ASGI/WebSocket hosting dependencies
+# Local development & optional persistent ASGI/PostgreSQL server dependencies
 -r requirements.txt
+whitenoise==5.2.0
+dj-database-url==0.5.0
+psycopg2-binary==2.9.9
 channels==4.0.0
 daphne==4.0.0
