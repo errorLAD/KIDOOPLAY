@@ -2,6 +2,8 @@
 
 /* ── Homepage Toy Collection & Garage Section ─────────────────────── */
 .kp-tc-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
   margin: 28px 0 18px;
   padding: 20px;
   background: linear-gradient(155deg, #fffdf5 0%, #fef9c3 45%, #e0f2fe 100%);

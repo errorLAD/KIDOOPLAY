@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -112,6 +113,42 @@ def export_spelling_js() -> None:
     print(f"[build] Exported {out_path.relative_to(BASE_DIR)} ({len(SPELLING_DICTIONARY)} words)")
 
 
+def minify_css(css: str) -> str:
+    """Safe, zero-dependency CSS minifier that preserves strings, data URIs, and calc()."""
+    strings: list[str] = []
+
+    def _keep_str(m: re.Match[str]) -> str:
+        strings.append(m.group(0))
+        return f"__KPSTR_{len(strings) - 1}__"
+
+    out = re.sub(r'/\*[\s\S]*?\*/', '', css)
+    out = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', _keep_str, out)
+    out = re.sub(r'\s+', ' ', out)
+    out = re.sub(r'\s*([{}:;,>~])\s*', r'\1', out)
+    out = out.replace(';}', '}').strip()
+
+    for idx, val in enumerate(strings):
+        out = out.replace(f"__KPSTR_{idx}__", val)
+    return out
+
+
+def minify_dist_assets() -> tuple[int, int]:
+    """Minify copied CSS files in dist/static/css/ without touching source files."""
+    before_total = 0
+    after_total = 0
+    for css_file in (DIST_DIR / "static" / "css").rglob("*.css"):
+        raw = css_file.read_text(encoding="utf-8")
+        before_total += len(raw.encode("utf-8"))
+        minified = minify_css(raw)
+        # Only write minified if brace balance is strictly preserved
+        if minified.count("{") == raw.count("{") and minified.count("}") == raw.count("}") and len(minified) < len(raw):
+            css_file.write_text(minified, encoding="utf-8")
+            after_total += len(minified.encode("utf-8"))
+        else:
+            after_total += len(raw.encode("utf-8"))
+    return before_total, after_total
+
+
 def build_dist() -> None:
     import django
     django.setup()
@@ -136,9 +173,11 @@ def build_dist() -> None:
         shutil.rmtree(DIST_DIR)
     DIST_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 3. Copy all static assets into dist/static/
+    # 3. Copy all static assets into dist/static/ and minify CSS for faster mobile loads
     shutil.copytree(STATIC_SRC, DIST_DIR / "static")
-    print(f"[build] Copied static assets to dist/static/")
+    css_before, css_after = minify_dist_assets()
+    saved_pct = ((css_before - css_after) / css_before * 100) if css_before else 0.0
+    print(f"[build] Copied static assets to dist/static/ (CSS minified: {css_before/1024:.0f} KB -> {css_after/1024:.0f} KB, -{saved_pct:.0f}%)")
 
     # 4. Collect all canonical routes + static smartboard arena
     routes: list[str] = [p for p, _, _ in kp_seo.get_all_sitemap_entries()]

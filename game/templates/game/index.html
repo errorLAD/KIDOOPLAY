@@ -21,7 +21,8 @@
 <link rel="stylesheet" href="{% static 'css/site_footer.css' %}?v=20261228_3">
 <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
 <link rel="stylesheet" href="{% static 'css/toy_rewards.css' %}?v=20261229_1">
-<link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1">
+<link rel="preload" as="style" href="{% static 'css/voice_settings.css' %}?v=20261229_1" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1"></noscript>
 {% endblock %}
 
 {% block content %}
@@ -29,7 +30,7 @@
   <!-- Clean Top Header -->
   <header class="lc-header" id="top">
     <a href="{% url 'game:index' %}" class="lc-brand" aria-label="KiddoPlay – Play. Learn. Grow. Home">
-      <img src="{% static 'images/kiddoplay-logo.svg' %}?v=20261228_1" alt="KiddoPlay" class="lc-logo-img" width="210" height="48">
+      <img src="{% static 'images/kiddoplay-logo.svg' %}?v=20261228_1" alt="KiddoPlay" class="lc-logo-img" width="210" height="48" fetchpriority="high" decoding="async">
     </a>
 
     <button type="button" class="kp-nav-toggle" data-kp-nav-toggle aria-expanded="false" aria-controls="kpMainNav" aria-label="Toggle navigation menu">
@@ -159,7 +160,7 @@
             <span class="kp-bb-rope" aria-hidden="true"></span>
 
             <span class="kp-bb-fighter is-patlu" aria-hidden="true">
-              <img src="{% static 'images/patlu_tug_facing.webp' %}?v=20261229_1" alt="" width="166" height="110" decoding="async">
+              <img src="{% static 'images/patlu_tug_facing.webp' %}?v=20261229_1" alt="" width="166" height="110" fetchpriority="high" decoding="async">
             </span>
 
             <span class="kp-bb-center">
@@ -174,7 +175,7 @@
             </span>
 
             <span class="kp-bb-fighter is-motu" aria-hidden="true">
-              <img src="{% static 'images/motu_tug_facing.webp' %}?v=20261229_1" alt="" width="173" height="100" decoding="async">
+              <img src="{% static 'images/motu_tug_facing.webp' %}?v=20261229_1" alt="" width="173" height="100" fetchpriority="high" decoding="async">
             </span>
           </button>
         </div>

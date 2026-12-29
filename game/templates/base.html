@@ -42,8 +42,8 @@
 <body>
   {% block content %}{% endblock %}
 
-  <!-- Web Audio Sound Engine -->
-  <script src="{% static 'js/sound_engine.js' %}?v=20261224_2"></script>
+  <!-- Web Audio Sound Engine (non-blocking) -->
+  <script src="{% static 'js/sound_engine.js' %}?v=20261229_2" defer></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>
