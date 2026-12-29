@@ -196,10 +196,10 @@ class TugCanvas {
         const shakeOffset = Math.sin(this.animTime * 25) * this.ropeShake;
 
         const fieldY = h * 0.66;
-        const patluH = Math.min(200, Math.max(120, h * 0.34));
-        const teamScaleW = Math.min(w * 0.39, Math.max(150, patluH * (332 / 220)));
+        const patluH = Math.min(260, Math.max(78, h * 0.36));
+        const teamScaleW = Math.min(w * 0.41, Math.max(96, patluH * (332 / 220)));
         const ropeY = fieldY - teamScaleW * 0.16;
-        const gapHalf = Math.max(24, Math.min(44, w * 0.065));
+        const gapHalf = Math.max(18, Math.min(48, w * 0.062));
 
         // 3. Draw seamless connecting rope bridge behind the hands
         this.drawDynamicRope(ctx, w, h, fieldY, patluH, ropeY, pixelOffset, shakeOffset, teamScaleW, gapHalf);
@@ -230,8 +230,8 @@ class TugCanvas {
 
         // 2. Rotating Golden Sun with gentle pulsing rays
         const sunX = w * 0.5;
-        const sunY = Math.max(82, h * 0.22);
-        const sunR = Math.min(34, Math.max(24, w * 0.052));
+        const sunY = Math.max(46, Math.min(130, h * 0.21));
+        const sunR = Math.min(36, Math.max(16, Math.min(w, h) * 0.075));
         ctx.save();
         ctx.translate(sunX, sunY);
         const glow = ctx.createRadialGradient(0, 0, sunR * 0.6, 0, 0, sunR * 2.4);

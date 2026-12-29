@@ -71,6 +71,8 @@ class SmartboardGame {
         this.redTimerBar = document.getElementById("redTimerBar");
         this.blueSecondsLeft = document.getElementById("blueSecondsLeft");
         this.redSecondsLeft = document.getElementById("redSecondsLeft");
+        this.pausedByOrientation = false;
+        this.aiPausedRemainingMs = 0;
 
         this.initKeypadEvents();
         this.initKeyboardEvents();
@@ -309,9 +311,11 @@ class SmartboardGame {
     }
 
     // Per-question countdown loop
-    resetQuestionCountdown() {
+    resetQuestionCountdown(resumeRemaining = null) {
         clearInterval(this.qTimerInterval);
-        this.qTimeLeft = this.questionTimerLimit;
+        this.qTimeLeft = (resumeRemaining !== null && resumeRemaining > 0)
+            ? Math.min(this.questionTimerLimit, resumeRemaining)
+            : this.questionTimerLimit;
         this.updateQuestionTimerUI();
 
         if (this.status !== "active") return;
@@ -629,12 +633,14 @@ class SmartboardGame {
         if (!this.pauseBtn) return;
         if (this.status === "paused") {
             this.pauseBtn.innerHTML = "▶️ Resume";
-            this.pauseBtn.style.background = "rgba(16, 185, 129, 0.3)";
-            this.pauseBtn.style.borderColor = "#10b981";
+            this.pauseBtn.style.background = "#dcfce7";
+            this.pauseBtn.style.borderColor = "#16a34a";
+            this.pauseBtn.style.color = "#14532d";
         } else {
             this.pauseBtn.innerHTML = "⏸️ Pause";
-            this.pauseBtn.style.background = "rgba(255, 255, 255, 0.08)";
-            this.pauseBtn.style.borderColor = "rgba(255, 255, 255, 0.15)";
+            this.pauseBtn.style.background = "";
+            this.pauseBtn.style.borderColor = "";
+            this.pauseBtn.style.color = "";
         }
     }
 
@@ -777,10 +783,10 @@ class SmartboardGame {
                         </div>
                     </div>
 
-                    <div style="display: flex; justify-content: center; gap: 14px; margin-top: 24px;">
+                    <div style="display: flex; justify-content: center; gap: 14px; margin-top: 24px; flex-wrap: wrap;">
                         <button class="btn-primary" onclick="window.game.restartMatch()">🔄 Play Again</button>
-                        <a href="/teacher/" class="btn-secondary" style="text-decoration: none;">📊 Teacher Panel</a>
-                        <a href="/" class="btn-secondary" style="text-decoration: none;">🏠 KiddoPlay Home</a>
+                        <a href="/teacher/" data-kp-exit class="btn-secondary" style="text-decoration: none;">📊 Teacher Panel</a>
+                        <a href="/" data-kp-exit class="btn-secondary" style="text-decoration: none;">🏠 KiddoPlay Home</a>
                     </div>
                     <p style="margin-top: 14px; color: var(--text-muted); font-size: 0.86rem; font-weight: 700;">KiddoPlay – Play. Learn. Grow. • KiddoPlay.in</p>
                 </div>
@@ -811,17 +817,40 @@ class SmartboardGame {
         setTimeout(() => window.location.reload(), 200);
     }
 
+    pauseForOrientation() {
+        if (this.status !== "active") return;
+        this.pausedByOrientation = true;
+        this.status = "paused";
+        clearInterval(this.timerInterval);
+        clearInterval(this.qTimerInterval);
+        clearTimeout(this.aiTimeout);
+        this.updatePauseBtn();
+    }
+
+    resumeFromOrientation() {
+        if (!this.pausedByOrientation) return;
+        this.pausedByOrientation = false;
+        if (this.status === "paused") {
+            this.status = "active";
+            this.startTimerLoop();
+            this.resetQuestionCountdown(this.qTimeLeft);
+            this.updatePauseBtn();
+        }
+    }
+
     togglePause() {
         if (this.status === "active") {
+            this.pausedByOrientation = false;
             this.status = "paused";
             clearInterval(this.timerInterval);
             clearInterval(this.qTimerInterval);
             clearTimeout(this.aiTimeout);
             this.sendSocket("pause_game");
-        } else {
+        } else if (this.status === "paused") {
+            this.pausedByOrientation = false;
             this.status = "active";
             this.startTimerLoop();
-            this.resetQuestionCountdown();
+            this.resetQuestionCountdown(this.qTimeLeft);
             this.sendSocket("resume_game");
         }
         this.updatePauseBtn();

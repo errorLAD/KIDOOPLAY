@@ -346,10 +346,13 @@ class RobotMazeUI {
     const robotEl = document.getElementById("rmRobotAvatar");
     if (!robotEl || !this.game.currentLevel) return;
 
-    // Tile width/height is 58px + 4px gap + 8px padding
-    const tileSize = 58;
-    const gap = 4;
-    const padding = 8;
+    const board = document.getElementById("rmGridBoard");
+    const sampleTile = board ? board.querySelector(".rm-tile") : null;
+    const tileRect = sampleTile ? sampleTile.getBoundingClientRect() : null;
+    const boardStyle = board ? window.getComputedStyle(board) : null;
+    const tileSize = (tileRect && tileRect.width > 10) ? tileRect.width : 58;
+    const gap = boardStyle ? (parseFloat(boardStyle.columnGap || boardStyle.gap) || 4) : 4;
+    const padding = boardStyle ? (parseFloat(boardStyle.paddingLeft) || 8) : 8;
 
     const left = padding + this.game.robot.x * (tileSize + gap);
     const top = padding + this.game.robot.y * (tileSize + gap);

@@ -9,6 +9,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/robot_maze.css' %}?v=20261108_3">
+<link rel="stylesheet" href="{% static 'css/landscape_mode.css' %}?v=20261229_2">
 {% endblock %}
 
 {% block content %}
@@ -59,10 +60,10 @@
       <a href="{% url 'game:treasure_hunt' %}" class="rm-ctrl-btn" style="color: #d97706; border-color: #fde68a;">
         🏴‍☠️ Treasure
       </a>
-      <a href="{% url 'game:index' %}" class="rm-ctrl-btn" style="color: #0284c7; border-color: #bae6fd;">
+      <a href="{% url 'game:index' %}" data-kp-exit class="rm-ctrl-btn" style="color: #0284c7; border-color: #bae6fd;">
         🏠 KiddoPlay
       </a>
-      <a href="{% url 'game:index' %}" class="rm-ctrl-btn">
+      <a href="{% url 'game:index' %}" data-kp-exit class="rm-ctrl-btn">
         🏠 Home
       </a>
     </div>
@@ -325,7 +326,8 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/robot_maze.js' %}?v=20261108_3"></script>
+<script src="{% static 'js/robot_maze.js' %}?v=20261229_1"></script>
+<script src="{% static 'js/landscape_mode.js' %}?v=20261229_1"></script>
 <script>
   const worldsData = {{ worlds_json|safe }};
   const commandsData = {{ commands_json|safe }};
@@ -343,8 +345,37 @@
     initialLevelId: initialLevelId,
   });
 
+  document.body.classList.add('kp-rm-page');
+
   robotUI = new RobotMazeUI(robotGame);
   robotUI.init();
+
+  window.addEventListener('resize', () => {
+    if (robotUI && typeof robotUI.updateRobotPosition === 'function') {
+      robotUI.updateRobotPosition();
+    }
+  });
+
+  if (window.KiddoLandscape) {
+    window.KiddoLandscape.init({
+      gameTitle: "Robot Maze",
+      exitUrl: "/#more-games",
+      requireLandscape: true,
+      autoStart: true,
+      onPause: () => {
+        if (robotGame && robotGame.isRunning && robotUI) {
+          robotUI.stopRequested = true;
+          robotGame.isRunning = false;
+          if (typeof robotUI.updateRunButtons === 'function') robotUI.updateRunButtons(false);
+        }
+      },
+      onResume: () => {
+        if (robotUI && typeof robotUI.updateRobotPosition === 'function') {
+          robotUI.updateRobotPosition();
+        }
+      },
+    });
+  }
 
   function toggleRmSound() {
     robotGame.soundEnabled = !robotGame.soundEnabled;
@@ -353,6 +384,10 @@
   }
 
   function toggleRmFullscreen() {
+    if (window.KiddoLandscape) {
+      window.KiddoLandscape.toggleFullscreen();
+      return;
+    }
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch(err => {
         console.log(`Fullscreen error: ${err.message}`);

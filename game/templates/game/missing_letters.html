@@ -931,15 +931,16 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="{% static 'css/landscape_mode.css' %}?v=20261229_2">
   {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
   {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
   {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
 </head>
-<body>
+<body class="kp-sr-page">
   <main class="app">
     <!-- Top Header -->
     <header class="header">
-      <a href="{% url 'game:index' %}" class="brand" title="Back to KiddoPlay – Play. Learn. Grow.">
+      <a href="{% url 'game:index' %}" data-kp-exit class="brand" title="Back to KiddoPlay – Play. Learn. Grow.">
         <img src="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1" alt="KiddoPlay" width="32" height="32" style="display:block;border-radius:8px;">
         <span aria-hidden="true">🐇</span>
         <span>Spelling Race</span>
@@ -967,6 +968,7 @@
         </select>
 
         <button type="button" id="restartBtn" class="restart-btn">Restart</button>
+        <button type="button" id="srFullscreenBtn" class="restart-btn kp-fs-mobile-only" aria-label="Toggle full screen">⛶ Full</button>
       </div>
     </header>
 
@@ -1104,6 +1106,7 @@
     </div>
   </div>
 
+  <script src="{% static 'js/landscape_mode.js' %}?v=20261229_1"></script>
   <script>
     (function () {
       const WORDS = {
@@ -1257,6 +1260,8 @@
       let transitionHandle = null;
       let locked = false;
       let gameOver = false;
+      let pausedByOrientation = false;
+      let pendingAdvanceTeam = null;
 
       // Subtle Web Audio sounds (zero external assets)
       let audioCtx = null;
@@ -1517,19 +1522,54 @@
         }
       }
 
-      function startTurnTimer() {
+      function startTurnTimer(resumeSeconds = null) {
         if (timerHandle) clearInterval(timerHandle);
-        timeLeft = secondsPerTurn;
+        timeLeft = (typeof resumeSeconds === 'number' && resumeSeconds > 0)
+          ? Math.min(secondsPerTurn, resumeSeconds)
+          : secondsPerTurn;
         renderBanner();
 
+        if (pausedByOrientation || gameOver) return;
+
         timerHandle = setInterval(() => {
-          if (locked || gameOver) return;
+          if (locked || gameOver || pausedByOrientation) return;
           timeLeft -= 1;
           renderBanner();
           if (timeLeft <= 0) {
             handleTimeout();
           }
         }, 1000);
+      }
+
+      function pauseForOrientation() {
+        if (pausedByOrientation) return;
+        pausedByOrientation = true;
+        if (timerHandle) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+        }
+        if (transitionHandle) {
+          clearTimeout(transitionHandle);
+          transitionHandle = null;
+          if (!gameOver && locked) {
+            pendingAdvanceTeam = activeTeam;
+          }
+        }
+      }
+
+      function resumeFromOrientation() {
+        if (!pausedByOrientation) return;
+        pausedByOrientation = false;
+        if (gameOver) return;
+        if (pendingAdvanceTeam) {
+          const teamToAdvance = pendingAdvanceTeam;
+          pendingAdvanceTeam = null;
+          transitionHandle = setTimeout(() => {
+            advanceToNextTurn(teamToAdvance);
+          }, 500);
+        } else if (!locked) {
+          startTurnTimer(timeLeft);
+        }
       }
 
       function spawnConfetti() {
@@ -1688,6 +1728,27 @@
       });
 
       resetGame();
+
+      const srFsBtn = document.getElementById('srFullscreenBtn');
+      if (srFsBtn) {
+        srFsBtn.addEventListener('click', () => {
+          if (window.KiddoLandscape) window.KiddoLandscape.toggleFullscreen();
+        });
+      }
+
+      if (window.KiddoLandscape) {
+        window.KiddoLandscape.init({
+          gameTitle: 'Spelling Race',
+          exitUrl: '/#more-games',
+          requireLandscape: true,
+          autoStart: true,
+          onPause: pauseForOrientation,
+          onResume: resumeFromOrientation,
+          onOrientationChange: ({ fullscreen }) => {
+            if (srFsBtn) srFsBtn.textContent = fullscreen ? '⛶ Exit' : '⛶ Full';
+          },
+        });
+      }
     })();
   </script>
   <script src="{% static 'js/victory_punch.js' %}?v=20261227_1"></script>

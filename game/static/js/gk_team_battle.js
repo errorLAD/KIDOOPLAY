@@ -32,6 +32,8 @@
     timeLeft: QUESTION_SECONDS,
     timerInterval: null,
     timerDeadline: 0,
+    pausedRemainingMs: null,
+    pausedByOrientation: false,
     advanceTimeout: null,
     punchRunning: false,
     tieBreaker: false,
@@ -109,6 +111,13 @@
     el.screenPlay.classList.toggle("active", name === "play");
     el.screenResult.classList.toggle("active", name === "result");
     el.setupBtn.hidden = name === "setup";
+    const playing = name === "play";
+    document.body.classList.toggle("kp-gk-playing", playing);
+    if (window.KiddoLandscape) {
+      if (!playing && window.KiddoLandscape.active) {
+        window.KiddoLandscape.endSession({ exitFullscreen: name === "setup" });
+      }
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -161,15 +170,24 @@
     el.timerBar.classList.toggle("urgent", urgent || shown === 0);
   }
 
-  function startQuestionTimer(token) {
+  function startQuestionTimer(token, resumeMs) {
     clearQuestionTimer();
-    state.timeLeft = QUESTION_SECONDS;
-    state.timerDeadline = Date.now() + QUESTION_SECONDS * 1000;
-    let lastTickedSecond = QUESTION_SECONDS;
-    updateCountdownUi(QUESTION_SECONDS);
+    const durationMs = (typeof resumeMs === "number" && resumeMs > 0)
+      ? Math.min(QUESTION_SECONDS * 1000, resumeMs)
+      : QUESTION_SECONDS * 1000;
+    state.timeLeft = durationMs / 1000;
+    state.pausedRemainingMs = null;
+    state.timerDeadline = Date.now() + durationMs;
+    let lastTickedSecond = Math.ceil(state.timeLeft);
+    updateCountdownUi(state.timeLeft);
+
+    if (state.pausedByOrientation) {
+      state.pausedRemainingMs = durationMs;
+      return;
+    }
 
     state.timerInterval = setInterval(() => {
-      if (token !== state.questionToken || state.locked) {
+      if (token !== state.questionToken || state.locked || state.pausedByOrientation) {
         clearQuestionTimer();
         return;
       }
@@ -190,6 +208,32 @@
       }
       updateCountdownUi(remainingSec);
     }, 60);
+  }
+
+  function pauseForOrientation() {
+    if (!el.screenPlay || !el.screenPlay.classList.contains("active")) return;
+    state.pausedByOrientation = true;
+    if (!state.locked && state.timerInterval) {
+      state.pausedRemainingMs = Math.max(200, state.timerDeadline - Date.now());
+      clearQuestionTimer();
+    }
+    clearAdvanceTimer();
+  }
+
+  function resumeFromOrientation() {
+    if (!state.pausedByOrientation) return;
+    state.pausedByOrientation = false;
+    if (!el.screenPlay || !el.screenPlay.classList.contains("active")) return;
+    if (!state.locked) {
+      const rem = state.pausedRemainingMs;
+      state.pausedRemainingMs = null;
+      startQuestionTimer(state.questionToken, rem);
+    } else if (!state.punchRunning && el.feedbackBox && !el.feedbackBox.hidden) {
+      const token = state.questionToken;
+      state.advanceTimeout = setTimeout(() => {
+        if (token === state.questionToken) advanceTurn();
+      }, 900);
+    }
   }
 
   function lockOptionButtons(highlightCorrect) {
@@ -542,10 +586,44 @@
       });
     });
 
-    el.startBtn.addEventListener("click", () => { playTapSfx(); startMatch(); });
+    el.startBtn.addEventListener("click", () => {
+      playTapSfx();
+      if (window.KiddoLandscape) window.KiddoLandscape.startSession();
+      startMatch();
+    });
     el.nextBtn.addEventListener("click", advanceTurn);
-    el.playAgainBtn.addEventListener("click", () => { playTapSfx(); startMatch(); });
-    el.tieBreakerBtn.addEventListener("click", () => { playTapSfx(); startTieBreaker(); });
+    el.playAgainBtn.addEventListener("click", () => {
+      playTapSfx();
+      if (window.KiddoLandscape) window.KiddoLandscape.startSession();
+      startMatch();
+    });
+    el.tieBreakerBtn.addEventListener("click", () => {
+      playTapSfx();
+      if (window.KiddoLandscape) window.KiddoLandscape.startSession();
+      startTieBreaker();
+    });
+
+    const fsBtn = qs("gkFullscreenBtn");
+    if (fsBtn) {
+      fsBtn.addEventListener("click", () => {
+        if (window.KiddoLandscape) window.KiddoLandscape.toggleFullscreen();
+      });
+    }
+
+    if (window.KiddoLandscape) {
+      window.KiddoLandscape.init({
+        gameTitle: "GK Team Battle",
+        exitUrl: "/#more-games",
+        requireLandscape: true,
+        autoStart: false,
+        onPause: pauseForOrientation,
+        onResume: resumeFromOrientation,
+        onOrientationChange: ({ fullscreen }) => {
+          const lbl = qs("gkFsLbl");
+          if (lbl) lbl.textContent = fullscreen ? "Exit Full" : "Full Screen";
+        },
+      });
+    }
 
     document.addEventListener("keydown", (e) => {
       if (

@@ -21,6 +21,7 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="{% static 'css/gk_team_battle.css' %}?v=20261227_2">
   <link rel="stylesheet" href="{% static 'css/victory_punch.css' %}?v=20261227_3">
+  <link rel="stylesheet" href="{% static 'css/landscape_mode.css' %}?v=20261229_2">
   {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
   {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
   {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
@@ -30,7 +31,7 @@
     <!-- Top Header -->
     <header class="gk-header">
       <div class="gk-header-left">
-        <a href="{% url 'game:index' %}" class="gk-top-btn gk-btn-home" aria-label="Back to KiddoPlay Home">
+        <a href="{% url 'game:index' %}" data-kp-exit class="gk-top-btn gk-btn-home" aria-label="Back to KiddoPlay Home">
           <img src="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1" alt="" width="20" height="20" style="display:block;border-radius:5px;">
           <span class="gk-lbl">KiddoPlay</span>
         </a>
@@ -44,6 +45,9 @@
         <button type="button" id="gkSoundBtn" class="gk-top-btn gk-btn-sound" aria-label="Toggle sound" aria-pressed="true">
           <span id="gkSoundIco" aria-hidden="true">🔊</span>
           <span class="gk-lbl" id="gkSoundLbl">Sound On</span>
+        </button>
+        <button type="button" id="gkFullscreenBtn" class="gk-top-btn kp-fs-mobile-only" aria-label="Toggle full screen">
+          <span aria-hidden="true">⛶</span><span class="gk-lbl" id="gkFsLbl">Full Screen</span>
         </button>
         <button type="button" id="gkSetupBtn" class="gk-top-btn" hidden>
           <span aria-hidden="true">⚙️</span><span class="gk-lbl">Setup</span>
@@ -232,8 +236,9 @@
   <!-- Local scripts only (zero external requests) -->
   <script src="{% static 'js/sound_engine.js' %}?v=20261224_2"></script>
   <script src="{% static 'js/victory_punch.js' %}?v=20261227_3"></script>
+  <script src="{% static 'js/landscape_mode.js' %}?v=20261229_1"></script>
   <script src="{% static 'js/gk_team_battle_data.js' %}?v=20261227_1"></script>
-  <script src="{% static 'js/gk_team_battle.js' %}?v=20261227_2"></script>
+  <script src="{% static 'js/gk_team_battle.js' %}?v=20261229_1"></script>
 {% include "game/partials/game_seo_section.html" %}
 </body>
 </html>
