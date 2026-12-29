@@ -19,15 +19,30 @@ class TugCanvas {
         this.blueColor = options.blueColor || "#2563eb";
         this.redColor = options.redColor || "#ef4444";
 
-        // Load facing Motu & Patlu tug-of-war team sprites (transparent, gripping the rope & facing each other!)
+        // Load facing Motu & Patlu tug-of-war team sprites (WebP first, PNG fallback — ~89% smaller!)
         this.patluImg = new Image();
-        this.patluImg.src = "/static/images/patlu_tug_facing.png?v=20261224_1";
+        this.patluImg.decoding = "async";
+        this.patluImg.onerror = () => {
+            if (!this.patluImg.dataset.fb) {
+                this.patluImg.dataset.fb = "1";
+                this.patluImg.src = "/static/images/patlu_tug_facing.png?v=20261229_1";
+            }
+        };
+        this.patluImg.src = "/static/images/patlu_tug_facing.webp?v=20261229_1";
 
         this.motuImg = new Image();
-        this.motuImg.src = "/static/images/motu_tug_facing.png?v=20261224_1";
+        this.motuImg.decoding = "async";
+        this.motuImg.onerror = () => {
+            if (!this.motuImg.dataset.fb) {
+                this.motuImg.dataset.fb = "1";
+                this.motuImg.src = "/static/images/motu_tug_facing.png?v=20261229_1";
+            }
+        };
+        this.motuImg.src = "/static/images/motu_tug_facing.webp?v=20261229_1";
 
         this.starImg = new Image();
-        this.starImg.src = "/static/images/center_star.png?v=20261108_3";
+        this.starImg.decoding = "async";
+        this.starImg.src = "/static/images/center_star.png?v=20261229_1";
 
         // Particle systems
         this.dustParticles = [];
