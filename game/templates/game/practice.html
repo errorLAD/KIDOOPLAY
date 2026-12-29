@@ -601,6 +601,7 @@
     }
   </style>
   <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
+  <link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1">
   {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
   {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
   {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
@@ -620,6 +621,8 @@
           <img src="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1" alt="" width="18" height="18" style="display:block;border-radius:4px;">
           <span>KiddoPlay</span>
         </a>
+        <button type="button" id="prReadBtn" class="nav-btn" aria-label="Listen to question">🔊 Listen</button>
+        <button type="button" data-kp-voice-settings class="nav-btn" aria-label="Teacher voice settings">🎙️ Voice</button>
         <a href="{% url 'game:missing_letters' %}" class="nav-btn">🐇 Spelling Race</a>
         <a href="{% url 'game:teacher' %}" class="nav-btn">👩‍🏫 Teacher Panel</a>
       </nav>
@@ -700,6 +703,7 @@
     </section>
   </main>
 
+  <script src="{% static 'js/indian_voice.js' %}?v=20261229_2"></script>
   <script>
     (function () {
       const categorySelect = document.getElementById('categorySelect');
@@ -1018,6 +1022,9 @@
           feedbackTitle.textContent = 'Right! Great job!';
           feedbackExplanation.textContent = currentQuestion.explanation;
           playCorrect();
+          if (window.KiddoVoice) {
+            setTimeout(() => window.KiddoVoice.encourage('correct'), 240);
+          }
         } else {
           streak = 0;
           questionCard.classList.add('is-wrong');
@@ -1025,6 +1032,9 @@
           feedbackTitle.textContent = `Not quite — the answer is ${currentQuestion.answer}.`;
           feedbackExplanation.textContent = currentQuestion.explanation;
           playWrong();
+          if (window.KiddoVoice) {
+            setTimeout(() => window.KiddoVoice.encourage('tryAgain'), 240);
+          }
         }
 
         updateStats();
@@ -1067,6 +1077,15 @@
       // Initialize
       updateStats();
       loadNewQuestion(true);
+
+      const prReadBtn = document.getElementById('prReadBtn');
+      if (prReadBtn) {
+        prReadBtn.addEventListener('click', () => {
+          if (window.KiddoVoice && currentQuestion) {
+            window.KiddoVoice.speakMath(currentQuestion.prompt);
+          }
+        });
+      }
     })();
   </script>
 {% include "game/partials/game_seo_section.html" %}

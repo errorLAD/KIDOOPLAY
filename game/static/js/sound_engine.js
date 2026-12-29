@@ -7,6 +7,7 @@ class SoundEngine {
         this.ctx = null;
         this.enabled = true;
         this.initialized = false;
+        this.duckFactor = 1.0;
         
         // Load preference safely
         try {
@@ -36,6 +37,10 @@ class SoundEngine {
         return this.enabled;
     }
 
+    setDucked(isDucked) {
+        this.duckFactor = isDucked ? 0.28 : 1.0;
+    }
+
     playTone(freq, type, duration, startTime = 0, gainVal = 0.2) {
         if (!this.enabled || !this.ctx) return;
         try {
@@ -46,7 +51,7 @@ class SoundEngine {
             osc.type = type;
             osc.frequency.setValueAtTime(freq, now);
 
-            gain.gain.setValueAtTime(gainVal, now);
+            gain.gain.setValueAtTime(gainVal * this.duckFactor, now);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
             osc.connect(gain);

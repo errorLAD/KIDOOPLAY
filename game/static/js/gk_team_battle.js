@@ -369,6 +369,9 @@
       el.feedbackTitle.textContent = `🥊 ${teamName} got it right! +${POINTS_PER_CORRECT} pts!`;
       el.feedbackBox.hidden = false;
       el.nextBtn.disabled = true;
+      if (window.KiddoVoice) {
+        setTimeout(() => window.KiddoVoice.encourage("correct"), 240);
+      }
 
       // Immediately punch the opposing team!
       const attackerEl = team === "red" ? el.redPanel : el.bluePanel;
@@ -406,6 +409,9 @@
       state.wrong[team] += 1;
       if (state.tieBreaker) state.tbAnswers[team] = false;
       playWrongSfx();
+      if (window.KiddoVoice) {
+        setTimeout(() => window.KiddoVoice.encourage("tryAgain"), 240);
+      }
       updateScoreboards();
 
       el.feedbackBox.className = "gk-feedback bad";

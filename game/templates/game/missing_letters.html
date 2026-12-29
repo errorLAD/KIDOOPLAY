@@ -933,6 +933,7 @@
     }
   </style>
   <link rel="stylesheet" href="{% static 'css/landscape_mode.css' %}?v=20261229_2">
+  <link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1">
   {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
   {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
   {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
@@ -970,6 +971,7 @@
         </select>
 
         <button type="button" id="restartBtn" class="restart-btn">Restart</button>
+        <button type="button" data-kp-voice-settings class="restart-btn" aria-label="Voice settings" title="Teacher Voice Settings">🎙️</button>
         <button type="button" id="srFullscreenBtn" class="restart-btn kp-fs-mobile-only" aria-label="Toggle full screen">⛶ Full</button>
       </div>
     </header>
@@ -1108,6 +1110,7 @@
     </div>
   </div>
 
+  <script src="{% static 'js/indian_voice.js' %}?v=20261229_2"></script>
   <script src="{% static 'js/landscape_mode.js' %}?v=20261229_1"></script>
   <script>
     (function () {
@@ -1664,6 +1667,16 @@
           soundCorrect();
           renderPanel(team, 'ok', letter);
           renderTrack(team, true);
+          if (window.KiddoVoice) {
+            window.KiddoVoice.speakSpelling(q.word, {
+              onLetter: (idx, isChar) => {
+                const tiles = document.querySelectorAll(`#${team === 'red' ? 'tilesRed' : 'tilesBlue'} .tile`);
+                tiles.forEach((t, i) => {
+                  t.style.transform = isChar && i === idx ? 'scale(1.18)' : '';
+                });
+              },
+            });
+          }
 
           if (steps[team] >= trackLength) {
             transitionHandle = setTimeout(() => finishGame(team), 650);
@@ -1672,6 +1685,9 @@
         } else {
           soundWrong();
           renderPanel(team, 'bad', letter);
+          if (window.KiddoVoice) {
+            setTimeout(() => window.KiddoVoice.encourage('tryAgain'), 220);
+          }
         }
 
         transitionHandle = setTimeout(() => {

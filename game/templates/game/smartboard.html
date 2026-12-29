@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="{% static 'css/smartboard.css' %}?v=20261224_2">
 <link rel="stylesheet" href="{% static 'css/victory_punch.css' %}?v=20261227_2">
 <link rel="stylesheet" href="{% static 'css/landscape_mode.css' %}?v=20261229_2">
+<link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1">
 {% endblock %}
 
 {% block content %}
@@ -54,6 +55,7 @@
 
       <button type="button" onclick="window.game.togglePause()" id="pauseBtn" class="sb-pill-btn">Pause</button>
       <button type="button" onclick="toggleAudio()" id="soundToggleBtn" class="sb-pill-btn">Sound on</button>
+      <button type="button" data-kp-voice-settings class="sb-pill-btn" aria-label="Voice settings" title="Teacher Voice Settings">🎙️</button>
       <button type="button" onclick="toggleFullscreen()" id="fullscreenBtn" class="sb-pill-btn">Full screen</button>
       <a href="{% url 'game:index' %}" data-kp-exit class="sb-pill-btn sb-exit">Exit</a>
     </div>
@@ -201,7 +203,8 @@
 <script src="{% static 'js/math_engine_local.js' %}?v=20261229_1"></script>
 <script src="{% static 'js/tug_canvas.js' %}?v=20261229_3"></script>
 <script src="{% static 'js/victory_punch.js' %}?v=20261227_1"></script>
-<script src="{% static 'js/smartboard_game.js' %}?v=20261229_2"></script>
+<script src="{% static 'js/indian_voice.js' %}?v=20261229_2"></script>
+<script src="{% static 'js/smartboard_game.js' %}?v=20261229_3"></script>
 <script src="{% static 'js/landscape_mode.js' %}?v=20261229_1"></script>
 
 <script>

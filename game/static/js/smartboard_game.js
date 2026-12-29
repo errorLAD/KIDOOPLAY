@@ -549,6 +549,9 @@ class SmartboardGame {
             }
 
             if (window.soundEngine) window.soundEngine.playCorrect();
+            if (window.KiddoVoice && !res.game_over) {
+                setTimeout(() => window.KiddoVoice.encourage("correct"), 260);
+            }
 
             this.tug.triggerPull(team);
             this.tug.setRopePosition(res.rope_position);
@@ -575,6 +578,9 @@ class SmartboardGame {
                 box.classList.add("flash-wrong");
             }
             if (window.soundEngine) window.soundEngine.playWrong();
+            if (window.KiddoVoice) {
+                setTimeout(() => window.KiddoVoice.encourage("tryAgain"), 260);
+            }
             this.announceFlash(`❌ MISS! CHANCE PASSES!`, 1500);
         }
 
@@ -824,6 +830,7 @@ class SmartboardGame {
         clearInterval(this.timerInterval);
         clearInterval(this.qTimerInterval);
         clearTimeout(this.aiTimeout);
+        if (window.KiddoVoice) window.KiddoVoice.stop();
         this.updatePauseBtn();
     }
 

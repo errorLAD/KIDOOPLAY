@@ -20,6 +20,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-touch-icon.png' %}?v=20261228_1">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="{% static 'css/little_learners.css' %}?v=20261227_3">
+  <link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1">
   {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
   {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
   {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
@@ -76,6 +77,9 @@
           <span class="ll-sticker-ico" aria-hidden="true">⭐</span>
           <span id="llStickerCount">0</span>
         </div>
+        <button type="button" data-kp-voice-settings class="ll-top-btn ll-btn-sound" aria-label="Voice and language settings" title="Teacher Voice Settings">
+          <span aria-hidden="true">🎙️</span>
+        </button>
         <button type="button" id="llSoundQuickBtn" class="ll-top-btn ll-btn-sound" aria-label="Toggle Sound" aria-pressed="true">
           <span id="llSoundQuickIco" aria-hidden="true">🔊</span>
         </button>
@@ -260,7 +264,7 @@
 
   <!-- Scripts (local only, zero third-party requests) -->
   <script src="{% static 'js/little_learners_data.js' %}?v=20261227_3"></script>
-  <script src="{% static 'js/indian_voice.js' %}?v=20261229_1"></script>
+  <script src="{% static 'js/indian_voice.js' %}?v=20261229_2"></script>
   <script src="{% static 'js/little_learners_audio_map.js' %}?v=20261227_3"></script>
   <script src="{% static 'js/little_learners_audio.js' %}?v=20261229_1"></script>
   <script src="{% static 'js/little_learners.js' %}?v=20261227_3"></script>

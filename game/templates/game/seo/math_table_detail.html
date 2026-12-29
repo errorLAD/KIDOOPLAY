@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="{% static 'css/info_pages.css' %}?v=20261228_3">
 <link rel="stylesheet" href="{% static 'css/seo_pages.css' %}?v=20261228_1">
 <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
+<link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1">
 {% endblock %}
 
 {% block extra_head %}
@@ -76,6 +77,7 @@
           <h2 id="chart-heading">{{ table.emoji }} Table of {{ table.num }} Chart (1 to 10)</h2>
           <div class="kp-tbl-btns">
             <button type="button" class="kp-mini-btn" id="kpSpeakAllBtn">🔊 Read Aloud</button>
+            <button type="button" class="kp-mini-btn" data-kp-voice-settings>🎙️ Voice</button>
             <button type="button" class="kp-mini-btn" id="kpPrintChartBtn">🖨️ Print</button>
           </div>
         </div>
@@ -96,7 +98,7 @@
               <td><span class="kp-mult-ans">{{ r.ans }}</span></td>
               <td class="kp-mult-hi">{{ r.hi }}</td>
               <td class="kp-no-print">
-                <button type="button" class="kp-speak-row-btn" data-say="{{ table.num }} times {{ r.m }} equals {{ r.ans }}" aria-label="Read {{ table.num }} times {{ r.m }} equals {{ r.ans }}">🔊</button>
+                <button type="button" class="kp-speak-row-btn" data-m="{{ r.m }}" data-ans="{{ r.ans }}" data-say="{{ table.num }} times {{ r.m }} equals {{ r.ans }}" aria-label="Read {{ table.num }} times {{ r.m }} equals {{ r.ans }}">🔊</button>
               </td>
             </tr>
             {% endfor %}
@@ -173,13 +175,13 @@
 
 {% block extra_js %}
 <script src="{% static 'js/responsive_nav.js' %}?v=20261228_1" defer></script>
-<script src="{% static 'js/indian_voice.js' %}?v=20261229_1"></script>
+<script src="{% static 'js/indian_voice.js' %}?v=20261229_2"></script>
 <script>
 (function () {
   const N = {{ table.num }};
   const say = (text) => {
     if (window.KiddoVoice) {
-      window.KiddoVoice.speak(text, { lang: 'en', rate: 0.91 });
+      window.KiddoVoice.speak(text);
       return;
     }
     if (!('speechSynthesis' in window)) return;
@@ -187,20 +189,38 @@
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-IN';
-      u.rate = 0.91;
+      u.rate = 0.9;
       window.speechSynthesis.speak(u);
     } catch (e) {}
   };
 
   document.querySelectorAll('.kp-speak-row-btn').forEach((b) => {
-    b.addEventListener('click', () => say(b.dataset.say));
+    b.addEventListener('click', () => {
+      const m = parseInt(b.dataset.m, 10);
+      const ans = parseInt(b.dataset.ans, 10);
+      if (window.KiddoVoice && !Number.isNaN(m) && !Number.isNaN(ans)) {
+        window.KiddoVoice.speakTableRow(N, m, ans);
+      } else {
+        say(b.dataset.say);
+      }
+    });
   });
 
   const speakAllBtn = document.getElementById('kpSpeakAllBtn');
   if (speakAllBtn) {
     speakAllBtn.addEventListener('click', () => {
-      const text = Array.from({ length: 10 }, (_, i) => `${N} times ${i + 1} equals ${N * (i + 1)}`).join('. ');
-      say(text);
+      if (window.KiddoVoice) {
+        const mode = window.KiddoVoice.settings.lang === 'hi' ? 'hi' : 'en';
+        const items = Array.from({ length: 10 }, (_, i) => ({
+          text: window.KiddoVoice.formatTableRow(N, i + 1, N * (i + 1), mode),
+          lang: mode,
+          pauseMs: 280,
+        }));
+        window.KiddoVoice.speakSequence(items);
+      } else {
+        const text = Array.from({ length: 10 }, (_, i) => `${N} times ${i + 1} equals ${N * (i + 1)}`).join('. ');
+        say(text);
+      }
     });
   }
 

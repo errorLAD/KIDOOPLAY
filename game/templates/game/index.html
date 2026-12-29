@@ -17,7 +17,7 @@
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/landing.css' %}?v=20261229_2">
+<link rel="stylesheet" href="{% static 'css/landing.css' %}?v=20261229_3">
 <link rel="stylesheet" href="{% static 'css/site_footer.css' %}?v=20261228_3">
 <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
 {% endblock %}
@@ -148,6 +148,21 @@
               <span class="lc-hero-ll-arrow" aria-hidden="true">→</span>
             </a>
           </div>
+
+          <!-- Classroom battle (featured inside hero right after learning buttons) -->
+          <button type="button" class="lc-mode-card is-classroom selected kp-cb-feature kp-hero-cb" data-mode="classroom_battle" data-game-cat="maths team" id="card_classroom_battle" aria-pressed="true">
+            <span class="lc-selected-badge" aria-hidden="true">Opening...</span>
+            <div class="lc-mode-icon red" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
+                <line x1="6" y1="6" x2="18" y2="18"/>
+                <line x1="18" y1="6" x2="6" y2="18"/>
+              </svg>
+            </div>
+            <div class="lc-mode-body">
+              <h3 class="lc-mode-title">Classroom battle</h3>
+              <p class="lc-mode-desc">Two teams, one smartboard, two keypads. Click to jump straight into a match!</p>
+            </div>
+          </button>
         </div>
 
         <div class="lc-join-card" hidden>
@@ -234,20 +249,20 @@
         </div>
       </div>
 
-      <!-- Classroom battle (promoted above grid) -->
-      <button type="button" class="lc-mode-card is-classroom selected kp-cb-feature" data-mode="classroom_battle" data-game-cat="maths team" id="card_classroom_battle" aria-pressed="true">
-        <span class="lc-selected-badge" aria-hidden="true">Opening...</span>
-        <div class="lc-mode-icon red" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
-            <line x1="6" y1="6" x2="18" y2="18"/>
-            <line x1="18" y1="6" x2="6" y2="18"/>
+      <!-- Spelling race (top card in Games section) -->
+      <a href="{% url 'game:missing_letters' %}" class="lc-mode-card is-spelling kp-cb-feature" data-game-cat="english team" title="Missing Letters Spelling Race">
+        <div class="lc-mode-icon peach-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19h16"/>
+            <path d="M6.5 15L12 4l5.5 11"/>
+            <line x1="8.3" y1="11.5" x2="15.7" y2="11.5"/>
           </svg>
         </div>
         <div class="lc-mode-body">
-          <h3 class="lc-mode-title">Classroom battle</h3>
-          <p class="lc-mode-desc">Two teams, one smartboard, two keypads. Click to jump straight into a match!</p>
+          <h3 class="lc-mode-title">Spelling race</h3>
+          <p class="lc-mode-desc">Rabbit vs tortoise spelling sprint.</p>
         </div>
-      </button>
+      </a>
 
       <div class="lc-modes-grid lc-games-grid-8">
         <!-- Featured Table World Card -->
@@ -284,21 +299,6 @@
           <div class="lc-mode-body">
             <h3 class="lc-mode-title">Practice and learn</h3>
             <p class="lc-mode-desc">No pressure, step-by-step explanations.</p>
-          </div>
-        </a>
-
-        <!-- Spelling race -->
-        <a href="{% url 'game:missing_letters' %}" class="lc-mode-card is-spelling" data-game-cat="english team" title="Missing Letters Spelling Race">
-          <div class="lc-mode-icon peach-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19h16"/>
-              <path d="M6.5 15L12 4l5.5 11"/>
-              <line x1="8.3" y1="11.5" x2="15.7" y2="11.5"/>
-            </svg>
-          </div>
-          <div class="lc-mode-body">
-            <h3 class="lc-mode-title">Spelling race</h3>
-            <p class="lc-mode-desc">Rabbit vs tortoise spelling sprint.</p>
           </div>
         </a>
 

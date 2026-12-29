@@ -18,6 +18,7 @@
       this.beatStep = 0;
       this.beatStyle = "sunny"; // "sunny" | "jungle" | "train"
       this.onBeatCallback = null;
+      this.duckFactor = 1.0;
       this.voices = [];
       this.hasHindiVoice = false;
 
@@ -96,8 +97,16 @@
       }
     }
 
+    setDucked(isDucked) {
+      this.duckFactor = isDucked ? 0.35 : 1.0;
+    }
+
     getSpeechRate() {
-      return this.rateMode === "slow" ? 0.78 : 0.98;
+      if (window.KiddoVoice && typeof window.KiddoVoice.getComputedRate === "function") {
+        const base = window.KiddoVoice.getComputedRate();
+        return this.rateMode === "slow" ? Math.max(0.68, base - 0.12) : base;
+      }
+      return this.rateMode === "slow" ? 0.78 : 0.94;
     }
 
     // ── Gentle Sound Effects ──────────────────────────────────────
@@ -230,21 +239,21 @@
     triggerBeatStep(step) {
       const s = step % 4;
       if (this.beatStyle === "sunny") {
-        if (s === 0) { this.playKick(0.14); this.tone(261.63, 0.14, "sine", 0.04); }
-        if (s === 1) { this.playShaker(0.032); }
-        if (s === 2) { this.playClap(0.075); this.tone(329.63, 0.12, "sine", 0.038); }
-        if (s === 3) { this.playShaker(0.032); }
+        if (s === 0) { this.playKick(0.14 * this.duckFactor); this.tone(261.63, 0.14, "sine", 0.04 * this.duckFactor); }
+        if (s === 1) { this.playShaker(0.032 * this.duckFactor); }
+        if (s === 2) { this.playClap(0.075 * this.duckFactor); this.tone(329.63, 0.12, "sine", 0.038 * this.duckFactor); }
+        if (s === 3) { this.playShaker(0.032 * this.duckFactor); }
       } else if (this.beatStyle === "jungle") {
-        if (s === 0) { this.playKick(0.17); this.tone(196, 0.12, "triangle", 0.06); }
-        if (s === 1) { this.playWoodblock(660, 0.07); }
-        if (s === 2) { this.playKick(0.11); this.playWoodblock(880, 0.06); }
-        if (s === 3) { this.playClap(0.06); }
+        if (s === 0) { this.playKick(0.17 * this.duckFactor); this.tone(196, 0.12, "triangle", 0.06 * this.duckFactor); }
+        if (s === 1) { this.playWoodblock(660, 0.07 * this.duckFactor); }
+        if (s === 2) { this.playKick(0.11 * this.duckFactor); this.playWoodblock(880, 0.06 * this.duckFactor); }
+        if (s === 3) { this.playClap(0.06 * this.duckFactor); }
       } else {
         // train groove
-        if (s === 0) { this.playKick(0.12); this.playShaker(0.04); }
-        if (s === 1) { this.playShaker(0.028); }
-        if (s === 2) { this.playWoodblock(520, 0.06); this.playShaker(0.04); }
-        if (s === 3) { this.playShaker(0.032); }
+        if (s === 0) { this.playKick(0.12 * this.duckFactor); this.playShaker(0.04 * this.duckFactor); }
+        if (s === 1) { this.playShaker(0.028 * this.duckFactor); }
+        if (s === 2) { this.playWoodblock(520, 0.06 * this.duckFactor); this.playShaker(0.04 * this.duckFactor); }
+        if (s === 3) { this.playShaker(0.032 * this.duckFactor); }
       }
       if (typeof this.onBeatCallback === "function") {
         this.onBeatCallback(s);
