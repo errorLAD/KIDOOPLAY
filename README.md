@@ -98,8 +98,8 @@ KiddoPlay builds into **56 pre-rendered static HTML pages** + all local images, 
 |---|---|
 | **Framework Preset** | `Other` (`null`) |
 | **Root Directory** | `./` (repository root) |
-| **Install Command** | `pip install -r requirements.txt` |
-| **Build Command** | `python3 build_static.py` |
+| **Install Command** | `uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt` |
+| **Build Command** | `.venv/bin/python build_static.py` |
 | **Output Directory** | `dist` |
 | **Required Environment Variables** | **None** *(optional: `SITE_URL=https://kiddoplay.in`)* |
 

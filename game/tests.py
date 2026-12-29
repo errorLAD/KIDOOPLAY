@@ -1100,7 +1100,7 @@ class KiddoPlaySeoSystemTests(TestCase):
         from pathlib import Path
 
         vj = json.loads(Path("vercel.json").read_text(encoding="utf-8"))
-        self.assertEqual(vj.get("buildCommand"), "python3 build_static.py")
+        self.assertEqual(vj.get("buildCommand"), ".venv/bin/python build_static.py")
         self.assertEqual(vj.get("outputDirectory"), "dist")
         self.assertTrue(vj.get("trailingSlash"))
         self.assertTrue(any(r.get("destination") == "https://kiddoplay.in/:path*" for r in vj.get("redirects", [])))
