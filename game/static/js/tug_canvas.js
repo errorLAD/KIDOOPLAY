@@ -44,10 +44,16 @@ class TugCanvas {
         this.starImg.decoding = "async";
         this.starImg.src = "/static/images/center_star.png?v=20261229_1";
 
-        // Particle systems
+        // Particle systems & comic action effects
         this.dustParticles = [];
         this.confettiParticles = [];
         this.sparkleParticles = [];
+        this.shockwaves = [];
+        this.actionPopups = [];
+        this.screenShake = 0;
+        this.speedLinesAlpha = 0;
+        this.speedLinesColor = "#ffffff";
+        this.punchFlash = null; // { team, timer, maxTimer }
         this.isVictory = false;
         this.winningTeam = null;
 
@@ -113,19 +119,91 @@ class TugCanvas {
     }
 
     triggerPull(team) {
-        this.ropeShake = 14;
+        this.ropeShake = 16;
+        this.screenShake = 7;
+        this.speedLinesAlpha = 0.85;
+        this.speedLinesColor = team === "blue" ? "#38bdf8" : "#fb7185";
+
+        const cx = this.width * 0.5;
+        const cy = this.height * 0.56;
+        const punchWords = ["POW!", "BOOM!", "SMASH!", "ZAP!", "PULL!"];
+        const word = punchWords[Math.floor(Math.random() * punchWords.length)];
+
+        this.shockwaves.push({
+            x: cx,
+            y: cy,
+            r: 16,
+            maxR: Math.max(this.width, this.height) * 0.48,
+            alpha: 0.95,
+            color: team === "blue" ? "#38bdf8" : "#f87171",
+            width: 8,
+        });
+        this.shockwaves.push({
+            x: cx,
+            y: cy,
+            r: 6,
+            maxR: Math.max(this.width, this.height) * 0.3,
+            alpha: 1,
+            color: "#fde047",
+            width: 5,
+        });
+
+        this.actionPopups.push({
+            text: word,
+            x: cx + (team === "blue" ? -28 : 28),
+            y: cy - 38,
+            vy: -1.4,
+            scale: 0.25,
+            targetScale: 1.15,
+            rot: (team === "blue" ? -0.16 : 0.16),
+            life: 1.0,
+            color: team === "blue" ? "#38bdf8" : "#fb7185",
+        });
+
+        this.punchFlash = { team, timer: 24, maxTimer: 24 };
+
         if (team === "blue") {
-            this.blueStraining = 30;
+            this.blueStraining = 34;
             this.spawnDust(this.width * 0.26, this.height * 0.75, -1);
             this.spawnSparkles(this.width * 0.25, this.height * 0.58, "#38bdf8");
+            this.spawnSparkles(cx, cy, "#fde047");
         } else {
-            this.redStraining = 30;
+            this.redStraining = 34;
             this.spawnDust(this.width * 0.74, this.height * 0.75, 1);
             this.spawnSparkles(this.width * 0.75, this.height * 0.58, "#f87171");
+            this.spawnSparkles(cx, cy, "#fde047");
         }
         if (window.soundEngine) {
             window.soundEngine.playPull();
         }
+    }
+
+    triggerLeadFlip(team) {
+        this.screenShake = 12;
+        this.speedLinesAlpha = 1.0;
+        this.speedLinesColor = team === "blue" ? "#2563eb" : "#dc2626";
+        const cx = this.width * 0.5;
+        const cy = this.height * 0.44;
+        this.shockwaves.push({
+            x: cx,
+            y: cy,
+            r: 12,
+            maxR: Math.max(this.width, this.height) * 0.65,
+            alpha: 1,
+            color: "#fde047",
+            width: 12,
+        });
+        this.actionPopups.push({
+            text: "LEAD CHANGE!",
+            x: cx,
+            y: cy,
+            vy: -0.9,
+            scale: 0.2,
+            targetScale: 1.25,
+            rot: -0.06,
+            life: 1.15,
+            color: "#fde047",
+        });
     }
 
     triggerVictory(team) {
@@ -193,6 +271,14 @@ class TugCanvas {
         this.currentRopePos += diff * 0.12;
 
         if (this.ropeShake > 0) this.ropeShake *= 0.85;
+        if (this.screenShake > 0) this.screenShake *= 0.82;
+        if (this.screenShake < 0.2) this.screenShake = 0;
+        if (this.speedLinesAlpha > 0) this.speedLinesAlpha *= 0.93;
+        if (this.speedLinesAlpha < 0.02) this.speedLinesAlpha = 0;
+        if (this.punchFlash && this.punchFlash.timer > 0) {
+            this.punchFlash.timer--;
+            if (this.punchFlash.timer <= 0) this.punchFlash = null;
+        }
         if (this.blueStraining > 0) this.blueStraining--;
         if (this.redStraining > 0) this.redStraining--;
 
@@ -202,8 +288,26 @@ class TugCanvas {
 
         ctx.clearRect(0, 0, w, h);
 
+        // Apply subtle One-Punch comic impact screen shake
+        ctx.save();
+        if (this.screenShake > 0) {
+            const sx = (Math.random() - 0.5) * this.screenShake * 1.8;
+            const sy = (Math.random() - 0.5) * this.screenShake * 1.4;
+            ctx.translate(sx, sy);
+        }
+
         // 1. Draw Bright Playground Background (Sky, Clouds, Hills, Court, Goal Posts)
         this.drawPlaygroundSkyAndField(ctx, w, h);
+
+        // 1b. Anime radial speed lines during pulls or Match Point!
+        const matchPoint = Math.abs(this.currentRopePos) / Math.max(1, this.winningScore) >= 0.7;
+        const effectiveSpeedAlpha = Math.max(this.speedLinesAlpha, matchPoint && !this.isVictory ? 0.24 : 0);
+        if (effectiveSpeedAlpha > 0.02) {
+            const lineCol = this.speedLinesAlpha > 0.1
+                ? this.speedLinesColor
+                : (this.currentRopePos < 0 ? "#2563eb" : "#dc2626");
+            this.drawAnimeSpeedLines(ctx, w, h, lineCol, effectiveSpeedAlpha);
+        }
 
         // 2. Calculate dynamic rope shift & responsive team sizing
         const maxPixelShift = w * 0.14;
@@ -226,33 +330,207 @@ class TugCanvas {
         // 5. Draw center vector red ribbon + smiling golden star right on top of the rope
         this.drawCenterRibbonMarker(ctx, w * 0.5 + pixelOffset + shakeOffset, ropeY);
 
-        // 5b. Creative real-time leader badge floating above the rope center
+        // 5b. One-Punch comic energy strike beam on pull!
+        if (this.punchFlash) {
+            this.drawPunchEnergyWave(ctx, w, h, ropeY, pixelOffset, shakeOffset);
+        }
+
+        // 5c. Comic shockwave rings & impact starbursts
+        this.updateAndDrawActionFx(ctx);
+
+        // 5d. Creative slanted anime/comic leader banner above the rope center
         if (Math.abs(this.currentRopePos) > 1.5 && !this.isVictory) {
-            const blueLead = this.currentRopePos < 0;
-            const pillText = blueLead ? `◀ ${this.blueTeamName.split(" ")[0]} LEADING` : `${this.redTeamName.split(" ")[0]} LEADING ▶`;
-            const pillW = Math.max(108, pillText.length * 7.2 + 22);
-            const pillX = w * 0.5 - pillW / 2;
-            const pillY = Math.max(14, ropeY - Math.min(138, Math.max(72, h * 0.31)));
-            ctx.save();
-            ctx.fillStyle = blueLead ? "#1d4ed8" : "#dc2626";
-            ctx.strokeStyle = "#0f1d3a";
-            ctx.lineWidth = 2.5;
-            ctx.beginPath();
-            ctx.roundRect(pillX, pillY, pillW, 26, 999);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = "#fde047";
-            ctx.font = "800 12px Fredoka, system-ui, sans-serif";
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(pillText, w * 0.5, pillY + 13.5);
-            ctx.restore();
+            this.drawComicLeaderBanner(ctx, w, h, ropeY);
         }
 
         // 6. Draw Particles
         this.updateAndDrawParticles(ctx);
 
+        ctx.restore(); // End screen-shake transform
+
         requestAnimationFrame((t) => this.render(t));
+    }
+
+    drawAnimeSpeedLines(ctx, w, h, color, alpha) {
+        const cx = w * 0.5;
+        const cy = h * 0.52;
+        const maxR = Math.hypot(w, h) * 0.7;
+        const numRays = 28;
+        ctx.save();
+        ctx.globalAlpha = Math.min(0.65, alpha * 0.55);
+        for (let i = 0; i < numRays; i++) {
+            const ang = (i / numRays) * Math.PI * 2 + this.animTime * 0.35;
+            const innerR = Math.min(w, h) * (0.28 + ((i * 37) % 10) * 0.025);
+            const spread = 0.025 + ((i * 17) % 5) * 0.008;
+            ctx.fillStyle = i % 3 === 0 ? "#ffffff" : color;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(ang - spread) * maxR, cy + Math.sin(ang - spread) * maxR);
+            ctx.lineTo(cx + Math.cos(ang + spread) * maxR, cy + Math.sin(ang + spread) * maxR);
+            ctx.lineTo(cx + Math.cos(ang) * innerR, cy + Math.sin(ang) * innerR);
+            ctx.closePath();
+            ctx.fill();
+        }
+        ctx.restore();
+    }
+
+    drawPunchEnergyWave(ctx, w, h, ropeY, pixelOffset, shakeOffset) {
+        const pf = this.punchFlash;
+        const p = 1 - pf.timer / pf.maxTimer; // 0 -> 1
+        const isBlue = pf.team === "blue";
+        const startX = isBlue ? w * 0.24 : w * 0.76;
+        const targetX = w * 0.5 + pixelOffset + shakeOffset;
+        const x = startX + (targetX - startX) * Math.min(1, p * 1.45);
+        const dir = isBlue ? 1 : -1;
+        const glowColor = isBlue ? "#38bdf8" : "#f87171";
+
+        ctx.save();
+        ctx.translate(x, ropeY);
+        ctx.globalAlpha = Math.max(0, 1 - p * 0.9);
+        // Cartoon impact speed streaks trailing the fist
+        for (let i = -1; i <= 1; i++) {
+            ctx.strokeStyle = i === 0 ? "#fde047" : glowColor;
+            ctx.lineWidth = i === 0 ? 7 : 4;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(-dir * (48 + p * 22), i * 16);
+            ctx.lineTo(-dir * 12, i * 11);
+            ctx.stroke();
+        }
+        // Stylized cartoon boxing fist energy punch!
+        ctx.fillStyle = isBlue ? "#2563eb" : "#dc2626";
+        ctx.strokeStyle = "#0f1d3a";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, 20 + (1 - p) * 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(dir * 5, -5, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+
+    updateAndDrawActionFx(ctx) {
+        // Shockwave rings
+        for (let i = this.shockwaves.length - 1; i >= 0; i--) {
+            const s = this.shockwaves[i];
+            s.r += (s.maxR - s.r) * 0.16;
+            s.alpha -= 0.045;
+            if (s.alpha <= 0) {
+                this.shockwaves.splice(i, 1);
+                continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = s.alpha;
+            ctx.strokeStyle = s.color;
+            ctx.lineWidth = Math.max(2, s.width * s.alpha);
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // Comic impact text popups (POW!, BOOM!, LEAD CHANGE!)
+        for (let i = this.actionPopups.length - 1; i >= 0; i--) {
+            const pop = this.actionPopups[i];
+            pop.y += pop.vy;
+            pop.scale += (pop.targetScale - pop.scale) * 0.28;
+            pop.life -= 0.028;
+            if (pop.life <= 0) {
+                this.actionPopups.splice(i, 1);
+                continue;
+            }
+            ctx.save();
+            ctx.translate(pop.x, pop.y);
+            ctx.rotate(pop.rot);
+            ctx.scale(pop.scale, pop.scale);
+            ctx.globalAlpha = Math.min(1, pop.life * 1.4);
+
+            // Mini comic starburst behind word
+            this.draw5PointStar(ctx, 0, 0, 38, 22, "#fde047", "#0f1d3a");
+
+            ctx.font = "900 22px Fredoka, system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineWidth = 6;
+            ctx.lineJoin = "round";
+            ctx.strokeStyle = "#0f1d3a";
+            ctx.strokeText(pop.text, 0, 0);
+            ctx.fillStyle = pop.color;
+            ctx.fillText(pop.text, 0, 0);
+            ctx.restore();
+        }
+    }
+
+    drawComicLeaderBanner(ctx, w, h, ropeY) {
+        const blueLead = this.currentRopePos < 0;
+        const ratio = Math.abs(this.currentRopePos) / Math.max(1, this.winningScore);
+        const isHot = ratio >= 0.7;
+        const teamShort = (blueLead ? this.blueTeamName : this.redTeamName).split(" ")[0].toUpperCase();
+        const label = isHot
+            ? `🔥 ${teamShort} MATCH POINT!`
+            : (blueLead ? `◀ ⚡ ${teamShort} DOMINATING!` : `⚡ ${teamShort} DOMINATING! ▶`);
+
+        const pulse = 1 + Math.sin(this.animTime * (isHot ? 9 : 4.5)) * (isHot ? 0.07 : 0.03);
+        const bannerW = Math.min(w - 28, Math.max(158, label.length * 8.4 + 28));
+        const bannerH = 32;
+        const cx = w * 0.5;
+        const cy = Math.max(26, ropeY - Math.min(144, Math.max(76, h * 0.32)));
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(pulse, pulse);
+        ctx.transform(1, 0, -0.18, 1, 0, 0); // Bold anime/comic slant!
+
+        // Comic drop shadow
+        ctx.fillStyle = "#0f1d3a";
+        ctx.beginPath();
+        ctx.roundRect(-bannerW / 2 + 4, -bannerH / 2 + 4, bannerW, bannerH, 10);
+        ctx.fill();
+
+        // Main electric plate
+        const grad = ctx.createLinearGradient(-bannerW / 2, 0, bannerW / 2, 0);
+        if (blueLead) {
+            grad.addColorStop(0, "#1e3a8a");
+            grad.addColorStop(0.55, "#2563eb");
+            grad.addColorStop(1, "#38bdf8");
+        } else {
+            grad.addColorStop(0, "#fb7185");
+            grad.addColorStop(0.45, "#dc2626");
+            grad.addColorStop(1, "#7f1d1d");
+        }
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = isHot ? "#fde047" : "#0f1d3a";
+        ctx.lineWidth = isHot ? 3.5 : 3;
+        ctx.beginPath();
+        ctx.roundRect(-bannerW / 2, -bannerH / 2, bannerW, bannerH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        // Speed wing accent bars on outer edges
+        const sideDir = blueLead ? -1 : 1;
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 3;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(sideDir * (bannerW / 2 + 5), -6);
+        ctx.lineTo(sideDir * (bannerW / 2 + 18), -6);
+        ctx.moveTo(sideDir * (bannerW / 2 + 4), 2);
+        ctx.lineTo(sideDir * (bannerW / 2 + 24), 2);
+        ctx.stroke();
+
+        // Crisp high-contrast text
+        ctx.font = "900 13px Fredoka, system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = "#0f1d3a";
+        ctx.strokeText(label, 0, 1);
+        ctx.fillStyle = "#fde047";
+        ctx.fillText(label, 0, 1);
+
+        ctx.restore();
     }
 
     drawPlaygroundSkyAndField(ctx, w, h) {

@@ -692,7 +692,10 @@ class SmartboardGame {
         let leadChanged = false;
         if (this.lastLeader !== leader && leader !== "tie" && (this.blueScore > 0 || this.redScore > 0)) {
             const leadName = leader === "blue" ? blueName : redName;
-            this.announceFlash(`🔥 LEAD CHANGE! ${leadName} takes the lead!`, 1800);
+            this.announceFlash(`💥 ${leadName.toUpperCase()} TAKES THE LEAD!`, 1900);
+            if (this.tug && typeof this.tug.triggerLeadFlip === "function") {
+                this.tug.triggerLeadFlip(leader);
+            }
             leadChanged = true;
         }
         this.lastLeader = leader;
