@@ -8,9 +8,9 @@
 {% block og_description %}Live two-team classroom maths tug-of-war on KiddoPlay.in.{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/smartboard.css' %}?v=20261224_2">
+<link rel="stylesheet" href="{% static 'css/smartboard.css' %}?v=20261230_1">
 <link rel="stylesheet" href="{% static 'css/victory_punch.css' %}?v=20261227_2">
-<link rel="stylesheet" href="{% static 'css/landscape_mode.css' %}?v=20261229_2">
+<link rel="stylesheet" href="{% static 'css/landscape_mode.css' %}?v=20261230_1">
 <link rel="preload" as="style" href="{% static 'css/voice_settings.css' %}?v=20261229_1" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1"></noscript>
 <link rel="preload" as="style" href="{% static 'css/toy_rewards.css' %}?v=20261229_1" onload="this.onload=null;this.rel='stylesheet'">
@@ -70,7 +70,7 @@
     <!-- LEFT PANEL: BLUE TITANS -->
     <section class="sb-team-panel blue active-turn" id="blueTeamPanel">
       <div class="sb-panel-top">
-        <h2 class="sb-team-name">Blue Titans</h2>
+        <h2 class="sb-team-name"><span class="sb-lead-crown" id="blueLeadCrown" aria-hidden="true">👑</span> Blue Titans</h2>
         <div class="sb-score" id="blueScoreDisplay">{{ room.blue_score }}</div>
         <span class="sb-legacy-badge" id="blueTurnBadge">Your turn</span>
       </div>
@@ -132,7 +132,13 @@
     <main class="sb-center-card">
       <div class="sb-goal-bar">
         <span class="sb-goal-blue">← Blue goal</span>
+        <span class="sb-live-leader is-tie" id="liveLeaderPill" aria-live="polite">⚖️ Tied!</span>
         <span class="sb-goal-red">Red goal →</span>
+      </div>
+      <div class="sb-dominance-bar" id="dominanceBar" role="progressbar" aria-label="Real-time winning team progress">
+        <div class="sb-dom-blue" id="domBlueFill" style="width: 50%;"></div>
+        <div class="sb-dom-red" id="domRedFill" style="width: 50%;"></div>
+        <span class="sb-dom-marker" id="domMarker" style="left: 50%;" aria-hidden="true">★</span>
       </div>
       <div class="sb-canvas-wrap">
         <canvas id="tugCanvas"></canvas>
@@ -142,7 +148,7 @@
     <!-- RIGHT PANEL: RED DRAGONS -->
     <section class="sb-team-panel red inactive" id="redTeamPanel">
       <div class="sb-panel-top">
-        <h2 class="sb-team-name">Red Dragons</h2>
+        <h2 class="sb-team-name"><span class="sb-lead-crown" id="redLeadCrown" aria-hidden="true">👑</span> Red Dragons</h2>
         <div class="sb-score" id="redScoreDisplay">{{ room.red_score }}</div>
         <span class="sb-legacy-badge" id="redTurnBadge">Waiting</span>
       </div>
@@ -205,11 +211,11 @@
 
 {% block extra_js %}
 <script src="{% static 'js/math_engine_local.js' %}?v=20261229_2"></script>
-<script src="{% static 'js/tug_canvas.js' %}?v=20261229_3"></script>
+<script src="{% static 'js/tug_canvas.js' %}?v=20261230_1"></script>
 <script src="{% static 'js/victory_punch.js' %}?v=20261227_1"></script>
 <script src="{% static 'js/indian_voice.js' %}?v=20261229_2"></script>
 <script src="{% static 'js/toy_rewards.js' %}?v=20261229_1"></script>
-<script src="{% static 'js/smartboard_game.js' %}?v=20261229_4"></script>
+<script src="{% static 'js/smartboard_game.js' %}?v=20261230_1"></script>
 <script src="{% static 'js/landscape_mode.js' %}?v=20261229_1"></script>
 
 <script>

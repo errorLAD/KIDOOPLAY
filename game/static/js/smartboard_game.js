@@ -72,6 +72,12 @@ class SmartboardGame {
         this.redTimerBar = document.getElementById("redTimerBar");
         this.blueSecondsLeft = document.getElementById("blueSecondsLeft");
         this.redSecondsLeft = document.getElementById("redSecondsLeft");
+        this.liveLeaderPill = document.getElementById("liveLeaderPill");
+        this.domBlueFill = document.getElementById("domBlueFill");
+        this.domRedFill = document.getElementById("domRedFill");
+        this.domMarker = document.getElementById("domMarker");
+        this.lastLeader = "tie";
+        this.ropePosition = Number(config.ropePosition) || 0;
         this.pausedByOrientation = false;
         this.aiPausedRemainingMs = 0;
 
@@ -143,7 +149,8 @@ class SmartboardGame {
             if (r.active_turn) this.activeTurn = r.active_turn;
             if (r.current_blue_question?.prompt) this.blueQuestion = r.current_blue_question;
             if (r.current_red_question?.prompt) this.redQuestion = r.current_red_question;
-            this.tug.setRopePosition(r.rope_position);
+            this.ropePosition = Number(r.rope_position) || 0;
+            this.tug.setRopePosition(this.ropePosition);
             this.updateQuestionDisplays();
             this.updateScoreDisplays();
             this.applyTurnState();
@@ -555,13 +562,15 @@ class SmartboardGame {
             }
 
             this.tug.triggerPull(team);
-            this.tug.setRopePosition(res.rope_position);
+            this.ropePosition = Number(res.rope_position) || 0;
+            this.tug.setRopePosition(this.ropePosition);
 
             this.blueScore = res.blue_score;
             this.redScore = res.red_score;
-            this.updateScoreDisplays();
-
-            this.announceFlash(`💪 ${team.toUpperCase()} TEAM PULLED! (+10 pts)`, 1500);
+            const flippedLead = this.updateScoreDisplays();
+            if (!flippedLead) {
+                this.announceFlash(`💪 ${team.toUpperCase()} TEAM PULLED! (+10 pts)`, 1500);
+            }
 
             if (res.game_over) {
                 this.status = "finished";
@@ -618,6 +627,76 @@ class SmartboardGame {
     updateScoreDisplays() {
         if (this.blueScoreEl) this.blueScoreEl.textContent = this.blueScore;
         if (this.redScoreEl) this.redScoreEl.textContent = this.redScore;
+        return this.updateLiveLeaderUI();
+    }
+
+    updateLiveLeaderUI() {
+        const scoreDiff = this.blueScore - this.redScore;
+        const winGoal = Math.max(1, Number(this.winningScore) || 100);
+        const rope = Number(this.ropePosition) || 0;
+
+        // Blue pull (< 0) grows Blue's power bar; Red pull (> 0) grows Red's power bar.
+        // The golden star marker always sits right on the seam between both bars!
+        const clampedRope = Math.max(-winGoal, Math.min(winGoal, rope));
+        const blueBarPct = Math.max(8, Math.min(92, Math.round(50 - (clampedRope / winGoal) * 50)));
+        const redBarPct = 100 - blueBarPct;
+
+        if (this.domBlueFill) this.domBlueFill.style.width = `${blueBarPct}%`;
+        if (this.domRedFill) this.domRedFill.style.width = `${redBarPct}%`;
+        if (this.domMarker) this.domMarker.style.left = `${blueBarPct}%`;
+
+        let leader = "tie";
+        if (clampedRope < -0.5) leader = "blue";
+        else if (clampedRope > 0.5) leader = "red";
+        else if (scoreDiff > 0) leader = "blue";
+        else if (scoreDiff < 0) leader = "red";
+
+        const absRopeRatio = Math.abs(clampedRope) / winGoal;
+        const isMatchPoint = leader !== "tie" && absRopeRatio >= 0.7;
+
+        const blueName = (this.tug && this.tug.blueTeamName) || "Blue";
+        const redName = (this.tug && this.tug.redTeamName) || "Red";
+        const shortBlue = blueName.split(" ")[0];
+        const shortRed = redName.split(" ")[0];
+
+        if (this.bluePanel) this.bluePanel.classList.toggle("is-leading", leader === "blue");
+        if (this.redPanel) this.redPanel.classList.toggle("is-leading", leader === "red");
+
+        if (this.liveLeaderPill) {
+            this.liveLeaderPill.classList.remove("is-tie", "is-blue", "is-red", "is-match-point");
+            if (leader === "blue") {
+                this.liveLeaderPill.classList.add("is-blue");
+                if (isMatchPoint) {
+                    this.liveLeaderPill.classList.add("is-match-point");
+                    this.liveLeaderPill.textContent = `🔥 ${shortBlue} MATCH POINT!`;
+                } else {
+                    const leadPts = Math.max(0, scoreDiff);
+                    this.liveLeaderPill.textContent = leadPts > 0 ? `👑 ${shortBlue} +${leadPts}` : `👑 ${shortBlue} leading!`;
+                }
+            } else if (leader === "red") {
+                this.liveLeaderPill.classList.add("is-red");
+                if (isMatchPoint) {
+                    this.liveLeaderPill.classList.add("is-match-point");
+                    this.liveLeaderPill.textContent = `🔥 ${shortRed} MATCH POINT!`;
+                } else {
+                    const leadPts = Math.max(0, -scoreDiff);
+                    this.liveLeaderPill.textContent = leadPts > 0 ? `👑 ${shortRed} +${leadPts}` : `👑 ${shortRed} leading!`;
+                }
+            } else {
+                this.liveLeaderPill.classList.add("is-tie");
+                this.liveLeaderPill.textContent = "⚖️ Tied!";
+            }
+        }
+
+        // Celebrate exciting lead flips!
+        let leadChanged = false;
+        if (this.lastLeader !== leader && leader !== "tie" && (this.blueScore > 0 || this.redScore > 0)) {
+            const leadName = leader === "blue" ? blueName : redName;
+            this.announceFlash(`🔥 LEAD CHANGE! ${leadName} takes the lead!`, 1800);
+            leadChanged = true;
+        }
+        this.lastLeader = leader;
+        return leadChanged;
     }
 
     updateTimerDisplay() {

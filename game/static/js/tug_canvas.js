@@ -226,6 +226,29 @@ class TugCanvas {
         // 5. Draw center vector red ribbon + smiling golden star right on top of the rope
         this.drawCenterRibbonMarker(ctx, w * 0.5 + pixelOffset + shakeOffset, ropeY);
 
+        // 5b. Creative real-time leader badge floating above the rope center
+        if (Math.abs(this.currentRopePos) > 1.5 && !this.isVictory) {
+            const blueLead = this.currentRopePos < 0;
+            const pillText = blueLead ? `◀ ${this.blueTeamName.split(" ")[0]} LEADING` : `${this.redTeamName.split(" ")[0]} LEADING ▶`;
+            const pillW = Math.max(108, pillText.length * 7.2 + 22);
+            const pillX = w * 0.5 - pillW / 2;
+            const pillY = Math.max(14, ropeY - Math.min(138, Math.max(72, h * 0.31)));
+            ctx.save();
+            ctx.fillStyle = blueLead ? "#1d4ed8" : "#dc2626";
+            ctx.strokeStyle = "#0f1d3a";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(pillX, pillY, pillW, 26, 999);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#fde047";
+            ctx.font = "800 12px Fredoka, system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(pillText, w * 0.5, pillY + 13.5);
+            ctx.restore();
+        }
+
         // 6. Draw Particles
         this.updateAndDrawParticles(ctx);
 

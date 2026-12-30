@@ -415,7 +415,10 @@ body.kp-ls-mobile .sb-key {
 body.kp-ls-mobile .sb-key-ok { font-size: clamp(0.82rem, 3.3vh, 1.02rem); border-bottom-width: 2.5px !important; }
 body.kp-ls-mobile .sb-key svg { width: 17px; height: 17px; }
 body.kp-ls-mobile .sb-center-card { grid-area: center !important; min-height: 0 !important; height: 100%; border-radius: 14px; }
-body.kp-ls-mobile .sb-goal-bar { padding: 4px 10px; font-size: 0.74rem; flex-shrink: 0; }
+body.kp-ls-mobile .sb-goal-bar { padding: 3px 8px; font-size: 0.68rem; flex-shrink: 0; }
+body.kp-ls-mobile .sb-live-leader { font-size: 0.68rem; padding: 1px 8px; border-width: 2px; box-shadow: 0 2px 0 rgba(15, 29, 58, 0.2); }
+body.kp-ls-mobile .sb-dominance-bar { height: 8px; border-width: 1.5px; }
+body.kp-ls-mobile .sb-dom-marker { width: 15px; height: 15px; font-size: 0.58rem; border-width: 1.8px; }
 body.kp-ls-mobile .sb-canvas-wrap { min-height: 0; flex: 1 1 0; }
 body.kp-ls-mobile .turn-announcer-banner { top: 42px; padding: 5px 14px; font-size: 0.78rem; }
 
