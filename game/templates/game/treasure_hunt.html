@@ -1,11 +1,18 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Treasure Hunt – Maths Edition | KiddoPlay{% endblock %}
-{% block meta_description %}Sail across pirate islands and solve fun maths quests in Treasure Hunt on KiddoPlay (KiddoPlay.in). Interactive maths game for kids aged 2–12.{% endblock %}
-{% block meta_keywords %}Treasure Hunt maths game, KiddoPlay, maths games for kids, educational games, KiddoPlay.in{% endblock %}
-{% block og_title %}Treasure Hunt – Maths Edition | KiddoPlay{% endblock %}
+{% block title %}Treasure Hunt – Maths Adventure Game for Kids | KiddoPlay{% endblock %}
+{% block meta_description %}Sail across pirate islands and solve fun maths quests in Treasure Hunt on KiddoPlay. Free interactive maths adventure for kids aged 6–12 at KiddoPlay.in.{% endblock %}
+{% block meta_keywords %}Treasure Hunt maths game, pirate maths adventure game, free maths games for kids, addition subtraction quest game, grade 1 to 5 maths game, educational adventure games, ad-free kids games, KiddoPlay, KiddoPlay.in{% endblock %}
+{% block og_title %}Treasure Hunt – Maths Adventure Game for Kids | KiddoPlay{% endblock %}
 {% block og_description %}Pirate island maths adventure for kids on KiddoPlay.in.{% endblock %}
+{% block twitter_title %}Treasure Hunt – Maths Adventure Game for Kids | KiddoPlay{% endblock %}
+{% block twitter_description %}Pirate island maths adventure for kids on KiddoPlay.in.{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Treasure Hunt – Maths Edition","url":"https://kiddoplay.in/games/treasure-hunt/","description":"Sail across pirate islands and solve interactive maths quests in Treasure Hunt on KiddoPlay.","genre":["Educational Game","Maths Game","Adventure"],"applicationCategory":"GameApplication","operatingSystem":"Any (Web Browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"KiddoPlay","url":"https://kiddoplay.in"}}
+</script>
+{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/treasure_hunt.css' %}?v=20261108_2">

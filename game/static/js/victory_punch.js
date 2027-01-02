@@ -6,7 +6,8 @@
 (function () {
   "use strict";
 
-  const MUTE_KEY = "mathtug_sound_enabled";
+  const MUTE_KEY = "kiddoplay_sound_enabled";
+  const LEGACY_MUTE_KEY = "mathtug_sound_enabled";
 
   function makeGloveSvg(mainHex, darkHex, cuffHex) {
     return `
@@ -48,7 +49,7 @@
       return window.soundEngine.enabled;
     }
     try {
-      const saved = localStorage.getItem(MUTE_KEY);
+      const saved = localStorage.getItem(MUTE_KEY) ?? localStorage.getItem(LEGACY_MUTE_KEY);
       if (saved !== null) return saved === "true";
     } catch (e) {}
     return true;

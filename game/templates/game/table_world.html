@@ -5,8 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Table World – Interactive Multiplication Tables for Kids | KiddoPlay</title>
-  <meta name="description" content="Don't Just Memorize. Play, Sing and Remember! Explore 20 magical multiplication table worlds with animated tables, English & Hindi sing-along beats, Table Staircase, Magical Train, Memory Magic, Build Your Table, Boss Challenge, and Learning Passport.">
-  <meta name="keywords" content="Table World, multiplication tables for kids, maths tables 1 to 20, sing along tables, Hindi pahada, KiddoPlay, learning games ages 5-12">
+  <meta name="description" content="Play, sing, and master multiplication tables 1 to 20 with English & Hindi pahada beats, interactive games, and a Learning Passport. Free on KiddoPlay.in.">
+  <meta name="keywords" content="Table World, multiplication tables 1 to 20, Hindi pahada for kids, learn times tables online, sing along maths tables, table of 2 to 20, interactive maths tables game, grade 1 to 5 tables, Indian voice maths tables, KiddoPlay, KiddoPlay.in">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="KiddoPlay">
   <meta name="theme-color" content="#7c3aed">
   <link rel="canonical" href="https://kiddoplay.in/table-world/">
 
@@ -16,6 +18,11 @@
   <meta property="og:description" content="20 colourful multiplication table worlds for kids aged 5–12 with voice, rhythm, games, and a Learning Passport.">
   <meta property="og:url" content="https://kiddoplay.in/table-world/">
   <meta property="og:image" content="https://kiddoplay.in/static/images/kiddoplay-og.png">
+  <meta property="og:image:alt" content="Table World – Interactive Multiplication Tables 1–20 on KiddoPlay">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Table World – Play, Sing &amp; Remember Maths Tables | KiddoPlay">
+  <meta name="twitter:description" content="20 colourful multiplication table worlds for kids aged 5–12 with voice, rhythm, games, and a Learning Passport.">
+  <meta name="twitter:image" content="https://kiddoplay.in/static/images/kiddoplay-og.png">
 
   <link rel="icon" type="image/svg+xml" href="{% static 'images/kiddoplay-favicon.svg' %}?v=20261228_1">
   <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32.png' %}?v=20261228_1">
@@ -23,8 +30,8 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="{% static 'css/table_world.css' %}?v=20261228_1">
   <link rel="stylesheet" href="{% static 'css/hubs_kid_friendly.css' %}?v=20261229_1">
-  <link rel="preload" as="style" href="{% static 'css/voice_settings.css' %}?v=20261229_1" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1"></noscript>
+  <link rel="preload" as="style" href="{% static 'css/voice_settings.css' %}?v=20270102_1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20270102_1"></noscript>
   {% if game_ld %}<script type="application/ld+json">{{ game_ld|safe }}</script>{% endif %}
   {% if breadcrumb_ld %}<script type="application/ld+json">{{ breadcrumb_ld|safe }}</script>{% endif %}
   {% if faq_ld %}<script type="application/ld+json">{{ faq_ld|safe }}</script>{% endif %}
@@ -457,7 +464,8 @@
 
   <!-- Local scripts only (zero paid APIs, zero external requests) -->
   <script src="{% static 'js/table_world_data.js' %}?v=20261228_1"></script>
-  <script src="{% static 'js/indian_voice.js' %}?v=20261229_2"></script>
+  <script src="{% static 'js/voice_audio_map.js' %}?v=20270102_1"></script>
+  <script src="{% static 'js/indian_voice.js' %}?v=20270102_1"></script>
   <script src="{% static 'js/table_world_audio.js' %}?v=20261229_2"></script>
   <script src="{% static 'js/table_world.js' %}?v=20261228_1"></script>
 {% include "game/partials/game_seo_section.html" %}

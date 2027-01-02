@@ -3,16 +3,20 @@
  * Designed for Indian children aged 2–12 years.
  *
  * Features:
- *  - Sweet, natural Indian English (en-IN) & Hindi (hi-IN) female/neural voice selection
+ *  - Studio-quality pre-generated local Indian Neural MP3 clips:
+ *      • English (en-IN): Neerja Expressive Neural (warm, soft, kindergarten teacher)
+ *      • Hindi (hi-IN): Swara Neural (gentle, clear, affectionate)
+ *    + zero-duplication reuse of Little Learners neural clips (A–Z, 1–20, A-for-X)
+ *  - Graceful natural Web Speech API fallback for dynamic/unmapped text
+ *  - Optional soft warm celesta chime ("Soft Warm Vibe") for cozy preschool feel
  *  - Parent-configurable language: Indian English (default), Hindi, or Bilingual (EN + HI)
  *  - Age-based speaking speed (2–5 & UKG slow/gentle, 6–9 clear/moderate, 9–12 natural)
  *  - Authentic Indian classroom maths pronunciation ("Two ones are two", "दो दूनी चार")
  *  - Clear alphabet & spelling narration ("C... A... T... Cat.") with letter highlight callbacks
- *  - Gentle varied encouragement in English & Hindi
  *  - Overlap prevention, audio ducking hooks, mobile first-gesture unlock, page-exit cleanup
- *  - Built-in parent Voice Settings modal (language, voice picker, age speed, volume, preview, mute)
+ *  - Built-in parent Voice Settings modal
  *
- * 100% free browser Web Speech API, zero external requests, Vercel static compatible.
+ * 100% free, zero paid APIs, zero external runtime requests, Vercel static compatible.
  */
 (function () {
   "use strict";
@@ -35,10 +39,36 @@
   ];
 
   const AGE_RATES = {
-    "2-5": 0.78,
+    "2-5": 0.80,
     "6-9": 0.90,
     "9-12": 0.98,
   };
+  const CLIP_AGE_RATES = {
+    "2-5": 0.90,
+    "6-9": 0.98,
+    "9-12": 1.04,
+  };
+
+  function normClipKey(text) {
+    return String(text || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[!.?,।…]+$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function resolveClipPath(base, relFile) {
+    if (!relFile) return null;
+    if (/^(?:https?:)?\//.test(relFile)) return relFile;
+    const b = String(base || "/static/audio/voice/").replace(/\/?$/, "/");
+    if (relFile.startsWith("../")) {
+      const parent = b.replace(/[^/]+\/$/, "");
+      return parent + relFile.slice(3);
+    }
+    return b + relFile;
+  }
 
   const ENCOURAGE_OK_EN = [
     "Very good!",
@@ -169,6 +199,8 @@
       speedScale: 1.0,   // 0.75 – 1.2
       volume: 0.92,      // 0.2 – 1.0
       muted: false,
+      studioClips: true, // prefer natural pre-generated neural MP3 clips
+      softVibe: true,    // gentle warm celesta chime before encouragement/victory
       voiceNameEn: "",
       voiceNameHi: "",
     };
@@ -182,6 +214,8 @@
         speedScale: typeof p.speedScale === "number" ? Math.max(0.7, Math.min(1.25, p.speedScale)) : defaults.speedScale,
         volume: typeof p.volume === "number" ? Math.max(0.15, Math.min(1.0, p.volume)) : defaults.volume,
         muted: Boolean(p.muted),
+        studioClips: typeof p.studioClips === "boolean" ? p.studioClips : defaults.studioClips,
+        softVibe: typeof p.softVibe === "boolean" ? p.softVibe : defaults.softVibe,
         voiceNameEn: typeof p.voiceNameEn === "string" ? p.voiceNameEn : "",
         voiceNameHi: typeof p.voiceNameHi === "string" ? p.voiceNameHi : "",
       };
@@ -197,6 +231,9 @@
     unlocked: false,
     seqToken: 0,
     lastSpoken: null,
+    currentAudio: null,
+    clipCache: new Map(),
+    _fallbackCtx: null,
     _listeners: [],
     _duckListeners: [],
 
@@ -305,8 +342,121 @@
       }
     },
 
+    hasStudioClips() {
+      return Boolean(window.KP_VOICE_MAP && Object.keys(window.KP_VOICE_MAP).length > 0);
+    },
+
+    _getClipUrl(text) {
+      if (!this.settings.studioClips) return null;
+      const key = normClipKey(text);
+      if (!key) return null;
+      if (window.KP_VOICE_MAP && window.KP_VOICE_MAP[key]) {
+        return resolveClipPath(window.KP_VOICE_BASE || "/static/audio/voice/", window.KP_VOICE_MAP[key]);
+      }
+      if (window.LL_AUDIO_MAP) {
+        const llRaw = String(text || "").trim().toLowerCase().replace(/\s+/g, " ");
+        const llFile = window.LL_AUDIO_MAP[llRaw] || window.LL_AUDIO_MAP[key] || window.LL_AUDIO_MAP[key + "!"];
+        if (llFile) {
+          return resolveClipPath("/static/audio/little_learners/", llFile);
+        }
+      }
+      return null;
+    },
+
+    getClipPlaybackRate(overrideRate) {
+      if (typeof overrideRate === "number") {
+        return Math.max(0.75, Math.min(1.22, overrideRate));
+      }
+      const base = CLIP_AGE_RATES[this.settings.ageBand] || 0.98;
+      return Math.max(0.78, Math.min(1.22, base * this.settings.speedScale));
+    },
+
+    _playWarmChime(mood = "warm") {
+      if (!this.settings.softVibe || this.settings.muted) return;
+      if (window.soundEngine && typeof window.soundEngine.playSoftSparkle === "function") {
+        try { window.soundEngine.playSoftSparkle(mood); } catch (_) {}
+        return;
+      }
+      // Minimal built-in soft sine chime when sound_engine.js isn't loaded on this page
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!this._fallbackCtx) this._fallbackCtx = new AC();
+        const ctx = this._fallbackCtx;
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        const freqs = mood === "happy" ? [523.25, 659.25] : mood === "gentle" ? [392.0, 440.0] : [587.33, 783.99];
+        const peak = 0.05 * this.settings.volume;
+        freqs.forEach((f, idx) => {
+          const now = ctx.currentTime + idx * 0.06;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(Math.max(0.0002, peak), now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        });
+      } catch (_) {}
+    },
+
+    _playClip(url, opts, token) {
+      return new Promise((resolve) => {
+        if (token !== this.seqToken || this.settings.muted || !url) {
+          resolve(false);
+          return;
+        }
+        let audio = this.clipCache.get(url);
+        if (!audio) {
+          audio = new Audio(url);
+          audio.preload = "auto";
+          this.clipCache.set(url, audio);
+        }
+        try {
+          audio.pause();
+          audio.currentTime = 0;
+        } catch (_) {}
+
+        audio.playbackRate = this.getClipPlaybackRate(opts.clipRate);
+        if ("preservesPitch" in audio) audio.preservesPitch = true;
+        if ("webkitPreservesPitch" in audio) audio.webkitPreservesPitch = true;
+        audio.volume = typeof opts.volume === "number" ? Math.max(0.1, Math.min(1, opts.volume)) : this.settings.volume;
+        this.currentAudio = audio;
+
+        let settled = false;
+        let guardTimer = null;
+        const done = (ok) => {
+          if (settled) return;
+          settled = true;
+          if (guardTimer) clearTimeout(guardTimer);
+          audio.onended = null;
+          audio.onerror = null;
+          if (this.currentAudio === audio) this.currentAudio = null;
+          resolve(ok);
+        };
+        audio.onended = () => done(true);
+        audio.onerror = () => done(false);
+        guardTimer = setTimeout(() => done(false), 12000);
+
+        const p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => done(false));
+        }
+      });
+    },
+
     stop() {
       this.seqToken += 1;
+      if (this.currentAudio) {
+        try {
+          this.currentAudio.pause();
+          this.currentAudio.currentTime = 0;
+        } catch (_) {}
+        this.currentAudio = null;
+      }
       if ("speechSynthesis" in window) {
         try { window.speechSynthesis.cancel(); } catch (_) {}
       }
@@ -319,9 +469,19 @@
       }
     },
 
-    _speakOnce(text, opts, token) {
+    async _speakOnce(text, opts, token) {
+      if (token !== this.seqToken || this.settings.muted || !text) return false;
+
+      // 1. Try studio-quality pre-generated Indian Neural MP3 clip first!
+      const clipUrl = this._getClipUrl(text);
+      if (clipUrl) {
+        const played = await this._playClip(clipUrl, opts, token);
+        if (played || token !== this.seqToken) return played;
+      }
+
+      // 2. Graceful fallback to best available browser neural voice
       return new Promise((resolve) => {
-        if (token !== this.seqToken || this.settings.muted || !text || !("speechSynthesis" in window)) {
+        if (token !== this.seqToken || this.settings.muted || !("speechSynthesis" in window)) {
           resolve(false);
           return;
         }
@@ -339,7 +499,7 @@
             u.lang = lang === "hi" ? "hi-IN" : "en-IN";
           }
           u.rate = this.getComputedRate(opts.rate, voice);
-          // Sweet, calm, teacher-like natural pitch (never cartoonish or metallic)
+          // Warm, gentle, teacher-like pitch (never cartoonish or harsh)
           u.pitch = typeof opts.pitch === "number" ? opts.pitch : (neural ? 1.02 : 1.0);
           u.volume = typeof opts.volume === "number" ? Math.min(1, opts.volume) : this.settings.volume;
 
@@ -366,7 +526,8 @@
 
     speak(text, opts = {}) {
       const onEnd = typeof opts.onEnd === "function" ? opts.onEnd : null;
-      if (!text || this.settings.muted || !("speechSynthesis" in window)) {
+      const canPlay = Boolean(this._getClipUrl(text)) || ("speechSynthesis" in window);
+      if (!text || this.settings.muted || !canPlay) {
         if (onEnd) setTimeout(onEnd, opts.fallbackMs || 600);
         return false;
       }
@@ -381,6 +542,7 @@
       const token = this.seqToken;
       this.lastSpoken = { text, opts: { ...opts, onEnd: null } };
       this._setSpeaking(true);
+      if (opts.chime) this._playWarmChime(opts.chime);
 
       this._speakOnce(text, opts, token).then((ok) => {
         if (token === this.seqToken) {
@@ -392,7 +554,8 @@
     },
 
     async speakSequence(items, opts = {}) {
-      if (!Array.isArray(items) || !items.length || this.settings.muted || !("speechSynthesis" in window)) {
+      const canPlay = this.hasStudioClips() || ("speechSynthesis" in window);
+      if (!Array.isArray(items) || !items.length || this.settings.muted || !canPlay) {
         if (typeof opts.onEnd === "function") setTimeout(opts.onEnd, 400);
         return false;
       }
@@ -404,6 +567,7 @@
       this.stop();
       const token = this.seqToken;
       this._setSpeaking(true);
+      if (opts.chime) this._playWarmChime(opts.chime);
 
       for (let i = 0; i < items.length; i++) {
         if (token !== this.seqToken || this.settings.muted) break;
@@ -520,14 +684,15 @@
       const isOk = kind === "correct";
       const enText = pickRand(isOk ? ENCOURAGE_OK_EN : ENCOURAGE_TRY_EN);
       const hiText = pickRand(isOk ? ENCOURAGE_OK_HI : ENCOURAGE_TRY_HI);
+      const chime = isOk ? "happy" : "gentle";
 
       if (mode === "bilingual") {
         return this.speakSequence([
           { text: enText, lang: "en", pauseMs: 220 },
           { text: hiText, lang: "hi" },
-        ], opts);
+        ], { chime, ...opts });
       }
-      return this.speak(mode === "hi" ? hiText : enText, { ...opts, lang: mode });
+      return this.speak(mode === "hi" ? hiText : enText, { chime, ...opts, lang: mode });
     },
 
     getSelectedVoiceInfo(lang = "en") {
@@ -569,7 +734,8 @@
             <h2 id="kpVoiceTitle">🎙️ Teacher Voice Settings</h2>
             <button type="button" class="kp-voice-close" id="kpVoiceCloseBtn" aria-label="Close voice settings">✕</button>
           </div>
-          <p class="kp-voice-sub">Choose a sweet, clear voice and speed for your child (works free on your device).</p>
+          <p class="kp-voice-sub">Choose a sweet, natural Indian teacher voice, speed, and soft chime vibe for your child.</p>
+          <div class="kp-voice-badge" id="kpVoiceBadge">✨ Natural Studio Voice (Neerja &amp; Swara)</div>
 
           <label class="kp-voice-field">
             <span>Language Mode</span>
@@ -589,13 +755,23 @@
             </select>
           </label>
 
+          <label class="kp-voice-toggle-row">
+            <span>🎙️ Soft Natural Studio Voice (Recommended)</span>
+            <input type="checkbox" id="kpVoiceStudio" checked>
+          </label>
+
+          <label class="kp-voice-toggle-row">
+            <span>✨ Soft Warm Chime &amp; Vibe</span>
+            <input type="checkbox" id="kpVoiceVibe" checked>
+          </label>
+
           <label class="kp-voice-field">
-            <span>English Voice</span>
+            <span>Fallback English Voice</span>
             <select id="kpVoiceSelectEn"></select>
           </label>
 
           <label class="kp-voice-field">
-            <span>Hindi Voice</span>
+            <span>Fallback Hindi Voice</span>
             <select id="kpVoiceSelectHi"></select>
           </label>
 
@@ -624,6 +800,8 @@
 
       const langSel = modal.querySelector("#kpVoiceLang");
       const ageSel = modal.querySelector("#kpVoiceAge");
+      const studioEl = modal.querySelector("#kpVoiceStudio");
+      const vibeEl = modal.querySelector("#kpVoiceVibe");
       const enSel = modal.querySelector("#kpVoiceSelectEn");
       const hiSel = modal.querySelector("#kpVoiceSelectHi");
       const speedEl = modal.querySelector("#kpVoiceSpeed");
@@ -636,6 +814,8 @@
       const apply = () => {
         this.settings.lang = langSel.value;
         this.settings.ageBand = ageSel.value;
+        this.settings.studioClips = studioEl ? studioEl.checked : true;
+        this.settings.softVibe = vibeEl ? vibeEl.checked : true;
         this.settings.voiceNameEn = enSel.value;
         this.settings.voiceNameHi = hiSel.value;
         this.settings.speedScale = parseFloat(speedEl.value) || 1.0;
@@ -646,7 +826,7 @@
         this._updateInfoLine(modal);
       };
 
-      [langSel, ageSel, enSel, hiSel].forEach((el) => el.addEventListener("change", apply));
+      [langSel, ageSel, studioEl, vibeEl, enSel, hiSel].forEach((el) => el && el.addEventListener("change", apply));
       [speedEl, volEl].forEach((el) => el.addEventListener("input", apply));
 
       previewBtn.addEventListener("click", () => {
@@ -654,14 +834,14 @@
         apply();
         muteBtn.textContent = "Mute Voice";
         if (this.settings.lang === "hi") {
-          this.speak("नमस्ते! दो दूनी चार। बहुत बढ़िया, शाबाश!", { lang: "hi", ignoreGlobalMute: true });
+          this.speak("नमस्ते! दो दूनी चार। बहुत बढ़िया, शाबाश!", { lang: "hi", chime: "warm", ignoreGlobalMute: true });
         } else if (this.settings.lang === "bilingual") {
           this.speakSequence([
             { text: "Hello little champion! Two twos are four. Very good!", lang: "en", pauseMs: 260 },
             { text: "दो दूनी चार। बहुत बढ़िया!", lang: "hi" },
-          ], { ignoreGlobalMute: true });
+          ], { chime: "warm", ignoreGlobalMute: true });
         } else {
-          this.speak("Hello little champion! Two twos are four. Very good!", { lang: "en", ignoreGlobalMute: true });
+          this.speak("Hello little champion! Two twos are four. Very good!", { lang: "en", chime: "warm", ignoreGlobalMute: true });
         }
       });
 
@@ -679,6 +859,8 @@
       this.refreshVoices();
       const langSel = modal.querySelector("#kpVoiceLang");
       const ageSel = modal.querySelector("#kpVoiceAge");
+      const studioEl = modal.querySelector("#kpVoiceStudio");
+      const vibeEl = modal.querySelector("#kpVoiceVibe");
       const enSel = modal.querySelector("#kpVoiceSelectEn");
       const hiSel = modal.querySelector("#kpVoiceSelectHi");
       const speedEl = modal.querySelector("#kpVoiceSpeed");
@@ -689,6 +871,8 @@
 
       langSel.value = this.settings.lang;
       ageSel.value = this.settings.ageBand;
+      if (studioEl) studioEl.checked = this.settings.studioClips;
+      if (vibeEl) vibeEl.checked = this.settings.softVibe;
       speedEl.value = String(this.settings.speedScale);
       volEl.value = String(Math.round(this.settings.volume * 100));
       speedVal.textContent = `${this.settings.speedScale.toFixed(2)}×`;
@@ -715,10 +899,22 @@
 
     _updateInfoLine(modal) {
       const info = modal.querySelector("#kpVoiceInfo");
+      const badge = modal.querySelector("#kpVoiceBadge");
+      const studioActive = this.settings.studioClips && this.hasStudioClips();
+      if (badge) {
+        badge.textContent = studioActive
+          ? "✨ Natural Studio Voice Active (Neerja & Swara)"
+          : "Using Browser Device Voice Fallback";
+        badge.style.background = studioActive ? "#dcfce7" : "#fef9c3";
+        badge.style.borderColor = studioActive ? "#16a34a" : "#ca8a04";
+        badge.style.color = studioActive ? "#166534" : "#854d0e";
+      }
       if (!info) return;
       const en = this.getSelectedVoiceInfo("en");
       const hi = this.getSelectedVoiceInfo("hi");
-      info.textContent = `Active EN: ${en ? en.name : "Default"} • Active HI: ${hi ? hi.name : "EN fallback"}`;
+      info.textContent = studioActive
+        ? `Primary: Studio Neural MP3 (EN/HI) • Fallback EN: ${en ? en.name : "Default"}`
+        : `Fallback EN: ${en ? en.name : "Default"} • Fallback HI: ${hi ? hi.name : "EN fallback"}`;
     },
   };
 

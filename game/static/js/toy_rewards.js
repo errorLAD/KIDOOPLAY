@@ -365,18 +365,36 @@
       spawnModalConfetti(modal);
       playToySound("chime");
 
-      // Sweet congratulatory Indian English voice
-      if (window.KiddoVoice && typeof window.KiddoVoice.speak === "function") {
-        let msg;
+      // Sweet congratulatory Indian Neural Voice (chains studio MP3 clips seamlessly)
+      if (window.KiddoVoice && typeof window.KiddoVoice.speakSequence === "function") {
+        let parts;
         if (isTie) {
-          msg = rewardToy
-            ? `It's a tie! Congratulations to both teams! You unlocked a ${rewardToy.name}. Well done, little champions!`
-            : `It's a tie! Well done, both teams! You are doing really well!`;
+          parts = rewardToy
+            ? [
+                { text: "It's a tie! Congratulations to both teams!", lang: "en", pauseMs: 140 },
+                { text: "You unlocked a", lang: "en", pauseMs: 80 },
+                { text: `${rewardToy.name}!`, lang: "en", pauseMs: 160 },
+                { text: "Well done, little champions!", lang: "en", pauseMs: 0 },
+              ]
+            : [{ text: "It's a tie! Well done, both teams! You are doing really well!", lang: "en", pauseMs: 0 }];
         } else if (rewardToy) {
-          msg = `Congratulations, ${winName}! You won a beautiful ${rewardToy.name}. Well done, little champions!`;
+          parts = [
+            { text: `Congratulations, ${winName}!`, lang: "en", pauseMs: 140 },
+            { text: "You won a beautiful", lang: "en", pauseMs: 80 },
+            { text: `${rewardToy.name}!`, lang: "en", pauseMs: 160 },
+            { text: "Well done, little champions!", lang: "en", pauseMs: 0 },
+          ];
         } else {
-          msg = `Congratulations, ${winName}! You are the winner! Very good, keep going!`;
+          parts = [
+            { text: `Congratulations, ${winName}!`, lang: "en", pauseMs: 140 },
+            { text: "You are the winner! Very good, keep going!", lang: "en", pauseMs: 0 },
+          ];
         }
+        setTimeout(() => window.KiddoVoice.speakSequence(parts, { lang: "en", chime: "happy" }), 260);
+      } else if (window.KiddoVoice && typeof window.KiddoVoice.speak === "function") {
+        const msg = isTie
+          ? `It's a tie! Well done, both teams!`
+          : `Congratulations, ${winName}! Well done, little champions!`;
         setTimeout(() => window.KiddoVoice.speak(msg, { lang: "en" }), 260);
       }
 

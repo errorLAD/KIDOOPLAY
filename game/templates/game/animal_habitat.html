@@ -1,11 +1,18 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Animal Habitat Adventure – KiddoPlay | Nature Game for Kids{% endblock %}
-{% block meta_description %}Help 50+ cute animals find their natural habitats on KiddoPlay. Fun science and nature learning game for kids aged 2–12 at KiddoPlay.in.{% endblock %}
-{% block meta_keywords %}Animal Habitat Adventure, KiddoPlay, science games for kids, nature learning game, educational games, KiddoPlay.in{% endblock %}
-{% block og_title %}Animal Habitat Adventure – KiddoPlay{% endblock %}
+{% block title %}Animal Habitat Adventure – Science Game for Kids | KiddoPlay{% endblock %}
+{% block meta_description %}Help 50+ cute animals find their natural habitats on KiddoPlay. Free science, wildlife, and nature learning game for kids aged 2–12 at KiddoPlay.in.{% endblock %}
+{% block meta_keywords %}Animal Habitat Adventure, animal habitat game for kids, science games for kids free, nature learning game, wildlife quiz for children, grade 1 to 4 science game, educational games India, ad-free kids games, KiddoPlay, KiddoPlay.in{% endblock %}
+{% block og_title %}Animal Habitat Adventure – Science Game for Kids | KiddoPlay{% endblock %}
 {% block og_description %}Help 50+ cute animals find their natural homes in this fun KiddoPlay science game.{% endblock %}
+{% block twitter_title %}Animal Habitat Adventure – Science Game for Kids | KiddoPlay{% endblock %}
+{% block twitter_description %}Help 50+ cute animals find their natural homes in this fun KiddoPlay science game.{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Animal Habitat Adventure","url":"https://kiddoplay.in/games/animal-habitat/","description":"Help 50+ animals find their natural habitats in this free science and nature game for kids aged 2–12.","genre":["Educational Game","Science Game"],"applicationCategory":"GameApplication","operatingSystem":"Any (Web Browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"KiddoPlay","url":"https://kiddoplay.in"}}
+</script>
+{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/animal_habitat.css' %}?v=20261108_2">

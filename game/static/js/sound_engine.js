@@ -9,9 +9,10 @@ class SoundEngine {
         this.initialized = false;
         this.duckFactor = 1.0;
         
-        // Load preference safely
+        // Load preference safely (reads legacy key once so existing users keep mute state)
         try {
-            const saved = localStorage.getItem("mathtug_sound_enabled");
+            const saved = localStorage.getItem("kiddoplay_sound_enabled")
+                ?? localStorage.getItem("mathtug_sound_enabled");
             if (saved !== null) {
                 this.enabled = saved === "true";
             }
@@ -32,7 +33,7 @@ class SoundEngine {
     toggle() {
         this.enabled = !this.enabled;
         try {
-            localStorage.setItem("mathtug_sound_enabled", this.enabled);
+            localStorage.setItem("kiddoplay_sound_enabled", this.enabled);
         } catch (e) {}
         return this.enabled;
     }
@@ -47,19 +48,47 @@ class SoundEngine {
             const now = this.ctx.currentTime + startTime;
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
+            const peak = Math.max(0.0002, gainVal * this.duckFactor);
 
             osc.type = type;
             osc.frequency.setValueAtTime(freq, now);
 
-            gain.gain.setValueAtTime(gainVal * this.duckFactor, now);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            // Soft 12ms attack ramp removes harsh digital clicks
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(peak, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.04, duration));
 
             osc.connect(gain);
             gain.connect(this.ctx.destination);
 
             osc.start(now);
-            osc.stop(now + duration);
+            osc.stop(now + duration + 0.02);
         } catch (e) {}
+    }
+
+    playSoftSparkle(mood = "warm") {
+        this.init();
+        if (!this.enabled || !this.ctx) return;
+        try {
+            if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+        } catch (e) {}
+        // Cozy pentatonic celesta shimmer (ultra-soft, warm nursery vibe)
+        const patterns = {
+            happy: [
+                { f: 523.25, t: 0, d: 0.22, g: 0.065 },   // C5
+                { f: 659.25, t: 0.055, d: 0.28, g: 0.06 }, // E5
+            ],
+            gentle: [
+                { f: 392.00, t: 0, d: 0.24, g: 0.055 },   // G4
+                { f: 440.00, t: 0.07, d: 0.26, g: 0.045 }, // A4
+            ],
+            warm: [
+                { f: 587.33, t: 0, d: 0.24, g: 0.055 },   // D5
+                { f: 783.99, t: 0.06, d: 0.30, g: 0.05 }, // G5
+            ],
+        };
+        const notes = patterns[mood] || patterns.warm;
+        notes.forEach((n) => this.playTone(n.f, "sine", n.d, n.t, n.g));
     }
 
     playKeyTap() {
@@ -85,19 +114,19 @@ class SoundEngine {
     playCorrect() {
         this.init();
         if (!this.enabled) return;
-        // Uplifting major arpeggio: C5 (523Hz), E5 (659Hz), G5 (784Hz), C6 (1046Hz)
+        // Soft, sparkling major arpeggio (gentle sine tones for young ears)
         const notes = [523.25, 659.25, 783.99, 1046.50];
         notes.forEach((freq, idx) => {
-            this.playTone(freq, "sine", 0.28, idx * 0.07, 0.22);
+            this.playTone(freq, "sine", 0.32, idx * 0.065, 0.14);
         });
     }
 
     playWrong() {
         this.init();
         if (!this.enabled) return;
-        // Boing / buzz sound
-        this.playTone(180, "sawtooth", 0.25, 0, 0.18);
-        this.playTone(130, "sawtooth", 0.35, 0.12, 0.18);
+        // Soft, friendly wooden double-boop (never harsh or scary for kids)
+        this.playTone(310, "triangle", 0.16, 0, 0.12);
+        this.playTone(235, "sine", 0.24, 0.09, 0.11);
     }
 
     playPull() {
@@ -124,27 +153,28 @@ class SoundEngine {
     playTick() {
         this.init();
         if (!this.enabled) return;
-        this.playTone(800, "square", 0.04, 0, 0.08);
+        // Soft wooden marimba tick instead of harsh square beep
+        this.playTone(620, "sine", 0.055, 0, 0.065);
     }
 
     playStartWhistle() {
         this.init();
         if (!this.enabled) return;
-        this.playTone(900, "sine", 0.4, 0, 0.2);
-        this.playTone(1200, "sine", 0.6, 0.15, 0.25);
+        this.playTone(784, "sine", 0.28, 0, 0.13);
+        this.playTone(1046.5, "sine", 0.42, 0.12, 0.15);
     }
 
     playVictory() {
         this.init();
         if (!this.enabled) return;
-        // Fanfare
+        // Warm, joyful celesta fanfare
         const chords = [
-            { f: 523.25, t: 0, d: 0.15 },
-            { f: 659.25, t: 0.15, d: 0.15 },
-            { f: 783.99, t: 0.30, d: 0.2 },
-            { f: 1046.50, t: 0.50, d: 0.6 },
+            { f: 523.25, t: 0, d: 0.22 },
+            { f: 659.25, t: 0.12, d: 0.22 },
+            { f: 783.99, t: 0.24, d: 0.28 },
+            { f: 1046.50, t: 0.40, d: 0.65 },
         ];
-        chords.forEach(n => this.playTone(n.f, "triangle", n.d, n.t, 0.25));
+        chords.forEach(n => this.playTone(n.f, "sine", n.d, n.t, 0.16));
         this.playCheer();
     }
 

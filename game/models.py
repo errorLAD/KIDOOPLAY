@@ -28,7 +28,7 @@ class GameRoom(models.Model):
     ]
 
     room_code = models.CharField(max_length=8, unique=True, default=generate_unique_room_code, db_index=True)
-    name = models.CharField(max_length=100, default="Math Tug Challenge")
+    name = models.CharField(max_length=100, default="Math Power Pull")
     mode = models.CharField(max_length=30, choices=MODE_CHOICES, default="classroom_battle")
     category = models.CharField(max_length=30, default="addition")
     difficulty = models.CharField(max_length=20, default="medium")

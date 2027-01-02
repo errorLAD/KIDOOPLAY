@@ -21,8 +21,8 @@
 <link rel="stylesheet" href="{% static 'css/site_footer.css' %}?v=20261228_3">
 <link rel="stylesheet" href="{% static 'css/responsive.css' %}?v=20261228_1">
 <link rel="stylesheet" href="{% static 'css/toy_rewards.css' %}?v=20261229_1">
-<link rel="preload" as="style" href="{% static 'css/voice_settings.css' %}?v=20261229_1" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1"></noscript>
+<link rel="preload" as="style" href="{% static 'css/voice_settings.css' %}?v=20270102_1" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20270102_1"></noscript>
 {% endblock %}
 
 {% block content %}
@@ -154,7 +154,7 @@
           </div>
 
           <!-- Classroom battle (redesigned Motu vs Patlu battle banner) -->
-          <button type="button" class="lc-mode-card is-classroom selected kp-cb-feature kp-hero-cb kp-battle-banner" data-mode="classroom_battle" data-game-cat="maths team" id="card_classroom_battle" aria-pressed="true" aria-label="Play Classroom Battle: Blue Team Patlu vs Red Team Motu">
+          <button type="button" class="lc-mode-card is-classroom selected kp-cb-feature kp-hero-cb kp-battle-banner" data-mode="classroom_battle" data-game-cat="maths team" id="card_classroom_battle" aria-pressed="true" aria-label="Play Math Power Pull: Blue Team Patlu vs Red Team Motu">
             <span class="lc-selected-badge" aria-hidden="true">Opening...</span>
             <span class="kp-bb-decor" aria-hidden="true"></span>
             <span class="kp-bb-rope" aria-hidden="true"></span>
@@ -169,7 +169,7 @@
                 <span class="kp-bb-vs">VS</span>
                 <span class="kp-bb-tag is-red">RED</span>
               </span>
-              <span class="kp-bb-title">Classroom Battle</span>
+              <span class="kp-bb-title">Math Power Pull</span>
               <span class="kp-bb-sub">Two teams, one smartboard, solve &amp; pull the rope!</span>
               <span class="kp-bb-play">▶ Play Battle!</span>
             </span>
@@ -706,7 +706,7 @@
   let isStartingMatch = false;
 
   const modeLabels = {
-    classroom_battle: 'Classroom battle',
+    classroom_battle: 'Math Power Pull',
     team_relay: 'Team relay',
     vs_computer: 'Team vs computer',
     individual: 'Individual challenge',
@@ -980,6 +980,7 @@
     initLandingPage();
   }
 </script>
-<script src="{% static 'js/indian_voice.js' %}?v=20261229_2" defer></script>
-<script src="{% static 'js/toy_rewards.js' %}?v=20261229_1" defer></script>
+<script src="{% static 'js/voice_audio_map.js' %}?v=20270102_1" defer></script>
+<script src="{% static 'js/indian_voice.js' %}?v=20270102_1" defer></script>
+<script src="{% static 'js/toy_rewards.js' %}?v=20270102_1" defer></script>
 {% endblock %}

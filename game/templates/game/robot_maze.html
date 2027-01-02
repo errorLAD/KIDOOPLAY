@@ -1,11 +1,18 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Robot Maze – KiddoPlay | Coding &amp; Logic Game for Kids{% endblock %}
-{% block meta_description %}Learn visual block coding and logical thinking with Robot Maze on KiddoPlay. Play 20 fun coding puzzle levels for kids aged 2–12 at KiddoPlay.in.{% endblock %}
-{% block meta_keywords %}Robot Maze, coding games for kids, logic games, KiddoPlay, educational games, KiddoPlay.in{% endblock %}
-{% block og_title %}Robot Maze – KiddoPlay{% endblock %}
+{% block title %}Robot Maze – Free Coding &amp; Logic Game for Kids | KiddoPlay{% endblock %}
+{% block meta_description %}Learn visual block coding and logical thinking with Robot Maze on KiddoPlay. Play 20 fun coding puzzle levels for kids aged 6–12 at KiddoPlay.in.{% endblock %}
+{% block meta_keywords %}Robot Maze, coding games for kids free, visual block coding game, logic puzzle game for kids, STEM games for students, computer thinking game, educational games India, ad-free kids games, KiddoPlay, KiddoPlay.in{% endblock %}
+{% block og_title %}Robot Maze – Free Coding &amp; Logic Game for Kids | KiddoPlay{% endblock %}
 {% block og_description %}Visual block coding and logic adventure for clever young minds on KiddoPlay.in.{% endblock %}
+{% block twitter_title %}Robot Maze – Free Coding &amp; Logic Game for Kids | KiddoPlay{% endblock %}
+{% block twitter_description %}Visual block coding and logic adventure for clever young minds on KiddoPlay.in.{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Robot Maze","url":"https://kiddoplay.in/games/robot-maze/","description":"Learn visual block coding and logical thinking across 20 fun puzzle levels in Robot Maze on KiddoPlay.","genre":["Educational Game","Coding Game","Logic Puzzle"],"applicationCategory":"GameApplication","operatingSystem":"Any (Web Browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@type":"Organization","name":"KiddoPlay","url":"https://kiddoplay.in"}}
+</script>
+{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/robot_maze.css' %}?v=20261108_3">

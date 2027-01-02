@@ -7,6 +7,8 @@
   <title>{% block title %}{{ DEFAULT_META_TITLE }}{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}{{ DEFAULT_META_DESCRIPTION }}{% endblock %}">
   <meta name="keywords" content="{% block meta_keywords %}{{ DEFAULT_META_KEYWORDS }}{% endblock %}">
+  <meta name="robots" content="{% block meta_robots %}index, follow, max-image-preview:large{% endblock %}">
+  <meta name="author" content="KiddoPlay">
   <meta name="theme-color" content="#2563eb">
   <link rel="canonical" href="{% block canonical_url %}{{ SITE_URL }}{{ request.path }}{% endblock %}">
 
@@ -17,6 +19,7 @@
   <meta property="og:description" content="{% block og_description %}{{ DEFAULT_META_DESCRIPTION }}{% endblock %}">
   <meta property="og:url" content="{% block og_url %}{{ SITE_URL }}{{ request.path }}{% endblock %}">
   <meta property="og:image" content="{{ SITE_URL }}{% static 'images/kiddoplay-og.png' %}">
+  <meta property="og:image:alt" content="KiddoPlay – Free Educational Games for Kids Aged 2–12">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{% block twitter_title %}{{ DEFAULT_META_TITLE }}{% endblock %}">
   <meta name="twitter:description" content="{% block twitter_description %}{{ DEFAULT_META_DESCRIPTION }}{% endblock %}">
@@ -43,7 +46,7 @@
   {% block content %}{% endblock %}
 
   <!-- Web Audio Sound Engine (non-blocking) -->
-  <script src="{% static 'js/sound_engine.js' %}?v=20261229_2" defer></script>
+  <script src="{% static 'js/sound_engine.js' %}?v=20270102_2" defer></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

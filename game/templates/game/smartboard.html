@@ -1,18 +1,89 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Classroom Battle Arena – KiddoPlay | Play. Learn. Grow.{% endblock %}
-{% block meta_description %}Play live two-team classroom maths tug-of-war battles on smartboards, tablets, and phones with KiddoPlay (KiddoPlay.in).{% endblock %}
-{% block meta_keywords %}KiddoPlay classroom battle, maths tug of war, smartboard maths game, kids educational games, KiddoPlay.in{% endblock %}
-{% block og_title %}Classroom Battle Arena – KiddoPlay{% endblock %}
-{% block og_description %}Live two-team classroom maths tug-of-war on KiddoPlay.in.{% endblock %}
+{% block title %}Math Power Pull – Two-Team Classroom Maths Game | KiddoPlay{% endblock %}
+{% block meta_description %}Play Math Power Pull, a free two-team classroom maths rope-pull battle for UKG to Grade 5. Built for smartboards, tablets, and phones on KiddoPlay.in.{% endblock %}
+{% block meta_keywords %}Math Power Pull, classroom maths battle, two team maths game, smartboard maths game, free maths game for kids, UKG maths game, grade 1 to 5 maths game, mental maths competition, educational games India, ad-free kids games, KiddoPlay, KiddoPlay.in{% endblock %}
+{% block og_title %}Math Power Pull – Two-Team Classroom Maths Game | KiddoPlay{% endblock %}
+{% block og_description %}Solve fast and pull the rope! Live two-team classroom maths battle for UKG to Grade 5 on KiddoPlay.in.{% endblock %}
+{% block twitter_title %}Math Power Pull – Two-Team Classroom Maths Game | KiddoPlay{% endblock %}
+{% block twitter_description %}Solve fast and pull the rope! Live two-team classroom maths battle for UKG to Grade 5 on KiddoPlay.in.{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Math Power Pull",
+  "url": "https://kiddoplay.in/smartboard/",
+  "description": "Free two-team classroom maths rope-pull battle designed for smartboards, tablets, and phones (UKG to Grade 5) with real-time winning team display and natural Indian teacher voice.",
+  "genre": ["Educational Game", "Maths Game", "Classroom Multiplayer"],
+  "playMode": ["MultiPlayer", "CoOp", "SinglePlayer"],
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "inLanguage": ["en-IN", "hi-IN"],
+  "isAccessibleForFree": true,
+  "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": "student",
+    "suggestedMinAge": 4,
+    "suggestedMaxAge": 12
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "KiddoPlay",
+    "url": "https://kiddoplay.in"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kiddoplay.in/" },
+    { "@type": "ListItem", "position": 2, "name": "Maths Games", "item": "https://kiddoplay.in/math-games/" },
+    { "@type": "ListItem", "position": 3, "name": "Math Power Pull", "item": "https://kiddoplay.in/smartboard/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you play Math Power Pull?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Blue Team and Red Team solve maths questions side-by-side on one smartboard, tablet, or phone. Every correct answer pulls the rope toward your team until one team reaches the winning boundary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What grades and age groups is Math Power Pull good for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Math Power Pull includes UKG (very easy, numbers 1–5) plus Grades 1 to 5 covering addition, subtraction, multiplication, division, and mixed mental maths."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/smartboard.css' %}?v=20261230_2">
 <link rel="stylesheet" href="{% static 'css/victory_punch.css' %}?v=20261227_2">
 <link rel="stylesheet" href="{% static 'css/landscape_mode.css' %}?v=20261230_1">
-<link rel="preload" as="style" href="{% static 'css/voice_settings.css' %}?v=20261229_1" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20261229_1"></noscript>
+<link rel="preload" as="style" href="{% static 'css/voice_settings.css' %}?v=20270102_1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{% static 'css/voice_settings.css' %}?v=20270102_1"></noscript>
 <link rel="preload" as="style" href="{% static 'css/toy_rewards.css' %}?v=20261229_1" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="{% static 'css/toy_rewards.css' %}?v=20261229_1"></noscript>
 {% endblock %}
@@ -33,7 +104,7 @@
           {% if room.mode == 'team_relay' %}Team Relay
           {% elif room.mode == 'vs_computer' %}Team vs Computer
           {% elif room.mode == 'individual' %}Individual Challenge
-          {% else %}Classroom Battle{% endif %}
+          {% else %}Math Power Pull{% endif %}
         </div>
         <div class="sb-room-code">KiddoPlay • Room <strong>{{ room.room_code }}</strong></div>
       </div>
@@ -212,9 +283,10 @@
 {% block extra_js %}
 <script src="{% static 'js/math_engine_local.js' %}?v=20261229_2"></script>
 <script src="{% static 'js/tug_canvas.js' %}?v=20261230_2"></script>
-<script src="{% static 'js/victory_punch.js' %}?v=20261227_1"></script>
-<script src="{% static 'js/indian_voice.js' %}?v=20261229_2"></script>
-<script src="{% static 'js/toy_rewards.js' %}?v=20261229_1"></script>
+<script src="{% static 'js/victory_punch.js' %}?v=20270102_2"></script>
+<script src="{% static 'js/voice_audio_map.js' %}?v=20270102_1"></script>
+<script src="{% static 'js/indian_voice.js' %}?v=20270102_1"></script>
+<script src="{% static 'js/toy_rewards.js' %}?v=20270102_1"></script>
 <script src="{% static 'js/smartboard_game.js' %}?v=20261230_2"></script>
 <script src="{% static 'js/landscape_mode.js' %}?v=20261229_1"></script>
 
@@ -273,7 +345,7 @@
 
     if (window.KiddoLandscape) {
       window.KiddoLandscape.init({
-        gameTitle: "Classroom Battle",
+        gameTitle: "Math Power Pull",
         exitUrl: "/#more-games",
         requireLandscape: true,
         autoStart: true,

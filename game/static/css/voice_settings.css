@@ -127,6 +127,42 @@
   box-shadow: 0 1px 0 #0f1c38;
 }
 
+.kp-voice-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0f1c38;
+  cursor: pointer;
+}
+
+.kp-voice-toggle-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.kp-voice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  border: 1.5px solid #16a34a;
+  color: #166534;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
 .kp-voice-note {
   margin: 0;
   font-size: 0.74rem;

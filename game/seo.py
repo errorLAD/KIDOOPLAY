@@ -756,7 +756,7 @@ CATEGORIES_SEO: dict[str, dict[str, Any]] = {
         "seo_title": "Free Multiplayer Classroom & Two-Team Learning Games | KiddoPlay",
         "meta_description": (
             "Bring teamwork to life with free two-team educational games on KiddoPlay: "
-            "GK Team Battle, Spelling Race, and live smartboard Classroom Tug-of-War."
+            "GK Team Battle, Spelling Race, and live smartboard Math Power Pull."
         ),
         "h1": "Multiplayer & Classroom Team Games",
         "eyebrow": "Play Together",
